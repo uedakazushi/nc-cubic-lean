@@ -1,0 +1,134 @@
+% !TeX root = nc-cubic-lean.tex
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\renewcommand{\proofname}{証明}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\title{三次超曲面の Poisson 構造の形式化\\正規形から一般階数へ}
+\author{}
+\date{2026年12月27日\quad v1.0.0\quad 作業稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな複素三次超曲面の Poisson 構造について、
+既に形式化されたブロック正規形から射影化後の一般階数を導くための条件を整理する。
+直線による商で階数が変化する条件を交代写像の像で記述し、
+この線形代数と相対成分の次元式に現れる整数恒等式を Lean で検証した。
+射影接空間との比較、一般点の議論および成分の幾何的同定には形式化すべき部分が残る。
+\end{abstract}
+
+\section{序論と既存の分類定理}
+本稿の目的は古典論文\cite{A}の定理の形式化である。
+以下の数学的結果は同論文に基づき、新規性を主張しない。
+$N=n+2\ge5$、$V=\CC^N$ とし、非零の三次斉次式 $F$ の定める
+$X=V(F)\subset\PP(V)$ を滑らかとする。Poisson 構造は接層の外積二乗の大域切断で、
+誘導する括弧が各開集合で Jacobi 恒等式を満たすものとする。
+
+分類の参照版\cite{B}の定理1.1(3)に対応する
+\texttt{NcCubic.theorem113} は非零 Poisson 構造の次の表示と逆構成を与える。
+ある $N=3k+m$、$k\ge1$ と線形座標 $(x_1,\ldots,x_k,u)$ を選べば、
+$x_s=(x_{s1},x_{s2},x_{s3})$、$u=(u_1,\ldots,u_m)$ として
+\[
+ F=\sum_s f_s(x_s,u),\qquad
+ P=\sum_s\partial_{x_{s1}}\wedge\partial_{x_{s2}}\wedge\partial_{x_{s3}},
+ \qquad q=\iota_{dF}P
+\]
+の射影化の制限が与えられた構造である。各 $f_s$ は三次斉次で中心変数 $u$ を共有できる。
+表示に用いる大域切断と多項式括弧の比較は分類の証明に含まれる。
+一方、\cite{A} の正規形定理には一般階数も含まれる。ここで平面制限
+$f_s(x_s,0)$ の滑らかさを仮定すると対象が狭くなる。
+
+\section{商における階数}
+\begin{lemma}\label{lem:line}
+体上の有限次元空間 $T$、$\phi(b\phi)=0$ を全ての $\phi\in T^*$ について満たす
+線形写像 $b:T^*\to T$ と直線 $L\subset T$ をとる。
+$p:T\to T/L$ に対し
+\[
+ \rk(pbp^*)+2\dim(\im b\cap L)=\rk b .
+\]
+従って $L\subset\im b$ ならば階数は $2$ 落ち、それ以外では保たれる。
+\end{lemma}
+\begin{proof}
+$W=\im b$、$W'=b(L^\perp)$ とする。$0\ne b\phi\in L$ ならば
+$b\phi$ が $L$ を張るので $\phi(b\phi)=0$ から $\phi\in L^\perp$ である。
+従って $W'\cap L=W\cap L$ となる。交代性の偏極と有限次元の二重双対同型により
+$bp^*$ の双対は $-pb$ と同一視される。従って
+$\dim W'=\rk(pb)=\dim W-\dim(W\cap L)$ である。
+さらに $p$ を $W'$ に制限して次元公式を適用すれば主張を得る。
+\end{proof}
+
+Lean では \texttt{NcCubic.ProjectiveRank.rank\_quotient\_add} が加法形を与える。\par
+\texttt{NcCubic.Paper.projectiveRank} は階数を $2r$ と書いた
+\cite{A} の補題 \texttt{lem:pg-projective-rank} に対応する。
+交代写像を用いることで標数に制限を置かない。
+
+\begin{proposition}[幾何への適用、形式化中]\label{prop:rank}
+上記の正規形の下で、$q$ とその射影化および $X$ への制限は一般階数 $2k$ を持つ。
+\end{proposition}
+\begin{proof}
+各点で $A_s=(\partial f_s/\partial x_{si})_{i=1}^3$ とする。
+$A_s\ne0$ なら三次元体積元を $A_s$ で縮約した双ベクトルの像は
+$\ker A_s$ である。実際、縮約の反対称性から像はこの平面に含まれ、
+非零成分の平方を行列式とする二次小行列がある。
+$A_s=0$ ならこのブロックは零である。各ブロックは異なる直和因子に値をとる。
+
+滑らかさよりどの座標偏微分も恒等的には零でない。
+実際、一つの変数が現れなければその座標点が特異になる。
+滑らかなこの次元の超曲面は既約である。可約なら正次数の二因子の共通零点が存在し、
+そこで全偏微分が消えるからである。非零二次式は三次の主イデアル $(F)$ に属さず、
+従って $X$ 上でも全 $A_s$ が非零の共通稠密開集合がある。
+
+$x\in V\setminus\{0\}$ での射影化は、直線の自明化を選ぶと
+$\CC x$ による商に対応する。$m>0$ では一般点で $u\ne0$ であり、
+像の中心方向は零なので $x\notin\im q^\sharp$ である。
+$m=0$ では $k\ge2$ であり、$A_s(x_s)=3f_s(x_s)$ が成り立つ。
+一般点で例えば $f_1\ne0$ である。実際、各ブロックが現れるので
+$f_1$ は $F$ の定数倍ではなく、$X$ 上でも恒等的に消えない。
+いずれも補題\ref{lem:line}により階数は保たれる。
+最後に $q^\sharp(dF)=0$ より $X$ 上で射影化は接空間の外積二乗に属する。
+接空間の包含は単射で、双対は全射なので、この外積を周囲で見ても階数は同じである。
+\end{proof}
+
+\section{成分の次元式に関する算術}
+\cite{A} の \texttt{thm:pg-fermat-relative-count} には固定スキーム、固定商、
+相対商の三つの成分問題がある。固定スキームに現れる大きさ $b\ge3$ の部分に
+$3(b-3)+1$ を割り当てると、$N$ の $k$ 部分への分割で和は $3N-8k$ となる。
+相対商に現れる式を $m=N-3k\ge0$ として
+\[
+ \ell(k,m)=\binom{m+2}{3}+k\left(10+6m+3\binom{m+1}{2}\right),
+ \qquad d_k=k(3N-8)+\ell(k,m)-N^2
+\]
+と書く。純粋に中心変数だけを含む項は一度だけ数える。
+\begin{proposition}
+$1\le k$、$3(k+1)\le N$ なら $d_k-d_{k+1}=3(3k-1)m+8>0$ である。
+\end{proposition}
+\begin{proof}
+$C(t)=t(t+1)(t+2)/6$ とおく。展開により
+$\ell(k,m)=C(m)+k(C(m+3)-C(m))$ である。
+従って
+\[
+ \ell(k,m)-\ell(k+1,m-3)
+ = k\big(C(m+3)-2C(m)+C(m-3)\big)=9k(m+1).
+\]
+ここから $3N-8$ を引き $N=3k+m$ を代入する。仮定より $m\ge3$ である。
+\end{proof}
+\texttt{NcCubic.Paper.numbers} はこれらの算術と一般三次式に対する余次元下界の
+正値性をまとめる。スタックの構成、次元の同定および異なる階数の閉包間の
+非包含は別に証明する必要がある。次元の大小だけからは非包含の一方向しか従わない。
+
+\begin{thebibliography}{9}
+\bibitem{A} \emph{滑らかな3次超曲面のPoisson構造　正規形・退化軌跡・モジュライ},
+\href{https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex}{poisson-cubic, A-v66, c427358}.
+\bibitem{B} 形式化の分類参照版、2026年11月4日、定理1.1(3)、印刷頁2--3。
+\href{https://github.com/uedakazushi/nc-cubic-lean/blob/8aab126f77dafa64eb395bf076db11ca8ec8d30c/paper/cubic_poisson_paper_20261104.pdf}{保存した原典}。
+\end{thebibliography}
+\end{document}

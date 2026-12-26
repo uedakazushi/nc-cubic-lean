@@ -83,7 +83,7 @@ def HasBlockNormalForm {N : ℕ} (F : CubicPolynomial N) (P : Trivector N) : Pro
       (∀ s, (f s).IsHomogeneous 3) ∧ HasBlockTrivector P b ∧
       polynomialInBasis F b = ∑ s, rename (blockVariable s) (f s)
 
-/-- OPEN TARGET, not a theorem. Its eventual proof must be named
+/-- Affine statement proved by
 `NcCubic.theorem113_affine`. The full geometric theorem additionally requires
 the representation and lifting results in Section 2 of the source paper. -/
 def AffineClassificationStatement : Prop :=

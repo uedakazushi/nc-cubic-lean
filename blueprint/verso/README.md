@@ -1,7 +1,8 @@
 # Verso Blueprint
 
-2026-11-07 / Blueprint v0.4.0。
-定理1.1(3)の数学的な設計を、公式
+2026-12-27 / v1.0.0
+
+`poisson-cubic` A-v66 の本文と付録の数学的な設計を、公式
 [VersoBlueprint](https://github.com/leanprover/verso-blueprint) の **v4.35.0** で記述する。
 Lean 4.35.0を使う独立したLake packageであり、本文の数式、依存グラフ、進捗表、
 検証済みLean宣言へのリンクをHTMLに、印刷用の静的版をLuaLaTeXでPDFに生成する。
@@ -13,25 +14,26 @@ HTML・PDF 出力は引き続き独立）。
 
 | ファイル | 担当する課題 |
 |---|---|
-| [Blueprint.lean](NcCubicBlueprint/Blueprint.lean) | 元の定理、二段階の目標、実装順、検証の読み方 |
+| [Blueprint.lean](NcCubicBlueprint/Blueprint.lean) | 古典論全体の目標、分類の証明、実装順、検証の読み方 |
 | [Foundations.lean](NcCubicBlueprint/Chapters/Foundations.lean) | P0–P6b：多項式・Hessian・Jacobi・ブロックの逆構成 |
 | [LieTheory.lean](NcCubicBlueprint/Chapters/LieTheory.lean) | L0–L5：非退化形式、support、Lie理論の証拠、三次元分解 |
-| [Completion.lean](NcCubicBlueprint/Chapters/Completion.lean) | A・G0–G2・T：アフィン分類、表示・持上げ・降下、幾何学的完成 |
+| [Completion.lean](NcCubicBlueprint/Chapters/Completion.lean) | A・G0–G2・T：アフィン分類、表示・持上げ・降下、幾何学的分類 |
+| [Classical.lean](NcCubicBlueprint/Chapters/Classical.lean) | 一般階数、葉と退化、Bondal 下界、モジュライ、特殊ブロック、付録 |
 
-全19課題について、主張・仮定・証明設計・実装先候補を記述する。
-未完了課題の証明設計は未形式化の論証である。Leanで検証済みの課題はP0–P5・P6a・P6b・L0–L5・Aの15課題である。
+分類の参照版の定理1.1(3)に対応する19課題は証明済みである。
+A は `NcCubic.theorem113_affine`、T は `NcCubic.theorem113` が証明する。
+`Classical.lean` では [A-v66](../../paper/poisson-cubic.json) の各結論について課題を追跡する。
+分類の証明から一般階数の証明までの差は [Blueprint の概要](../README.md) に記す。
+各章の証明設計と検証済みの Lean 宣言を区別する。以下は分類で使う宣言の例である。
 
 - P1 → `NcCubic.CubicDifferential.hessian_gradient`：微分の次数・Euler・Hessian恒等式と線形性。
 - L0 → `NcCubic.NondegenerateForm.exists_nondegenerate`：無限体上の基点自由な対称形式族に非退化元が存在する。
 - P4 → `NcCubic.CubicDifferential.hessian_basepoint_free`：孤立gradient条件からの基点自由性。
-
 - P6a → `NcCubic.Jacobian.jacobi`：一ブロックのJacobian括弧。関連する9定理を検証済み。
 - L2 → `NcCubic.LieObstruction.no_highest_root_witness`：明示された証拠からの矛盾。
   根基型・最高根型・交差括弧に関する計5定理を検証済み。証拠の存在は含めない。
 
 代表宣言との関連付けだけで課題全体を完了とはしない。
-Aは `NcCubic.theorem113_affine` で証明済み。Tは未証明である。
-`GeometricClassificationStatement` は今後導入する最終型の予定名である。
 
 ## 生成と検査
 
@@ -61,12 +63,11 @@ Macでは日本語対応を含むMacTeXを推奨する。`scripts/blueprint_lual
 各章に固有の参照名と英字の出力パスを指定し、日本語見出しからのURL衝突を避ける。
 生成前にこのHTMLディレクトリを置換し、改名前の章を残さない。
 全体ビルド・公理監査を含めて検証するときはルートで `lake build`。
-元の分類定理の完成判定は `bash scripts/check.sh --complete` で別に行う。
-全19課題を証明し、最終型の独立レビューと完成ゲートを通過した。
+分類は `bash scripts/check.sh --normal-form`、全体の完成は `bash scripts/check.sh --complete`
+で確認する。後者は未完の間は非ゼロで終了する。実行結果は [STATUS](../../docs/STATUS.md)、
+環境に固有の TeX 補完手順は [TEX_RUNTIME](../../docs/TEX_RUNTIME.md) を参照する。
+主原稿の組版は別途ルートで `latexmk papers/nc-cubic-lean.tex` を実行する。
 
-2026-11-13、準備済みクラウド環境で全体ビルド、公理監査、HTMLとLuaLaTeX PDFの生成を検証した。
-日本語PDFからのテキスト抽出と、19課題すべてが証明済みである依存グラフも確認した。
-この環境のTeX補完手順は `docs/TEX_RUNTIME.md` を参照する。
 初回はVersoBlueprint・Versoと補助依存の取得にネットワーク接続が必要。
 この独立した Lake package でも Stacks の Git partial clone が失敗し得るため、
 `scripts/build_blueprint.sh` はルート共通の `scripts/resolve_deps.sh` を呼ぶ。
@@ -85,7 +86,8 @@ GitHub ActionsやGitHub Pagesへの公開は設定していない。
 
 [../tasks.json](../tasks.json) がラベル・依存関係・受入条件・状態の正本である。
 本文の `(uses := "...")` と同時に更新し、ルートで
-`python3 scripts/check_blueprint.py` を実行する。
+`python3 scripts/check_blueprint.py` を実行する。固定した原典のファイルがある場合は
+`python3 scripts/check_blueprint.py --source ../poisson-cubic` でハッシュと網羅性を照合する。
 原典の位置は `source`、実装先候補は `planned_module` に置く。
 これらの候補は存在するファイル・宣言を保証するものではない。
 

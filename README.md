@@ -2,12 +2,28 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-**滑らかな複素三次超曲面の Poisson 構造の正規形を Lean で形式化するプロジェクト。**
+2026-12-27 / v1.0.0
 
-対象は [原論文](paper/cubic_poisson_paper_20261104.pdf) の **定理1.1、第3項**
-（Theorem 1.1.3、印刷 pp. 2–3）です。2026-11-13。
-**原定理の代数的解釈を証明済みです。** 現在の到達点と実行済みの検証は
-[STATUS](docs/STATUS.md) に記載します。
+**滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
+
+対象は [poisson-cubic の A-v66](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex)
+です。[原典の固定情報](paper/poisson-cubic.json) に従い、本文と付録の定理・補題・命題・系・例をすべて追跡します。
+
+**証明済みの出発点** は、非零 Poisson 構造の三変数 Jacobian ブロックへの分解と逆構成です。
+[分類の参照版](paper/cubic_poisson_paper_20261104.pdf) の定理1.1(3)に対応します。
+A-v66 の正規形定理には、ブロック数を $k$ とすると周囲の射影空間と超曲面の
+両方で一般階数が $2k$ になるという結論もあります。直線商の階数補題と成分の次元式の算術を [Lean で検証](NcCubic/Classical.lean) しました。一般階数そのもの、成分の幾何的同定は未完です。
+
+| 範囲 | 目標 |
+|---|---|
+| 正規形と一般階数 | 直線による商での階数変化、一般階数、ブロックの復元 |
+| Poisson 幾何 | Casimir と葉、退化スキーム、Bondal 下界、三次四様体と持上げ障害 |
+| モジュライ | 固定・相対スタック、Fermat 型の成分、非楕円型の成分と特殊ブロック |
+| 付録 | 完全交叉における存在判定、トーリック多様体・等質空間の結果 |
+
+個々の主張と証明の対応は [Blueprint](blueprint/README.md)、
+検証を実施した範囲と制約は [STATUS](docs/STATUS.md) を参照してください。
+量子化と非可換復元を扱う別論文は対象外です。
 
 ## 最初に読むもの
 
@@ -15,7 +31,8 @@
 2. [Blueprint](blueprint/README.md)：数学的な依存関係、原論文とLeanの対応。
 3. [研究ノート](docs/RESEARCH_NOTES.md)：Bertiniを置き換える線形代数の証明など。
 4. [ライブラリ調査](docs/LIBRARIES.md)：mathlib / Axiom Stacks の具体的な利用先。
-5. [Codexでの開始手順](docs/CODEX.md)：環境の準備と、そのまま使える最初の指示。
+5. [Codexでの開始手順](docs/CODEX.md)：環境の準備と作業の進め方。
+6. [形式化の主原稿](papers/nc-cubic-lean.tex)：証明済みの結果と形式化の方法。
 
 ## 実行
 
@@ -25,6 +42,7 @@ SHA-256 はストリーミング計算を使います（Python 3.11 固有の AP
 
 ```bash
 bash scripts/bootstrap.sh  # 必要な場合のみ初回環境準備
+source scripts/env.sh
 lake build
 ```
 
@@ -40,14 +58,26 @@ mathlib・Stacks のソースや `.olean` を重複取得・コンパイルし�
 独立したビルドにも適用されます。いずれも固定済みのlockfileを使い、
 失敗時に限り `Stacks` の不完全なpartial cloneを修復します。
 未解決の場合は失敗を報告し、既存の checkout を無断で削除しません。
-最終定理の完成確認は別のコマンドです。
+
+### 何を検証するか
 
 ```bash
-bash scripts/check.sh --complete
+python3 scripts/check_blueprint.py       # ローカルの課題・Verso の整合性
+python3 scripts/next_task.py             # 依存関係を満たした次の課題
+bash scripts/check.sh --classical-check  # A-v66 の追加分をビルドし、型と公理を検査
+bash scripts/check.sh                    # 現在の Lean ライブラリと公理監査
+bash scripts/check.sh --normal-form      # 参照版の定理1.1(3)に関する19課題
+bash scripts/check.sh --complete         # A-v66 全体。未完の間は非ゼロで終了
 ```
 
-最終ゲートは、全課題の証明・元の幾何学的な最終型・公理監査・独立レビューを検査します。
-`lake build` は通常の Lean ビルドに加え、公理監査、Stacks アダプターの検証、Verso HTMLとLuaLaTeX PDFの生成まで要求します。最終定理の確認には上記の完成ゲートも使います。
+原典と照合するには、上記のコミットの `poisson-cubic` を隣に用意して
+`python3 scripts/check_blueprint.py --source ../poisson-cubic` を実行します。
+ファイルのハッシュと対象の網羅性を照合します。各 Lean 宣言の仮定・結論が原典に
+対応するかは別途レビューします。`lake build` の成功だけでは全目標の達成を意味しません。
+
+主原稿はルートで `latexmk papers/nc-cubic-lean.tex` を実行して組版します。
+LuaLaTeX と日本語対応の TeX Live が必要です。PDF と SyncTeX は `build/` に生成されます。
+下記の Verso Blueprint とは別の原稿です。
 
 ## 固定した基盤
 
@@ -65,20 +95,22 @@ bash scripts/check.sh --complete
 
 ## コードと証明状態
 
-**元の幾何学的定理を証明済みです。**
+### 証明済みの正規形と逆構成
+
 [`NcCubic/Completion.lean`](NcCubic/Completion.lean) の
 `NcCubic.theorem113 : NcCubic.Geometry.GeometricClassificationStatement` が、
 実際の非零Poisson双ベクトルの正規形と逆方向を証明します。
 任意の双ベクトルの標準表示、元の外積三乗との複素線形同型、Jacobi持上げ、
-全開集合上の括弧比較まで接続し、19課題すべてを証明しました。
+全開集合上の括弧比較まで接続し、この分類に必要な19課題を証明しました。
 アフィン分類 `theorem113_affine` も保持しています。
 
 対象は代数的な切断で、Poisson条件は標準的な誘導括弧のJacobi恒等式で定義します。
-最終型と実際の証明依存は原論文に対して独立レビュー済みです。
+分類の最終型と実際の証明依存は参照版に対して独立レビュー済みです。
+
 - `NcCubic/Statement.lean`：仮定・座標変換・ブロック正規形と、アフィン分類の
   **目標命題の定義**。この定義自体は分類定理の証明ではありません。
 - `NcCubic/Jacobian.lean`：三方向のJacobian括弧の基本恒等式。
-- `NcCubic/LieObstruction.lean`：原論文の式(3.2)から共通零点を得る補題。
+- `NcCubic/LieObstruction.lean`：分類参照版の式(3.2)から共通零点を得る補題。
 - `blueprint/tasks.json`：依存関係、各課題の受入条件、現在の状態。
 - `scripts/Audit.lean`：プロジェクト内の全公開宣言の推移的な公理依存を検査。
 
@@ -88,17 +120,16 @@ bash scripts/check.sh --complete
 ## 保存と運用
 
 このリポジトリの現行ファイルだけで作業を再開できる構成です。
-GitHub Actions、PR、外部サービスへの通知は必須ではありません。
+通常の保存には main への直接のコミットと push を使います。GitHub Actions の追加・起動は行いません。
 Codexは `AGENTS.md` に従い、小さい証明単位で検証・保存し、次の課題へ進みます。
-原論文は変更せず、SHA256を `paper/source.json` に記録しています。
+同梱の分類参照版は変更せず、SHA-256 を `paper/source.json` に記録しています。
 既存論文の内容、今回確認した数学、Leanで検証した命題は区別します。
 
 ## Verso Blueprint
 
 日本語の数学的本文を [`blueprint/verso`](blueprint/verso/README.md) に置く。
-Blueprint v0.4.0では、全19課題の正確な主張・仮定・証明設計・原典の位置・
-実装先候補を整理した。アフィン分類と元の幾何学的定理の完成条件を分け、
-条件付きの障害計算と証拠の存在定理も区別する。
+分類を扱う3章に続き、`Classical.lean` で A-v66 への拡張を扱う。
+各課題の主張・仮定・依存関係と Lean での証明状態を区別して記す。
 `leanprover/verso-blueprint` の固定版で、数式・依存グラフ・進捗表・
 証明済みLean宣言へのリンクを生成する。ルートで `bash scripts/build_blueprint.sh` を実行すると、
 HTML と LuaLaTeX 製 PDF を同時生成する。PDF のためには MacTeX / TeX Live の
@@ -107,10 +138,9 @@ HTML と LuaLaTeX 製 PDF を同時生成する。PDF のためには MacTeX / T
 全体ビルド・HTML・日本語PDF生成の検証は [STATUS](docs/STATUS.md) を参照する。
 作業環境のTeX補完手順は [TEX_RUNTIME](docs/TEX_RUNTIME.md) に記載する。
 
-### 単一コマンドのデフォルトビルド（v0.3.0）
+### 単一コマンドのデフォルトビルド
 
-Lean 4.35.0 と Lake が利用できる場合、clone したリポジトリの
-**ルートで `lake build` を実行するだけ**で、次が順に実行される設定です。
+Lean 4.35.0、Lake と上記の TeX 環境を用意し、ルートで `lake build` を実行します。
 
 1. `NcCubic` のビルド
 2. ソース整合性チェック、プロジェクト全宣言の公理監査
@@ -118,7 +148,7 @@ Lean 4.35.0 と Lake が利用できる場合、clone したリポジトリの
 4. Axiom Stacks のKoszulアダプターの個別ビルド・公理監査
 5. Verso Blueprint のHTMLとLuaLaTeX製PDFの生成、および両出力の存在チェック
 
-依存構成の最適化（2026-11-08）：`integrations/stacks` と `blueprint/verso` の
+`integrations/stacks` と `blueprint/verso` の
 `packagesDir = "../../.lake/packages"` により、固定したGit checkout・コンパイル済み
 Mathlib/Stacks・Verso依存をルートと共有する。各 workspace 固有の `.lake/build`、
 HTML・PDF 出力、および検証ターゲットは独立である。
@@ -140,10 +170,6 @@ PDF は静的な印刷版で、依存グラフの対話操作はHTML版に残る
 指定しているので、デフォルトターゲットを再帰起動しません。
 
 開発中にLeanソースだけを速く検証するには `lake build NcCubic`。
-完全な数学的最終判定には従来通り `bash scripts/check.sh --complete`。
-最初の `lake build` はVersoの追加依存をネットワークから取得する必要があり、
-依存の競合・環境制限で失敗する可能性があります。失敗は無視しません。
-**2026-11-07、公開済みクラウド環境で全体ビルドとHTML生成が成功しました。**
-クリーンな新規cloneでの全依存再取得は未検証です。
-
-リポジトリ名は `uedakazushi/nc-cubic-lean` です。Lean の `NcCubic` 名前空間と Lake の `nc_cubic` package 名は意図的にそのまま保持します。旧リポジトリ名の GitHub URL はリダイレクトされますが、Codex の環境・Git remote には新URLを使用してください。
+最初の `lake build` では Verso 等の追加依存の取得にネットワークが必要です。
+以後も依存の取得・ビルド・監査・組版の結果を区別して記録します。
+リポジトリ名は `uedakazushi/nc-cubic-lean`、名前空間は `NcCubic`、Lake のパッケージ名は `nc_cubic` です。

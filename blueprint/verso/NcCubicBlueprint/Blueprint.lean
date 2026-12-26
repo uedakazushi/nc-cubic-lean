@@ -7,6 +7,7 @@ import NcCubic
 import NcCubicBlueprint.Chapters.Foundations
 import NcCubicBlueprint.Chapters.LieTheory
 import NcCubicBlueprint.Chapters.Completion
+import NcCubicBlueprint.Chapters.Classical
 
 open Verso.Genre
 open Verso.Genre.Manual
@@ -17,12 +18,14 @@ open Informal
 tag := "nc-cubic-blueprint"
 %%%
 
-2026-11-13 / Blueprint v0.4.0。
-原典は同梱の `paper/cubic_poisson_paper_20261104.pdf`、対象は
-定理1.1第3項（印刷 pp.2–3）と、その証明に必要な §2–3 である。
+2026-12-27 / Blueprint v1.0.0
 
-*元の幾何学的定理1.1(3)を証明済み。* P0–P5・P6a・P6b・L0–L5・A・G0–G2・Tの全19課題が完了した。
-以下は各課題の主張・仮定・証明と検証済みのLean宣言を与える。
+`paper/poisson-cubic.json` に固定した `poisson-cubic` A-v66 の本文・付録にある
+定理・補題・命題・系・例をすべて形式化する。分類を扱う3章の節番号・定理番号は、
+分類の参照版 `paper/cubic_poisson_paper_20261104.pdf` に従う。
+
+*参照版の定理1.1(3)を証明済み。* 分類の19課題は正規形と逆構成を与える。
+A-v66 の一般階数を含む正規形定理とその先の課題は `Classical.lean` で扱う。
 
 # 目標と規約
 %%%
@@ -44,7 +47,10 @@ $$`\{x_{s1},x_{s2}\}=\partial_{x_{s3}}f_s,\quad\{x_{s2},x_{s3}\}=\partial_{x_{s1
 
 で、異なる active ブロックの間と $`\{u_\alpha,-\}` は0。
 $`m=0`、$`k=1` を排除しない。座標・ブロック順序・中心三次式の配分の一意性は主張しない。
-一般階数、退化スキーム、量子化は今回の目標に含めない。
+
+A-v66 では、$`2k` が周囲の射影空間と $`X` 上の一般階数であることも必要になる。
+この結論を得るには、錐上でブロックの階数を加えた後、Euler 方向で商を取る際に
+一般点で階数が落ちないことを両方の空間で確かめる。
 
 # 実装の道筋
 %%%
@@ -58,8 +64,10 @@ file := "roadmap"
    L3・L4 の証拠の存在、L5 の三次元ブロック分解を順に示す。
 3. アフィン分類：P5 で多項式を分解し、P6b の複数ブロックの逆構成と合わせて A を証明する。
 4. 幾何への接続：G0 の表示、G1 の Jacobi 持上げ、G2 の比較・降下を証明して T を閉じる。
+5. 古典論の全体：一般階数から退化・葉・Bondal 下界、固定・相対モジュライへ進む。
+   付録の完全交叉などの結果も対象に含める。
 
-アフィン核心に加え、G0–G2の幾何学的表示・持上げ・比較と最終定理Tまで接続した。
+アフィン核心に加え、G0–G2の幾何学的表示・持上げ・比較と分類定理Tまで接続した。
 既存 API と未確認の適用条件は `docs/LIBRARIES.md` に分けて記録する。
 ファイル候補は将来の配置案であり、存在する Lean 宣言の一覧ではない。
 
@@ -69,19 +77,21 @@ tag := "verification"
 file := "verification"
 %%%
 
-各ラベルは `blueprint/tasks.json` の19課題と一対一に対応する。
+各課題のラベルは `blueprint/tasks.json` の課題と一対一に対応する。
 そこに依存関係・受入条件・状態・検証済み宣言を置き、本文の依存辺と照合する。
 L群は一般の基点自由な形式族についての補題群で、P3・P4 との結合は A で行う。
 未証明の設計には証明完了を表すディレクティブを付けない。
 命題の定義や一つの補助定理の検証だけで課題を完了にしない。
 
 ルートの `lake build` は証明ライブラリ、公理監査、Stacks アダプター、依存グラフの照合、
-この HTML と LuaLaTeX PDF の生成を実行する。分類定理の完成確認は別の
-`bash scripts/check.sh --complete` で行う。最終型の独立レビューとこの完成ゲートも通過した。
+この HTML と LuaLaTeX PDF の生成を実行する。参照版の分類は
+`bash scripts/check.sh --normal-form`、A-v66 全体の完成は
+`bash scripts/check.sh --complete` で別々に判定する。
 
 {include 0 NcCubicBlueprint.Chapters.Foundations}
 {include 0 NcCubicBlueprint.Chapters.LieTheory}
 {include 0 NcCubicBlueprint.Chapters.Completion}
+{include 0 NcCubicBlueprint.Chapters.Classical}
 
 {blueprint_graph}
 

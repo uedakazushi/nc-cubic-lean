@@ -13,7 +13,8 @@ ready = sorted(
     key=lambda task: (task.get('priority', 100), task['id']))
 if ready:
     for i, task in enumerate(ready, 1):
-        print(f"{i}. {task['id']}: {task['title']}")
+        label = task.get('source_label') or ('補助課題' if 'source_label' in task else '分類')
+        print(f"{i}. {task['id']} [{label}] {task['title']}")
         print(f"   Acceptance: {task['acceptance']}")
 else:
     print('No ready task. Inspect blockers, or run scripts/check.sh --complete if all nodes are proved.')

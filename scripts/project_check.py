@@ -12,6 +12,8 @@ import subprocess
 import sys
 import tempfile
 
+from check_blueprint import BASE, check, endpoints
+
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = re.compile(r'\b(sorry|admit|axiom|sorryAx|native_decide|unsafe|implemented_by)\b|debug\.skipKernelTC')
 
@@ -39,7 +41,10 @@ def code_only(text):
 
 def main():
     check_tmp = ROOT / '.lake' / 'nc-cubic-checks'
-    if '--lean-check' in sys.argv or '--complete' in sys.argv:
+    mode = sys.argv[1] if len(sys.argv) == 2 else ""
+    if len(sys.argv) > 2 or mode not in {"", "--lean-check", "--normal-form", "--complete", "--classical-check"}:
+        raise SystemExit("Unknown project check mode")
+    if mode:
         check_tmp.mkdir(parents=True, exist_ok=True)
     tasks = json.loads((ROOT / 'blueprint/tasks.json').read_text())
     nodes = {t['id']: t for t in tasks['tasks']}
@@ -53,6 +58,7 @@ def main():
         for dep in nodes[key]['depends_on']: visit(dep)
         visiting.remove(key); visited.add(key)
     for key in nodes: visit(key)
+    check(nodes)
     modules = sorted((ROOT / 'NcCubic').rglob('*.lean'))
     imports = set(re.findall(r'^\s*(?:public\s+)?import\s+(NcCubic\.[\w.]+)',
                             (ROOT / 'NcCubic.lean').read_text(), re.M))
@@ -77,7 +83,8 @@ def main():
             digest.update(chunk)
     if digest.hexdigest() != provenance['sha256']:
         raise SystemExit('Original paper checksum differs from source.json')
-    proved = []
+    proved, examples = [], []
+    focused = mode == '--classical-check'
     for task in nodes.values():
         if task['status'] not in {'open', 'in_progress', 'proved'}:
             raise SystemExit(f"Invalid task status: {task['id']}")
@@ -88,11 +95,33 @@ def main():
                 raise SystemExit(f"Invalid theorem name in task {task['id']}")
             if any(nodes[d]['status'] != 'proved' for d in task['depends_on']):
                 raise SystemExit(f"Unproved dependency of proved task {task['id']}")
+            key = task['id']
+            if focused and key in BASE:
+                continue
             proved.extend(task['declarations'])
-    if '--lean-check' in sys.argv:
+            if key not in BASE:
+                statement, proof = endpoints(key)
+                examples.append(f'example : {statement} := {proof}\n')
+    if mode in {'--normal-form', '--complete'}:
+        required = set(nodes) if mode == '--complete' else BASE
+        missing = [k for k in nodes if k in required and nodes[k]['status'] != 'proved']
+        if missing:
+            raise SystemExit(f'{mode} OPEN ({len(missing)} tasks): ' + ', '.join(missing))
+        if tasks.get('geometric_statement_review') != 'passed':
+            raise SystemExit('Original geometric statement has not passed the semantic review')
+        completion = ROOT / 'NcCubic/Completion.lean'
+        if not re.search(r'\btheorem\s+theorem113\b', code_only(completion.read_text())):
+            raise SystemExit('Missing theorem declaration theorem113')
+    library = 'NcCubic.Classical' if focused else 'NcCubic'
+    if mode in {'--normal-form', '--complete', '--classical-check'}:
+        subprocess.run([sys.executable, str(ROOT / 'scripts/dependency_info.py'), 'check'], cwd=ROOT, check=True)
+        subprocess.run(['lake', 'build', library], cwd=ROOT, check=True)
+        if not focused:
+            subprocess.run(['lake', 'env', 'lean', 'scripts/Audit.lean'], cwd=ROOT, check=True)
+    if mode:
         names = sorted(set(proved))
         quoted_names = ', '.join('`' + name for name in names)
-        body = ('import NcCubic\nimport Lean.Elab.Command\n'
+        body = (f'import {library}\nimport Lean.Elab.Command\n'
                 'open Lean Elab Command\n'
                 'run_cmd do\n'
                 f'  let names : Array Name := #[{quoted_names}]\n'
@@ -102,37 +131,21 @@ def main():
                 '    | .thmInfo _ => pure ()\n'
                 '    | _ => throwError "Claimed proof is not a theorem: {name}"\n'
                 f'  logInfo "Verified {len(names)} claimed theorem declarations."\n')
-        if nodes['A']['status'] == 'proved':
+        body += ''.join(examples)
+        if focused:
+            # Use the same transitive audit with only the new modules imported.
+            body = (ROOT / 'scripts/Audit.lean').read_text().replace('import NcCubic\n', 'import NcCubic.Classical\n', 1) + '\n' + body.split('import Lean.Elab.Command\n', 1)[1]
+        if not focused and nodes['A']['status'] == 'proved':
             body += 'example : NcCubic.AffineClassificationStatement := NcCubic.theorem113_affine\n'
-        if nodes['T']['status'] == 'proved':
+        if not focused and nodes['T']['status'] == 'proved':
             body += 'example : NcCubic.Geometry.GeometricClassificationStatement := NcCubic.theorem113\n'
         with tempfile.NamedTemporaryFile('w', suffix='.lean', dir=check_tmp, delete=False) as f:
             f.write(body); temp_path = Path(f.name)
         try:
             subprocess.run(['lake', 'env', 'lean', str(temp_path)], cwd=ROOT, check=True)
         finally: temp_path.unlink(missing_ok=True)
-    if '--complete' in sys.argv:
-        missing = [t['id'] for t in nodes.values() if t.get('required', True) and t['status'] != 'proved']
-        if missing: raise SystemExit('MAIN THEOREM OPEN: ' + ', '.join(missing))
-        if tasks.get('geometric_statement_review') != 'passed':
-            raise SystemExit('Original geometric statement has not passed the semantic review')
-        completion = ROOT / 'NcCubic/Completion.lean'
-        if not completion.is_file(): raise SystemExit('Missing final theorem module NcCubic/Completion.lean')
-        # The required module must contain a checked theorem, not just a Prop definition.
-        if not re.search(r'\btheorem\s+theorem113\b', code_only(completion.read_text())):
-            raise SystemExit('Missing theorem declaration theorem113')
-        subprocess.run([sys.executable, str(ROOT / 'scripts/dependency_info.py'), 'check'], cwd=ROOT, check=True)
-        subprocess.run(['lake', 'build', 'NcCubic'], cwd=ROOT, check=True)
-        subprocess.run(['lake', 'env', 'lean', 'scripts/Audit.lean'], cwd=ROOT, check=True)
-        body = ('import NcCubic\n'
-                'example : NcCubic.AffineClassificationStatement := NcCubic.theorem113_affine\n'
-                'example : NcCubic.Geometry.GeometricClassificationStatement := NcCubic.theorem113\n'
-                '#print axioms NcCubic.theorem113\n')
-        with tempfile.NamedTemporaryFile('w', suffix='.lean', dir=check_tmp, delete=False) as f:
-            f.write(body); temp_path = Path(f.name)
-        try: subprocess.run(['lake', 'env', 'lean', str(temp_path)], cwd=ROOT, check=True)
-        finally: temp_path.unlink(missing_ok=True)
-        print('Original theorem completion gate passed.')
+    if mode in {'--normal-form', '--complete'}:
+        print(f'{mode} completion gate passed.')
     print(f'Project metadata and production coverage checked ({len(modules)} modules, {len(nodes)} tasks).')
 
 if __name__ == '__main__':

@@ -30,7 +30,7 @@ def HasStandardRepresentative {n : ℕ} {Z : Scheme}
     (algebraicBivectorBracket _ π).bracket U a b =
       (hypersurfaceGlobalBracket ι F P hF hideal).bracket U a b
 
-/-- OPEN algebraic version of the original geometric classification. No
+/-- Algebraic classification proved by `NcCubic.theorem113`. No
 representation, lifting, or comparison result is included as a hypothesis. -/
 def GeometricClassificationStatement : Prop :=
   ∀ (n : ℕ), 5 ≤ n+1 → ∀ (Z : Scheme) (ι : Z ⟶ ProjectiveAmbient n)

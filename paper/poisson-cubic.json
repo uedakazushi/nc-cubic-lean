@@ -1,0 +1,304 @@
+{
+  "repository": "uedakazushi/poisson-cubic",
+  "commit": "c427358d0be2792f77c78571b88cea8defbe05c0",
+  "version": "A-v66",
+  "main": "papers/poisson-cubic.tex",
+  "sha256": {
+    "papers/poisson-cubic.tex": "7d404a237fd7b5f9853981080cfb1af37e0d79ff1efc39ef58f87ed1ed883604",
+    "papers/support/papers/common.tex": "82c8910e7e528cc307001bc01ffd61c73da2f80c2f6c841c12a14c8eec2d1d18",
+    "papers/support/papers/sections/poisson_geometry.tex": "3b04e247764a328df3bf4dbac3208aa3ae952e1fc20b8f51a89288e452dc3533",
+    "papers/support/papers/sections/bondal_cubic.tex": "6c96522a0a214076c6796879d4f8a34305ea65ccf7dbf052340554a8129bfbcf",
+    "papers/support/papers/sections/poisson_moduli_stacks.tex": "0ce22f792cf4deedfa63342ca0783fea58f53a854197e95ca83237eff841e52e",
+    "papers/support/papers/sections/fermat_relative_poisson_components.tex": "8895d790cbf7759643893292119c2fac23dfe211d6d2cd5255f753799e2a2da0",
+    "papers/support/papers/sections/nonelliptic_poisson_components.tex": "12ab17ac246bde7f269782476d72bc06d4f71fd129723c2da84490d0fa05a26e",
+    "papers/support/papers/sections/special_poisson_blocks.tex": "fbcc38ce3cb6369238bc360ff34528da2bf68c70cb19548c91f7adbc1a29c405",
+    "papers/support/papers/sections/complete_intersections.tex": "cfef0e3a72caa1c15acc1071fb991f3b12529eb7213901721798f3e9f42b2684",
+    "papers/support/papers/references_poisson_cubic.tex": "0dffa51dd5b4106f97b0fe0498055f46958414d9f276f9f721b80b76c3c0e46d",
+    "computations/nonelliptic_components_certificate.json": "f5c9f953b1e177742f279ba746521aee02073e949117e99ce8855fca6c41cb7e",
+    "computations/verify_hessian_split_obstruction.py": "215b2b24257197eedee0d6395ee811c8d4ef1b22ee12cd759907956fdd41f946",
+    "computations/verify_nonelliptic_components.py": "8a051784db91a98ad07dc87b1ec5865e22a8709a23e1a562038722e7432f013e"
+  },
+  "claims": {
+    "lem:pg-gradient": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Gradient"
+      ]
+    },
+    "lem:pg-euler": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Euler"
+      ]
+    },
+    "prop:pg-represent": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Represent"
+      ]
+    },
+    "prop:pg-jacobi-extension": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Jacobi"
+      ]
+    },
+    "lem:pg-linearize": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Linearize"
+      ]
+    },
+    "lem:pg-nondegenerate-pencil": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Pencil"
+      ]
+    },
+    "lem:pg-basepoint-free-lie": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Lie"
+      ]
+    },
+    "lem:pg-quadratic-lie": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Quadratic"
+      ]
+    },
+    "lem:pg-projective-rank": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "ProjectiveRank"
+      ]
+    },
+    "thm:pg-normal": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Normal"
+      ]
+    },
+    "ne:blocks": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Blocks"
+      ]
+    },
+    "cor:pg-generic": {
+      "kind": "corollary",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Generic"
+      ]
+    },
+    "prop:pg-casimir": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Casimir"
+      ]
+    },
+    "prop:pg-log": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Log"
+      ]
+    },
+    "prop:pg-first-integrals": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Integrals"
+      ]
+    },
+    "prop:pg-leaf-closure": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Closure"
+      ]
+    },
+    "prop:pg-deg-ideal": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Ideal"
+      ]
+    },
+    "lem:pg-critical-cover": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Cover"
+      ]
+    },
+    "prop:pg-deg-support": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Support"
+      ]
+    },
+    "prop:pg-zero-ci": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "ZeroCI"
+      ]
+    },
+    "ex:pg-fermat-threefold-leaves-zeros": {
+      "kind": "example",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Threefold"
+      ]
+    },
+    "prop:pg-split-elliptic": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Elliptic"
+      ]
+    },
+    "cor:pg-cubic-fourfold-elliptic": {
+      "kind": "corollary",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Hessian"
+      ]
+    },
+    "ex:pg-reducible-hessian-no-rank-four": {
+      "kind": "example",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Reducible"
+      ]
+    },
+    "prop:pg-triple-lifting-obstruction": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Lifting"
+      ]
+    },
+    "cor:pg-split-lifting-obstruction": {
+      "kind": "corollary",
+      "file": "papers/support/papers/sections/poisson_geometry.tex",
+      "tasks": [
+        "Obstruction"
+      ]
+    },
+    "thm:pg-bondal": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/bondal_cubic.tex",
+      "tasks": [
+        "Bondal"
+      ]
+    },
+    "prop:pg-fixed-stack-algebraic": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/poisson_moduli_stacks.tex",
+      "tasks": [
+        "Fixed"
+      ]
+    },
+    "thm:pg-relative-stack-algebraic": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/poisson_moduli_stacks.tex",
+      "tasks": [
+        "Relative"
+      ]
+    },
+    "thm:pg-fermat-relative-count": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/fermat_relative_poisson_components.tex",
+      "tasks": [
+        "FermatScheme",
+        "FermatStack",
+        "RelativeCount"
+      ]
+    },
+    "ne:main": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/nonelliptic_poisson_components.tex",
+      "tasks": [
+        "Nonelliptic"
+      ]
+    },
+    "ne:smooth": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/nonelliptic_poisson_components.tex",
+      "tasks": [
+        "Smooth"
+      ]
+    },
+    "ne:rank": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/nonelliptic_poisson_components.tex",
+      "tasks": [
+        "Minor"
+      ]
+    },
+    "prop:pg-zero-restriction": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/special_poisson_blocks.tex",
+      "tasks": [
+        "ZeroBlock"
+      ]
+    },
+    "prop:pg-fermat-thickening": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/special_poisson_blocks.tex",
+      "tasks": [
+        "Thickening"
+      ]
+    },
+    "lem:ci-low-twist-vanishing": {
+      "kind": "lemma",
+      "file": "papers/support/papers/sections/complete_intersections.tex",
+      "tasks": [
+        "Vanishing"
+      ]
+    },
+    "thm:ci-poisson-existence": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/complete_intersections.tex",
+      "tasks": [
+        "CI"
+      ]
+    },
+    "prop:toric-poisson": {
+      "kind": "proposition",
+      "file": "papers/support/papers/sections/complete_intersections.tex",
+      "tasks": [
+        "Toric"
+      ]
+    },
+    "thm:homogeneous-poisson": {
+      "kind": "theorem",
+      "file": "papers/support/papers/sections/complete_intersections.tex",
+      "tasks": [
+        "Homogeneous"
+      ]
+    }
+  },
+  "auxiliaries": [
+    "BlockRank",
+    "Numbers",
+    "Fibres",
+    "Family"
+  ]
+}

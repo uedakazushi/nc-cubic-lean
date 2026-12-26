@@ -112,5 +112,5 @@ tag := "geometric-classification"
 :::
 
 最終型と実際の証明依存は、原論文の定理1.1(3)の代数的解釈と独立に照合した。
-全production宣言の公理監査と `bash scripts/check.sh --complete` が最終ゲートである。
+全production宣言の公理監査と `bash scripts/check.sh --normal-form` が最終ゲートである。
 一般階数、退化スキーム、moduli、量子化は第3項の完成条件に含めない。

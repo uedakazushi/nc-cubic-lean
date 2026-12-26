@@ -1,0 +1,47 @@
+/- Entry points for reviewed statements of poisson-cubic A-v66. -/
+module
+
+public import NcCubic.ProjectiveRank
+public import NcCubic.FermatDimensions
+
+@[expose] public section
+namespace NcCubic.Paper
+open Module LinearMap
+open scoped Classical
+
+/-- A bivector is represented by its alternating sharp map. The formula
+uses the quotient and its transpose directly, independently of quotientSharp. -/
+def ProjectiveRankStatement : Prop :=
+  ∀ (K V : Type) [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    (b : Dual K V →ₗ[K] V) (L : Submodule K V) (r : ℕ),
+    (∀ φ : Dual K V, φ (b φ) = 0) → finrank K L = 1 → finrank K b.range = 2 * r →
+    finrank K (L.mkQ.comp (b.comp L.mkQ.dualMap)).range =
+      if L ≤ b.range then 2 * r - 2 else 2 * r
+
+theorem projectiveRank : ProjectiveRankStatement := by
+  intro K V _ _ _ _ b L r hb hL hr
+  exact ProjectiveRank.projective_rank_of_rank_eq hb hL hr
+
+open FermatDimensions
+
+/-- Arithmetic used for component counts. No assertion that a given
+scheme or stack actually has these numerical dimensions is made here. -/
+def NumbersStatement : Prop :=
+  (∀ parts : List ℕ, (∀ b ∈ parts, 3 ≤ b) →
+    (parts.map fun b => 3 * (b - 3) + 1).sum = 3 * parts.sum - 8 * parts.length ∧
+    3 * parts.length ≤ parts.sum) ∧
+  (∀ k m : ℕ, allowed k m = (cubics m : ℤ) + (k : ℤ) * ((cubics (m + 3) : ℤ) - cubics m)) ∧
+  (∀ N k m : ℕ, N = 3 * k + m →
+    ((N : ℤ)^2 - (8 * (k : ℤ) + (m : ℤ)^2 + 3 * k * m) + allowed k m - 1) -
+      ((N : ℤ)^2 - 1) = relativeDim N k) ∧
+  (∀ N k : ℕ, 3 * (k + 1) ≤ N → relativeDim N k - relativeDim N (k + 1) =
+    3 * (3 * (k : ℤ) - 1) * ((N : ℤ) - 3 * k) + 8) ∧
+  (∀ N k l : ℕ, 1 ≤ k → k < l → 3 * l ≤ N → relativeDim N l < relativeDim N k) ∧
+  (∀ N k : ℕ, 2 ≤ k → 3 * k ≤ N → 0 < codimBound N k)
+
+theorem numbers : NumbersStatement :=
+  ⟨fixedDim_sum, allowed_eq_block_sum, fun _ _ _ => relativeDim_eq_quotient,
+    fun _ _ => relativeDim_sub_succ, fun _ _ _ => relativeDim_strictAnti,
+    fun _ _ => codimBound_pos⟩
+
+end NcCubic.Paper

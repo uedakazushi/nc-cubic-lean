@@ -350,3 +350,6 @@ public import NcCubic.Geometry.GeometricRepresentationCore
 public import NcCubic.Geometry.GeometricRepresentation
 public import NcCubic.Completion
 public import NcCubic.Geometry.GeometricRepresentationEquiv
+public import NcCubic.FermatDimensions
+public import NcCubic.ProjectiveRank
+public import NcCubic.Classical
