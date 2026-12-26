@@ -48,9 +48,9 @@ def chartEquiv (I : GrIdeal σ) (a : σ) :
       rw [Ideal.map_span, Set.image_singleton,map_sub,map_one])).trans
         (DoubleQuot.quotQuotEquivQuotSup I.toIdeal (Ideal.span {X a - 1})))
 
-theorem slice_dim (hc : CompleteIntersection I ds)
-    {d : ℕ} (hd : Fintype.card σ = ds.length + d + 1) (a : σ)
-    (hp : slice I a ≠ ⊤) : ringKrullDim (MvPolynomial σ ℂ ⧸ slice I a) = ↑d := by
+theorem slice_dim_add (hc : CompleteIntersection I ds)
+    (a : σ) (hp : slice I a ≠ ⊤) :
+    ringKrullDim (MvPolynomial σ ℂ ⧸ slice I a) + ↑(ds.length + 1) = ↑(Fintype.card σ) := by
   obtain ⟨fs,rfl,_,he,hr⟩ := hc
   have heq : Ideal.ofList (fs.map Prod.fst ++ [X a - 1]) = slice I a := by
     rw [Ideal.ofList_append, he, Ideal.ofList_singleton]; rfl
@@ -60,9 +60,14 @@ theorem slice_dim (hc : CompleteIntersection I ds)
     exact ⟨hr.toIsWeaklyRegular,slice_regular (𝒜 := quotientGrading I) (Join.degree I a)⟩
   have hdim := dim_eq _ hreg (by rwa [heq])
   rw [heq, List.length_append,List.length_map,List.length_singleton] at hdim
-  apply Join.eq_nat_of_add_eq (m := fs.length+1)
-  rw [List.length_map] at hd
-  exact hdim.trans (congrArg Nat.cast (by omega))
+  rw [List.length_map]
+  exact hdim
+
+theorem slice_dim (hc : CompleteIntersection I ds)
+    {d : ℕ} (hd : Fintype.card σ = ds.length + d + 1) (a : σ)
+    (hp : slice I a ≠ ⊤) : ringKrullDim (MvPolynomial σ ℂ ⧸ slice I a) = ↑d := by
+  apply Join.eq_nat_of_add_eq (m := ds.length+1)
+  exact (slice_dim_add hc a hp).trans (congrArg Nat.cast (by omega))
 
 theorem chart_dim (hc : CompleteIntersection I ds)
     {d : ℕ} (hd : Fintype.card σ = ds.length + d + 1) (a : σ) (x : locus I)
@@ -90,5 +95,30 @@ theorem ci_dim (hc : CompleteIntersection I ds)
     obtain ⟨i,hi⟩ := Join.cover I x
     exact (chart_dim hc hd i x hi).ge.trans
       (topologicalKrullDim_subspace_le (locus I) (Join.chart I i : Set _))
+
+theorem ci_card (hc : CompleteIntersection I ds) (hn : Nonempty (locus I)) :
+    ds.length < Fintype.card σ := by
+  obtain ⟨x⟩ := hn
+  obtain ⟨a,ha⟩ := Join.cover I x
+  let e : (Join.chart I a : Set (locus I)) ≃ₜ PrimeSpectrum
+      (Away (quotientGrading I) (Join.coordinate I a)) :=
+    (Proj.basicOpenIsoSpec _ _ (Join.degree I a) Nat.one_pos).hom.homeomorph
+  have hp := (PrimeSpectrum.comap (chartEquiv I a).symm.toRingHom (e ⟨x,ha⟩)).nontrivial
+  have hdim := slice_dim_add hc a (Ideal.Quotient.nontrivial_iff.mp hp)
+  have hle : ((ds.length + 1 : ℕ) : WithBot ℕ∞) ≤ ↑(Fintype.card σ) := by
+    rw [← hdim]
+    exact le_add_of_nonneg_left ringKrullDim_nonneg_of_nontrivial
+  exact_mod_cast hle
+
+theorem ci_positive (hc : CompleteIntersection I ds)
+    (hd : 0 < topologicalKrullDim (locus I)) : ds.length + 2 ≤ Fintype.card σ := by
+  have hn : Nonempty (locus I) := by
+    by_contra h
+    rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).mpr (not_nonempty_iff.mp h)] at hd
+    exact (not_lt_of_ge bot_le) hd
+  have he := ci_card hc hn
+  by_contra h
+  rw [ci_dim hc (d := 0) (by omega),Nat.cast_zero] at hd
+  exact (lt_irrefl _) hd
 
 end NcCubic.Paper.ResidualZero

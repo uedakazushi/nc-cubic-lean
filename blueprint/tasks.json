@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.6.0",
+  "project_version": "1.7.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -731,12 +731,22 @@
         "Numbers"
       ],
       "priority": 15,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "cor:pg-generic",
       "acceptance": "固定X上の一般階数2の被約な射影パラメータ空間をGr(3,V)と同定し、一般の滑らかなXでは非零構造が全て一般階数2であることを示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Generic.rank_two_iff",
+        "NcCubic.Paper.Generic.fixed_ideal",
+        "NcCubic.Paper.Generic.integral",
+        "NcCubic.Paper.Generic.incidence_size",
+        "NcCubic.Paper.Generic.incidence",
+        "NcCubic.Paper.Generic.parametrize",
+        "NcCubic.Paper.Generic.proper",
+        "NcCubic.Paper.Generic.general",
+        "NcCubic.Paper.generic"
+      ]
     },
     {
       "id": "Casimir",
@@ -801,12 +811,19 @@
         "Fibres"
       ],
       "priority": 35,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-first-integrals",
       "acceptance": "双方で一般ファイバーの滑らかな最大階数部分の連結成分が極大な複素解析的symplectic leafであることまで示す。Xの底はm正で重み1がm個と3がk−1個、m零で次元k−2の射影空間。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Integrals.cubicFibre_eq",
+        "NcCubic.Paper.Integrals.symplecticAtlas",
+        "NcCubic.Paper.Integrals.ambient_leaf",
+        "NcCubic.Paper.Integrals.cubic_leaf",
+        "NcCubic.Paper.Integrals.leaves",
+        "NcCubic.Paper.integrals"
+      ]
     },
     {
       "id": "Closure",
@@ -1014,12 +1031,20 @@
         "Normal"
       ],
       "priority": 33,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ex:pg-reducible-hessian-no-rank-four",
       "acceptance": "原稿の四変数の立方和から和の立方を引いた式に二つの立方を足し、滑らかさ・Hessianの可約性・対称化行列の計算と一般階数4の不存在を証明する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.HessianExample.isolated",
+        "NcCubic.Paper.HessianExample.determinant",
+        "NcCubic.Paper.HessianExample.reducible",
+        "NcCubic.Paper.HessianExample.symmetrizers",
+        "NcCubic.Paper.HessianExample.ranks",
+        "NcCubic.Paper.HessianProjector.rank_four",
+        "NcCubic.Paper.reducible"
+      ]
     },
     {
       "id": "Lifting",
