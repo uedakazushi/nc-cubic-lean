@@ -138,8 +138,12 @@ Euler 方向は像に入らない。接超平面の包含とその双対によ�
 tag := "classical-2"
 %%%
 
-:::proposition "Casimir" (uses := "Normal")
+:::proposition "Casimir" (uses := "P2, G2") (lean := "NcCubic.Paper.casimir")
 `prop:pg-casimir`　Poisson超曲面。既約斉次式による射影Poisson超曲面と錐上のCasimir条件の同値、一次中心の基底と超平面のパラメータ空間を示す。mが零なら空。
+:::
+
+:::proof "Casimir"
+射影のイデアル層の安定性から Euler と Hamilton ベクトルの外積の可除性を得る。三次式の微分で縮約し、因子の重複度を用いて各成分を既約式で割り、一次の勾配関係を消去する。逆は局所化と貼合せによる。一次中心はブロックの体積元との縮約の核で、受動座標の張る空間に一致する。射影化を次数付き全射の核で記述し、中心座標がない場合の空性を含める。正規形の存在や一般階数を使わず、指定した体積元の和に直接適用できる。
 :::
 
 :::proposition "Log" (uses := "Normal")

@@ -1,21 +1,23 @@
 # 現在の状態
 
-2026-12-27 / v1.2.0
+2026-12-27 / v1.3.0
 
 ## A-v66 の形式化は進行中
 
-[原稿](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の定理7・命題15・補題12・系3・例2を対象とする。分類の19課題と新規45課題の計64課題のうち、32課題が証明済み、32課題が未完。新規45課題は原稿39項目を41課題に分け、さらに4補助課題を加えたもの。難易度や既存証明の再利用量が異なるため、件数は作業量の達成率を意味しない。
+[原稿](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の定理7・命題15・補題12・系3・例2を対象とする。分類の19課題と新規45課題の計64課題のうち、33課題が証明済み、31課題が未完。新規45課題は原稿39項目を41課題に分け、さらに4補助課題を加えたもの。難易度や既存証明の再利用量が異なるため、件数は作業量の達成率を意味しない。
 
-- 原稿39項目のうち11件を最終型と照合した。`Gradient`（大域正則列と低次関係）、`Linearize`（線形化）、`Pencil`（非退化な形式の存在）、`Lie`（台の半単純 Lie 代数）、`Quadratic`（二次 Lie 代数）、`ProjectiveRank`（直線商での階数）、`Blocks`（ブロックの復元）、`Smooth`（二例の勾配）、`Minor`（線形化の階数と核）、`ZeroBlock`（平面制限零の下界と例）、`Thickening`（Fermat 型の厚化）。[検査する型](../NcCubic/Classical.lean) と [課題台帳](../blueprint/tasks.json) を参照。
+- 原稿39項目のうち12件を最終型と照合した。`Gradient`（大域正則列と低次関係）、`Linearize`（線形化）、`Pencil`（非退化な形式の存在）、`Lie`（台の半単純 Lie 代数）、`Quadratic`（二次 Lie 代数）、`ProjectiveRank`（直線商での階数）、`Blocks`（ブロックの復元）、`Smooth`（二例の勾配）、`Minor`（線形化の階数と核）、`ZeroBlock`（平面制限零の下界と例）、`Thickening`（Fermat 型の厚化）、[Casimir](../NcCubic/PaperCasimir.lean)（斉次中心多項式と不変超平面）。[検査する型](../NcCubic/Classical.lean) と [課題台帳](../blueprint/tasks.json) を参照。
 - 補助課題 [BlockRank](../NcCubic/PaperBlockRank.lean) で錐・Euler 商・接超平面の階数が同じ稠密開集合で $2k$ になることを証明した。中心変数がない場合も含む。[標準表示からの一般階数](../NcCubic/NormalRank.lean) は元の座標の全標準チャートにおける構造層の括弧の階数を与える。`Normal` の最終型・`Represent`・`Jacobi`・`Euler` は未完。多項式と層に関する補題、族に用いる基底変更、既約超曲面のイデアル層の安定性と中心性の同値も追加した。
+- [外積の消滅条件](../NcCubic/ExteriorRecursion.lean) と [接加群への射影](../NcCubic/ExteriorTangent.lean) は可換複素代数上で証明した。チャート上の法線方向の存在とイデアル層の照合が残るため、`Ideal` は未完。
+- [臨界被覆](../NcCubic/PaperCoverQuadrics.lean) では二次正則列からパラメータ環上の自由基底を得た。[非楕円型](../NcCubic/PaperNonellipticComponent.lean) では Jacobi 係数環で平面の極小性を証明した。被覆の幾何と族の比較を含む最終型は別途検証する。
 - 補助課題 [Numbers](../NcCubic/FermatDimensions.lean) は次元式の算術。成分数定理の三項はいずれも未完。既存部分と重なる項目も、現行版の全結論を照合するまで保留している。
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は68定理の宣言、取り込んだ NcCubic の2273宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全346モジュールの検査、64課題・93依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完32課題を検出して非ゼロ終了した。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は72定理の宣言、取り込んだ NcCubic の2793宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全378モジュールの検査、64課題・94依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完31課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian 例の形式化は未完。
-- 日本語主原稿の LuaLaTeX 組版、6ページの PDF と SyncTeX を確認。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
+- 日本語主原稿の LuaLaTeX 組版、7ページの PDF と SyncTeX を確認。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
 
 ## 分類の参照版で証明した範囲
 

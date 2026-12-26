@@ -18,7 +18,7 @@ open Informal
 tag := "nc-cubic-blueprint"
 %%%
 
-2026-12-27 / Blueprint v1.2.0
+2026-12-27 / Blueprint v1.3.0
 
 `paper/poisson-cubic.json` に固定した `poisson-cubic` A-v66 の本文・付録にある
 定理・補題・命題・系・例をすべて形式化する。分類を扱う3章の節番号・定理番号は、
@@ -26,6 +26,8 @@ tag := "nc-cubic-blueprint"
 
 *参照版の定理1.1(3)を証明済み。* 分類の19課題は正規形と逆構成を与える。
 A-v66 の一般階数を含む正規形定理とその先の課題は `Classical.lean` で扱う。
+
+斉次 Casimir と不変超平面の計算は、多項式括弧とチャートの比較から直接得る。
 
 # 目標と規約
 %%%

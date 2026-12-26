@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.2.0",
+  "project_version": "1.3.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -724,15 +724,21 @@
       "id": "Casimir",
       "title": "Poisson超曲面",
       "depends_on": [
-        "Normal"
+        "P2",
+        "G2"
       ],
       "priority": 16,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-casimir",
       "acceptance": "既約斉次式による射影Poisson超曲面と錐上のCasimir条件の同値、一次中心の基底と超平面のパラメータ空間を示す。mが零なら空。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Casimir.stable_iff_central",
+        "NcCubic.Paper.Casimir.linear_center",
+        "NcCubic.Paper.Casimir.linear_conclusion",
+        "NcCubic.Paper.casimir"
+      ]
     },
     {
       "id": "Log",
