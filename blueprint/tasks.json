@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.7.0",
+  "project_version": "1.8.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -832,12 +832,20 @@
         "Integrals"
       ],
       "priority": 36,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-leaf-closure",
       "acceptance": "全平面制限が滑らかなら周囲とXの双方で一般葉の閉包は次元2kの既約完全交叉。m正で次元3kの射影空間内の三次k本、m零で次元3k−1の射影空間内の三次k−1本。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Closure.AtInfinity.complete",
+        "NcCubic.Paper.Closure.germ_prime",
+        "NcCubic.Paper.Closure.ideal_of_chart",
+        "NcCubic.Paper.Closure.closure_in",
+        "NcCubic.Paper.Closure.description",
+        "NcCubic.Paper.Closure.general",
+        "NcCubic.Paper.closure"
+      ]
     },
     {
       "id": "Ideal",
@@ -988,12 +996,16 @@
         "Thickening"
       ],
       "priority": 37,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ex:pg-fermat-threefold-leaves-zeros",
       "acceptance": "kが1でmが2の第一積分と一般葉の三次曲面を求め、零点の楕円曲線と三つの局所環を同定する。各長さ8、残余全長24。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Threefold.pencil_data",
+        "NcCubic.Paper.Threefold.zero_data",
+        "NcCubic.Paper.threefold"
+      ]
     },
     {
       "id": "Elliptic",
@@ -1003,12 +1015,22 @@
         "Support"
       ],
       "priority": 38,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-split-elliptic",
       "acceptance": "滑らかな二平面三次からXと階数4の構造を得る。退化因子は被約既約正規な反標準join。両曲線上の重複度3、被約特異台、被約零点、modular場の非消滅まで示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Split.construction",
+        "NcCubic.Paper.Split.anti",
+        "NcCubic.Paper.Split.pfaffian",
+        "NcCubic.Paper.Split.normal_sheaf",
+        "NcCubic.Paper.Split.singular_reduction",
+        "NcCubic.Paper.Split.multiplicity",
+        "NcCubic.Paper.Split.nonvanishing",
+        "NcCubic.Paper.Split.purelyElliptic",
+        "NcCubic.Paper.elliptic"
+      ]
     },
     {
       "id": "Hessian",

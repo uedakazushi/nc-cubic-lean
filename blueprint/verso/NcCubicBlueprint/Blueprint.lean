@@ -18,7 +18,7 @@ open Informal
 tag := "nc-cubic-blueprint"
 %%%
 
-2026-12-27 / Blueprint v1.7.0
+2026-12-27 / Blueprint v1.8.0
 
 `paper/poisson-cubic.json` に固定した `poisson-cubic` A-v66 の本文・付録にある
 定理・補題・命題・系・例をすべて形式化する。分類を扱う3章の節番号・定理番号は、
@@ -62,7 +62,9 @@ A-v66 では、$`2k` が周囲の射影空間と $`X` 上の一般階数であ�
 
 一般の三次式で高階数を除く議論は `Generic`、特別な四様体で Hessian の
 可約性だけでは高階数を強制しない反例は `Reducible` にある。
-`Integrals` で同定した解析的な葉と、その代数的閉包は区別する。
+`Integrals` で同定した解析的な葉のうち、一般の葉の消滅イデアルを
+`Closure` で求めた。`Threefold` では Fermat 三様体の残余零点を調べ、
+`Elliptic` では分離型四様体の二つの楕円曲線に沿う退化を記述した。
 
 # 実装の道筋
 %%%
