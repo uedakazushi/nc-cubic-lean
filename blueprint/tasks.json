@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.1.0",
+  "project_version": "1.2.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -869,12 +869,17 @@
         "T"
       ],
       "priority": 18,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-zero-restriction",
       "acceptance": "滑らかなXで一つの平面制限が零なら中心変数は少なくとも3個。ちょうど3個の滑らかな具体例を構成する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.PlaneGradient.card_le",
+        "NcCubic.Paper.PlaneGradient.isolated_in_basis_iff",
+        "NcCubic.Paper.PlaneGradient.sharp_isolated",
+        "NcCubic.Paper.zeroBlock"
+      ]
     },
     {
       "id": "Thickening",
@@ -883,12 +888,17 @@
         "T"
       ],
       "priority": 14,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-fermat-thickening",
       "acceptance": "m正の臨界交叉は各ブロック変数の平方で定義される中心の横断長8^kの厚化。mが2以上でX上も同じ厚みを持ち、m零で臨界交叉は空。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.FermatThickening.transverse_artin_length",
+        "NcCubic.Paper.FermatThickening.chartSplit_dehom",
+        "NcCubic.Paper.FermatThickening.hasTransverseCharts",
+        "NcCubic.Paper.thickening"
+      ]
     },
     {
       "id": "Threefold",
@@ -1087,12 +1097,19 @@
       "title": "線形化の階数33",
       "depends_on": [],
       "priority": 10,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ne:rank",
       "acceptance": "Jacobiの微分から両行列を構成。35列のうち012と345を除く小行列式が順に2^24·3^12と−2^33·3^12となる行選択、階数33と核Lを示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Nonelliptic.jacobi_equations",
+        "NcCubic.Paper.Nonelliptic.matrix_linearization",
+        "NcCubic.Paper.Nonelliptic.det_minor",
+        "NcCubic.Paper.Nonelliptic.linearization_ker",
+        "NcCubic.Paper.Nonelliptic.linearization_rank",
+        "NcCubic.Paper.minor"
+      ]
     },
     {
       "id": "Nonelliptic",

@@ -183,12 +183,20 @@ tag := "classical-3"
 `prop:pg-zero-ci`　残余零点の完全交叉。平面制限を滑らかとする。mが1なら空、2以上なら二次3k本と三次1本、次元m−2、次数3·8^k、双対化層の捻り3k＋3−m。固定制限下の一般平滑性と正次元滑らかな場合の既約性を各対象で示す。
 :::
 
-:::proposition "ZeroBlock" (uses := "T")
+:::proposition "ZeroBlock" (uses := "T") (lean := "NcCubic.Paper.zeroBlock")
 `prop:pg-zero-restriction`　恒等的に零の平面制限。滑らかなXで一つの平面制限が零なら中心変数は少なくとも3個。ちょうど3個の滑らかな具体例を構成する。
 :::
 
-:::proposition "Thickening" (uses := "T")
+:::proof "ZeroBlock"
+選んだ座標平面上でブロック方向の微分はすべて消える。残る中心方向の二次式の共通零点が原点のみなので、イデアルの高さから三本以上が必要になる。二ブロックと三中心変数で各座標ごとに混合項と二つの三乗を足した例を取り、全微分の零点、射影的滑らかさ、非零テンソルと Jacobi を直接確認する。
+:::
+
+:::proposition "Thickening" (uses := "T") (lean := "NcCubic.Paper.thickening")
 `prop:pg-fermat-thickening`　Fermatの場合の厚化。m正の臨界交叉は各ブロック変数の平方で定義される中心の横断長8^kの厚化。mが2以上でX上も同じ厚みを持ち、m零で臨界交叉は空。
+:::
+
+:::proof "Thickening"
+偏微分をブロック変数の平方と同定し、次数付き商の Proj が中心変数のチャートで覆われることを示す。各次数零局所化を中心の切片上の平方零変数の代数と同一視し、各比座標を追跡する。平方因子のない単項式が自由基底で、任意の体への基底変更後も局所環の組成長が所定の値になる。中心変数がない場合、被覆は空である。
 :::
 
 :::proposition "Threefold" (uses := "Closure, Support, Thickening")
@@ -264,8 +272,12 @@ u が非零なら、中心方向の微分方程式を9倍し他の六式を使�
 u が零のときは全座標が零であり、逆に原点では全偏微分が消える。
 :::
 
-:::lemma_ "Minor"
+:::lemma_ "Minor" (lean := "NcCubic.Paper.minor")
 `ne:rank`　線形化の階数33。Jacobiの微分から両行列を構成。35列のうち012と345を除く小行列式が順に2^24·3^12と−2^33·3^12となる行選択、階数33と核Lを示す。
+:::
+
+:::proof "Minor"
+昇順三つ組の35本の外積から全三重ベクトルへの線形同型を与える。両三次式の三階微分を求め、Jacobi 係数の摂動の一次項が行列作用であることを示す。指定二列の消滅を検証し、残る33列に対し行を明示する。置換符号・三角性・対角積を整数で検証して行列式を得る。複素数への移送で階数を求め、核を元の外積空間に戻す。
 :::
 
 :::theorem "Nonelliptic" (uses := "Smooth, Minor, Normal, Blocks")

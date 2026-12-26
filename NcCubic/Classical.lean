@@ -21,6 +21,32 @@ public import NcCubic.PaperEulerBracket
 public import NcCubic.PaperBlockRank
 public import NcCubic.PaperJacobiSheaf
 public import NcCubic.PaperSmooth
+public import NcCubic.RatioRank
+public import NcCubic.PaperZeroBlock
+public import NcCubic.BracketRank
+public import NcCubic.NormalCoordinates
+public import NcCubic.PaperJacobiBaseChange
+public import NcCubic.PaperJacobiParameters
+public import NcCubic.PaperCasimirPolynomial
+public import NcCubic.PaperMinorData
+public import NcCubic.PaperMinorCertificate
+public import NcCubic.PaperMinorEntries
+public import NcCubic.PaperMinorLinearization
+public import NcCubic.PaperMinorRank
+public import NcCubic.PaperMinor
+public import NcCubic.ConeRank
+public import NcCubic.PaperCasimirLocal
+public import NcCubic.PointEvaluation
+public import NcCubic.PaperThickeningBasis
+public import NcCubic.PaperThickeningChart
+public import NcCubic.PaperThickeningSplit
+public import NcCubic.PaperThickeningFermat
+public import NcCubic.PaperThickeningProj
+public import NcCubic.PaperThickening
+public import NcCubic.ChartRank
+public import NcCubic.NormalRank
+public import NcCubic.PaperCasimirSheaf
+public import NcCubic.PaperCasimirLinear
 
 @[expose] public section
 namespace NcCubic.Paper
