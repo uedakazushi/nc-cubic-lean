@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.8.0",
+  "project_version": "1.9.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -939,15 +939,21 @@
       "id": "ZeroCI",
       "title": "残余零点の完全交叉",
       "depends_on": [
-        "Cover"
+        "Cover",
+        "Support"
       ],
       "priority": 27,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-zero-ci",
       "acceptance": "平面制限を滑らかとする。mが1なら空、2以上なら二次3k本と三次1本、次元m−2、次数3·8^k、双対化層の捻り3k＋3−m。固定制限下の一般平滑性と正次元滑らかな場合の既約性を各対象で示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.ResidualZero.data",
+        "NcCubic.Paper.ResidualZero.fixed_general",
+        "NcCubic.Paper.ResidualZero.ci_irreducible",
+        "NcCubic.Paper.zeroCI"
+      ]
     },
     {
       "id": "ZeroBlock",
@@ -1036,15 +1042,21 @@
       "id": "Hessian",
       "title": "Hessian判定",
       "depends_on": [
+        "Normal",
         "Elliptic"
       ],
       "priority": 40,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "cor:pg-cubic-fourfold-elliptic",
       "acceptance": "三次四様体で一般階数4の存在、滑らかな二平面三次への分離、周囲のHessian階数3以下の軌跡が平面を含むことの同値と全構造の純楕円性を示す。外部定理の必要な方向を証明する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.HessianPlane.separate",
+        "NcCubic.Paper.HessianPlane.contains",
+        "NcCubic.Paper.HessianPlane.every",
+        "NcCubic.Paper.hessian"
+      ]
     },
     {
       "id": "Reducible",
@@ -1102,12 +1114,20 @@
         "Jacobi"
       ],
       "priority": 19,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": null,
       "acceptance": "滑らかな三次の開集合上で外積三乗とO(−1)のテンソル積を使い、方程式のスカラー変更、PGL作用、非被約底を含む任意の底変換とJacobi零スキームの整合を示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Family.scheme_law",
+        "NcCubic.Paper.Family.chart_law",
+        "NcCubic.Paper.Family.section_law",
+        "NcCubic.Paper.Family.baseChange_law",
+        "NcCubic.Paper.Family.action_law",
+        "NcCubic.Paper.Family.actionBase_law",
+        "NcCubic.Paper.family"
+      ]
     },
     {
       "id": "Fixed",
