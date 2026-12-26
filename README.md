@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.12.0
+2026-12-27 / v1.13.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -41,6 +41,11 @@
 [平面制限が零の例](NcCubic/PaperZeroBlock.lean)、
 [Fermat 型の横断長](NcCubic/PaperThickening.lean)、
 [節点型と尖点型の符号付き小行列式](NcCubic/PaperMinor.lean)も Lean で証明しました。
+
+商スタックについては[有限型の底上の自己同型の剛性](NcCubic/PaperAutRigidity.lean)、
+[相対族の座標変換群](NcCubic/PaperRelativeSchemeSmooth.lean)、
+[亜群の軌道空間への開全射](NcCubic/StackQuotientOrbit.lean)を証明しました。
+固定商・相対商の命題は検証中です。
 
 | 範囲 | 目標 |
 |---|---|
@@ -86,6 +91,9 @@ mathlib・Stacks のソースや `.olean` を重複取得・コンパイルし�
 独立したビルドにも適用されます。いずれも固定済みのlockfileを使い、
 失敗時に限り `Stacks` の不完全なpartial cloneを修復します。
 未解決の場合は失敗を報告し、既存の checkout を無断で削除しません。
+
+穿孔スペクトルの Picard 群の補題を個別に調べる際にメモリ不足が生じた場合は、
+[Stacks の実行環境の記録](docs/STACKS_RUNTIME.md)を参照してください。
 
 ### 何を検証するか
 
