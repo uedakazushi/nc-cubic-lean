@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.5.0",
+  "project_version": "1.6.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -783,12 +783,16 @@
         "Log"
       ],
       "priority": 21,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": null,
       "acceptance": "重み1のuと重み3のfによる有理写像、一般点での独立性と分布の核の同定を示す。Xでは総和零を課し、底の次元はn−2kとなる。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Fibres.rational",
+        "NcCubic.Paper.Fibres.firstIntegrals",
+        "NcCubic.Paper.fibres"
+      ]
     },
     {
       "id": "Integrals",
@@ -847,12 +851,22 @@
         "Ideal"
       ],
       "priority": 9,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-bondal",
       "acceptance": "零構造を含め0≤2j＜nで退化軌跡の次元は2j＋1以上。非零かつj＜kなら同次元の既約joinを含む。平面制限が零でも成り立つ。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Join.curve_exists",
+        "NcCubic.Join.joinIdeal_eq",
+        "NcCubic.Join.projective_join",
+        "NcCubic.Join.join_in_rank",
+        "NcCubic.Join.full",
+        "NcCubic.Join.dim_cubic",
+        "NcCubic.Paper.Bondal.zero",
+        "NcCubic.Paper.Bondal.bounds",
+        "NcCubic.Paper.bondal"
+      ]
     },
     {
       "id": "Cover",
@@ -881,12 +895,20 @@
         "Ideal"
       ],
       "priority": 24,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-deg-support",
       "acceptance": "滑らかな平面制限の下で階数2r以下の台をk−r個の臨界条件またはr＋1個のjoinの和と同定する。零点では楕円曲線群と臨界交叉の非交和をスキームとして示し、Xにも制限する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.DegeneracySupport.support_eq",
+        "NcCubic.Paper.DegeneracySupport.restricted_support_eq",
+        "NcCubic.Paper.DegeneracySupport.deg_zero",
+        "NcCubic.Paper.DegeneracySupport.restricted_zero",
+        "NcCubic.Paper.DegeneracySupport.ambient_splits",
+        "NcCubic.Paper.DegeneracySupport.restricted_splits",
+        "NcCubic.Paper.support"
+      ]
     },
     {
       "id": "ZeroCI",
@@ -1077,12 +1099,22 @@
         "Numbers"
       ],
       "priority": 28,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-fermat-relative-count",
       "acceptance": "各部分の大きさが3以上の集合分割と成分の全単射、Grassmann錐の積、次元3N−8k、一般階数2k、制限付きStirling数の和、零を除いた成分数の不変性を証明する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Fermat.radical_poisson",
+        "NcCubic.Paper.Fermat.minimal_eq",
+        "NcCubic.Paper.Fermat.grassmann_iff",
+        "NcCubic.Paper.Fermat.productEquiv_natural",
+        "NcCubic.Paper.Fermat.component_dimension",
+        "NcCubic.Paper.Fermat.rank_at",
+        "NcCubic.Paper.Fermat.components_count",
+        "NcCubic.Paper.Fermat.punctured_count",
+        "NcCubic.Paper.fermatScheme"
+      ]
     },
     {
       "id": "FermatStack",

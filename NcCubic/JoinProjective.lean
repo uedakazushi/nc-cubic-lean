@@ -60,9 +60,9 @@ theorem cover (x : scheme I) : ∃ a, x ∈ chart I a := by
 
 variable [Finite σ] [I.toIdeal.IsPrime]
 
-theorem integral (hl : I.toIdeal.height < Nat.card σ) : IsIntegral (scheme I) := by
+omit [Finite σ] in
+theorem integral_of_relevant (a : σ) (ha : X a ∉ I.toIdeal) : IsIntegral (scheme I) := by
   let 𝒜 := quotientGrading I
-  obtain ⟨a,ha⟩ := relevant I.toIdeal hl
   let p : ProjectiveSpectrum 𝒜 := ⟨⊥, by
     simpa using (inferInstance : (⊥ : Ideal (MvPolynomial σ ℂ ⧸ I.toIdeal)).IsPrime), by
     intro h
@@ -88,6 +88,10 @@ theorem integral (hl : I.toIdeal.height < Nat.card σ) : IsIntegral (scheme I) :
   have : IsReduced (scheme I) := isReduced_of_isReduced_stalk _
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
+
+theorem integral (hl : I.toIdeal.height < Nat.card σ) : IsIntegral (scheme I) := by
+  obtain ⟨a,ha⟩ := relevant I.toIdeal hl
+  exact integral_of_relevant I a ha
 
 variable {n : ℕ} (hd : ringKrullDim (MvPolynomial σ ℂ ⧸ I.toIdeal) = ↑(n+1))
   (hv : ∀ a, X a - 1 ∉ I.toIdeal)

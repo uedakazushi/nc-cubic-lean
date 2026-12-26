@@ -1,6 +1,6 @@
 # poisson-cubic 古典論の Blueprint
 
-2026-12-27 / v1.5.0
+2026-12-27 / v1.6.0
 
 [固定した原典](../paper/poisson-cubic.json) は `poisson-cubic` A-v66。
 本文と付録の定理7、命題15、補題12、系3、例2の計39環境を対象とする。
@@ -13,6 +13,8 @@
 `Casimir` は P2 と G2 を使い、正規形の導出と独立に証明した。
 `Represent` は実際の大域切断の線形同型と延長、`Ideal` は射影上のイデアル層を扱う。
 `Normal` は正規形・逆構成に共通の結論に一般階数を含める。
+`Bondal` は零括弧と全ての許容階数を含み、`Support` は台とスキームの結論を分ける。
+成分数定理の三項のうち `FermatScheme` は固定スキームに対応する。
 以下の第1–4節の番号参照も分類の参照版に従う。
 このREADMEは目標と契約の入口、[tasks.json](tasks.json) は依存関係・受入条件・
 状態の正本である。実装先候補は未作成ファイルを含む配置案で、証明済み宣言ではない。
@@ -170,6 +172,8 @@ A-v66 の `thm:pg-normal` は周囲の射影空間と \(X\) の両方での一�
 各最終型を原典の仮定・結論と独立に照合する。分類のレビュー結果を他の主張に流用しない。
 
 `python3 scripts/check_blueprint.py` はオフラインで実行できる。
+HTML 生成時には `scripts/blueprint_html.py` が Verso の xref.json を読み、
+章見出しで省略されたリンク先 ID を補う。
 固定したソースが隣にある場合は `python3 scripts/check_blueprint.py --source ../poisson-cubic`
 でハッシュと網羅性も照合する。分類は `bash scripts/check.sh --normal-form`、
 全体の完成は `bash scripts/check.sh --complete` で確認する。

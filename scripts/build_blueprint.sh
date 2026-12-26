@@ -43,5 +43,6 @@ if [[ ! -s "$pdf" ]]; then
   echo "Verso PDF output is missing or empty: $pdf" >&2
   exit 1
 fi
+python3 "$ROOT/scripts/blueprint_html.py"
 echo "Blueprint HTML: $site"
 echo "Blueprint PDF:  $pdf"
