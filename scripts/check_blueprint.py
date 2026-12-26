@@ -63,8 +63,12 @@ def check(tasks, source=None):
             bound[key] = label
     if set(tasks) != BASE | set(bound):
         raise SystemExit(f"Task inventory mismatch: {sorted(set(tasks) ^ (BASE | set(bound)))}")
+    book = (CHAPTERS.parent / "Blueprint.lean").read_text()
     nodes = {}
     for chapter in sorted(CHAPTERS.glob("*.lean")):
+        module = "NcCubicBlueprint.Chapters." + chapter.stem
+        if f"import {module}" not in book.splitlines() or "{include 0 " + module + "}" not in book:
+            raise SystemExit(f"Unlinked Verso chapter: {module}")
         text = chapter.read_text()
         for key, opts, body in NODE.findall(text):
             if key in nodes:

@@ -37,6 +37,10 @@ A は `NcCubic.theorem113_affine`、T は `NcCubic.theorem113` が証明する�
 
 ## 生成と検査
 
+新章の型と記法だけを確かめるには、固定依存を用意してこのディレクトリで
+`lake build NcCubicBlueprint.Chapters.Classical` を実行する。
+この検査では旧分類の再ビルド、全章を結合した依存グラフの描画や PDF 出力は行わない。
+
 初回にLeanと主ライブラリを準備する場合は、リポジトリのルートで次を実行する。
 
 ```bash

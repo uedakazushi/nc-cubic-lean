@@ -108,11 +108,11 @@ tag := "classical-2"
 :::
 
 :::proposition "Integrals" (uses := "Fibres")
-`prop:pg-first-integrals`　第一積分と解析的な葉。双方で一般ファイバーの滑らかな最大階数部分の連結成分が極大な複素解析的symplectic leafであることまで示す。Xの底はm正で重み1がm個と3がk−1個、m零で射影空間P^{k−2}。
+`prop:pg-first-integrals`　第一積分と解析的な葉。双方で一般ファイバーの滑らかな最大階数部分の連結成分が極大な複素解析的symplectic leafであることまで示す。Xの底はm正で重み1がm個と3がk−1個、m零で次元k−2の射影空間。
 :::
 
 :::proposition "Closure" (uses := "Integrals")
-`prop:pg-leaf-closure`　一般の葉の閉包。全平面制限が滑らかなら周囲とXの双方で一般葉の閉包は次元2kの既約完全交叉。m正でP^{3k}内の三次k本、m零でP^{3k−1}内の三次k−1本。
+`prop:pg-leaf-closure`　一般の葉の閉包。全平面制限が滑らかなら周囲とXの双方で一般葉の閉包は次元2kの既約完全交叉。m正で次元3kの射影空間内の三次k本、m零で次元3k−1の射影空間内の三次k−1本。
 :::
 
 # 退化スキームとBondal予想

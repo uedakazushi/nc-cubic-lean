@@ -13,9 +13,9 @@
 ## 今回の検証
 
 - Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は追加3モジュールをビルドし、21定理の宣言、上記二つの最終型、取り込んだ NcCubic の38宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全302モジュールの検査、課題の依存関係と Verso の照合に成功。`bash scripts/check.sh --complete` は未完43課題を検出して非ゼロ終了した。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全302モジュールの検査、64課題・93依存辺と Verso の照合に成功。6通りの誤登録を検出した。`bash scripts/check.sh --complete` は未完43課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。Lean での証明は未完。
-- 日本語主原稿の LuaLaTeX 組版、3ページの PDF と SyncTeX を確認。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
+- 日本語主原稿の LuaLaTeX 組版、3ページの PDF と SyncTeX を確認。追加した Verso 章は単独でコンパイル済み。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
 
 ## 分類の参照版で証明した範囲
 
