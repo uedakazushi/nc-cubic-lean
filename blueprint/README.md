@@ -1,6 +1,6 @@
 # poisson-cubic 古典論の Blueprint
 
-2026-12-27 / v1.9.0
+2026-12-27 / v1.10.0
 
 [固定した原典](../paper/poisson-cubic.json) は `poisson-cubic` A-v66。
 本文と付録の定理7、命題15、補題12、系3、例2の計39環境を対象とする。
@@ -18,6 +18,7 @@
 `Threefold` は三様体の残余零点まで、`Elliptic` は四様体の modular 場まで扱う。
 残余零点の完全交叉は `ZeroCI`、三次四様体の平面判定は `Hessian`、
 任意の底変換と相対 Jacobi 零スキームは補助課題 `Family` で証明した。
+消失次数を保つ持上げと障害の完全列は `Lifting`、トーラス作用による括弧は `Toric` で証明した。
 成分数定理の三項のうち `FermatScheme` は固定スキームに対応する。
 以下の第1–4節の番号参照も分類の参照版に従う。
 このREADMEは目標と契約の入口、[tasks.json](tasks.json) は依存関係・受入条件・

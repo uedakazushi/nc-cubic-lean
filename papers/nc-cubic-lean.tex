@@ -15,7 +15,7 @@
 \newcommand{\CC}{\mathbb C}
 \title{三次超曲面の Poisson 構造の形式化\\正規形から一般階数へ}
 \author{}
-\date{2026年12月27日\quad v1.9.0\quad 作業稿}
+\date{2026年12月27日\quad v1.10.0\quad 作業稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -751,7 +751,42 @@ $H^1(\PP^M,\mathcal O)=0$ なので $\partial$ は全射である。
 従って $-\partial$ が商からの同型を与える。
 \end{proof}
 \texttt{Lifting.obstructionIso} ではこの同型の逆を取った。
-高次消失を保つ切断の完全列は別に検証する。
+
+\subsection{消失次数を保つ持上げ}
+\begin{proposition}
+さらに $C$ は滑らかな次数 $d$ の超曲面 $X=V(F)$ に含まれるとし、
+$X$ 上での $C$ のイデアル層を $\mathcal J$ と書く。
+$r=q+1\ge2$ に対して次の列は完全である。
+\[
+0\longrightarrow H^0(\PP^M,\mathcal I^r(d))
+ \longrightarrow H^0(X,\mathcal J^r(d))
+ \xrightarrow{\delta_r}\CC^{\pi_0(C)}/\CC\mathbf1 .
+\]
+従って障害が零ならば消失次数を保つ斉次多項式への持上げはただ一つ存在する。
+特に $C$ が連結ならば制限は同型である。
+\end{proposition}
+\begin{proof}
+標準アフィン開では $X_j^d$ により自明化して計算する。
+$X$ の滑らかさにより、局所方程式 $F$ に対して
+$DF\equiv 1\bmod(F)$ となる微分 $D$ が取れる。
+$a\equiv m\bmod I$ で $m$ が正整数なら、
+$ab+FDb\in I^q$ から $b\in I^q$ が従うことを $q$ について示す。
+$q=0$ は明らかで、$q\ge1$ ならまず $b\in I^{q-1}$ を得る。
+式を微分して $(Da)b$ を除くと $(a+DF)Db+FD^2b\in I^{q-1}$ となる。
+係数は $m+1$ に合同なので帰納法により $Db\in I^{q-1}$ である。
+元の式に戻れば $mb\in I^q$ を得る。これを $D(Fb)$ に適用すると
+$Fb\in I^{q+1}$ と $b\in I^q$ の同値が従う。
+
+$s$ を中央の空間の切断とする。$H^1(\PP^M,\mathcal O)=0$ を用いて
+周囲の大域切断 $h$ に持ち上げる。各標準開では $\mathcal J^r$ が
+$\mathcal I^r$ の像なので、$h-Fb_j\in I^r$ とできる。
+除法により $b_j\bmod I^q$ は重なりで一致し、前項の厚みの大域関数を与える。
+成分ごとの値を対角定数で割った類を $\delta_r(s)$ とする。
+$h$ の変更は定数倍の $F$ を加えるだけである。よってこの写像は良定義で線形である。
+値が対角定数 $c$ なら $h-cF$ が所要の持上げで、逆も従う。
+$C$ が空でないので $I^q$ に属する大域定数は零であり、単射性も従う。
+\end{proof}
+\texttt{NcCubic.Paper.lifting} は同型の符号と局所代表による障害の計算を含む。
 
 \subsection{Hessian の階数軌跡に含まれる平面}
 \begin{theorem}
@@ -913,6 +948,25 @@ $\ell(k,m)=C(m)+k(C(m+3)-C(m))$ である。
 非包含は別に証明する必要がある。次元の大小だけからは非包含の一方向しか従わない。
 
 \clearpage
+\section{トーリック多様体の Poisson 括弧}
+\begin{proposition}
+次元2以上の複素正規トーリック多様体には非零の代数的 Poisson 括弧がある。
+滑らかな場合には接層の外積二乗の切断が得られる。
+\end{proposition}
+\begin{proof}
+稠密なトーラスを $(\CC^\times)^n$ と書く。
+空でないアフィン開の関数体をトーラスの関数体と比較すると
+多様体の次元は $n$ 以下である。異なる二つの座標を選び、
+それぞれに双対数上の $1+\varepsilon$ を代入する。
+作用による関数の引戻しの $\varepsilon$ 係数は各開集合上の微分で、
+制限と両立する。トーラス上では選んだ座標を $x,y$ とすると
+$D=x\partial_x$ と $E=y\partial_y$ になる。
+従って $[D,E]=0$ は整性により全体で成立し、
+$\{a,b\}=D(a)E(b)-E(a)D(b)$ は Jacobi 恒等式を満たす。
+$\{x,y\}=xy$ なので零ではない。切断 $D\wedge E$ がこの括弧を与える。
+\end{proof}
+\texttt{NcCubic.Paper.toric} の括弧は特異点を含む開集合上でも定義される。
+
 \begin{thebibliography}{9}
 \bibitem{A} \emph{滑らかな3次超曲面のPoisson構造　正規形・退化軌跡・モジュライ},
 \href{https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex}{poisson-cubic, A-v66, c427358}.

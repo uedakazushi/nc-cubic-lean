@@ -1,10 +1,8 @@
-/- Functorial dual numbers and the interchange of the two independent
-parameters in a second infinitesimal variation. -/
+/- Functorial dual numbers over arbitrary complex test algebras. -/
 module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
-import Mathlib.Tactic.Ring
 
 @[expose] public noncomputable section
 namespace NcCubic.Paper.Infinitesimal
@@ -28,25 +26,6 @@ def dualMap (e : R →ₐ[ℂ] S) : DualNumber R →ₐ[ℂ] DualNumber S where
   map_add' x y := by ext <;> simp
   map_mul' x y := by ext <;> simp
   commutes' c := by ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl']
-
-def swap (R : Type) [CommRing R] [Algebra ℂ R] :
-    DualNumber (DualNumber R) →ₐ[ℂ] DualNumber (DualNumber R) where
-  toFun x := pair (pair x.fst.fst x.snd.fst) (pair x.fst.snd x.snd.snd)
-  map_zero' := by ext <;> simp
-  map_one' := by ext <;> simp
-  map_add' x y := by ext <;> simp
-  map_mul' x y := by ext <;> simp ; ring
-  commutes' c := by ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl']
-
-theorem swap_extend : (swap R).comp (extend (DualNumber R)) = dualMap (extend R) := by
-  apply AlgHom.ext
-  intro x
-  rfl
-
-theorem swap_dualMap : (swap R).comp (dualMap (extend R)) = extend (DualNumber R) := by
-  apply AlgHom.ext
-  intro x
-  rfl
 
 theorem dualMap_comp (e : R →ₐ[ℂ] S) :
     (dualMap e).comp (extend R) = (extend S).comp e := by

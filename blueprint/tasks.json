@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.9.0",
+  "project_version": "1.10.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1085,12 +1085,20 @@
       "title": "高次消失を保つ持上げ",
       "depends_on": [],
       "priority": 34,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-triple-lifting-obstruction",
       "acceptance": "任意次数dの滑らかな超曲面と空でない滑らかな中心で各連結成分が正次元とする。rが2以上でIのr−1乗のH¹を成分上の定数の対角商と同定し、twist dの完全列、障害の消滅と一意な持上げの同値を示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Lifting.sign",
+        "NcCubic.Paper.Lifting.along_iff_onPower",
+        "NcCubic.Paper.Lifting.exact_sections",
+        "NcCubic.Paper.Lifting.poly_lift",
+        "NcCubic.Paper.Lifting.connected_lift",
+        "NcCubic.Paper.Lifting.conclusion",
+        "NcCubic.Paper.lifting"
+      ]
     },
     {
       "id": "Obstruction",
@@ -1303,12 +1311,17 @@
       "title": "正規トーリック多様体",
       "depends_on": [],
       "priority": 48,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:toric-poisson",
       "acceptance": "次元2以上で特異な場合も含め非零の代数的Poisson括弧を構成し、滑らかなら接層外積の切断を与える。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Toric.Data.dim_open",
+        "NcCubic.Paper.Toric.Data.independent",
+        "NcCubic.Paper.Toric.Data.poisson",
+        "NcCubic.Paper.toric"
+      ]
     },
     {
       "id": "Homogeneous",
