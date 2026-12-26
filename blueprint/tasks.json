@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.10.0",
+  "project_version": "1.11.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1107,12 +1107,22 @@
         "Lifting"
       ],
       "priority": 39,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "cor:pg-split-lifting-obstruction",
       "acceptance": "分離型の二楕円曲線に沿う三重消失でgの制限の障害類が対角商で(0,1)の類に一致し、同時持上げが存在しない。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.SplitLift.curve_dimension",
+        "NcCubic.Paper.SplitLift.centre_iso",
+        "NcCubic.Paper.SplitLift.centre_smooth",
+        "NcCubic.Paper.SplitLift.positive",
+        "NcCubic.Paper.SplitLift.correction",
+        "NcCubic.Paper.SplitLift.value",
+        "NcCubic.Paper.SplitLift.nonzero",
+        "NcCubic.Paper.SplitLift.no_lift",
+        "NcCubic.Paper.obstruction"
+      ]
     },
     {
       "id": "Family",
@@ -1285,12 +1295,18 @@
       "title": "低いtwistでの消滅",
       "depends_on": [],
       "priority": 46,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:ci-low-twist-vanishing",
       "acceptance": "次元nが2以上の滑らかな複素射影完全交叉で1≤p＜nかつt≤pならp次微分形式のtwist tの大域切断が消える。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.LowTwist.Variety.cone_vanishing",
+        "NcCubic.Paper.LowTwist.Variety.glued_zero",
+        "NcCubic.Paper.LowTwist.Variety.frame_bijection",
+        "NcCubic.Paper.LowTwist.Variety.twisted_zero",
+        "NcCubic.Paper.vanishing"
+      ]
     },
     {
       "id": "CI",

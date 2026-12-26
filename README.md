@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.10.0
+2026-12-27 / v1.11.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -26,7 +26,8 @@
 [第一積分の微分](NcCubic/PaperFibres.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、
 [Fermat 三様体](NcCubic/PaperThreefold.lean)と[分離型四様体](NcCubic/PaperElliptic.lean)、
 [階数2のパラメータ空間と一般の三次超曲面](NcCubic/PaperGeneric.lean)、
-[高次消失を保つ持上げ](NcCubic/PaperLifting.lean)、
+[高次消失を保つ持上げ](NcCubic/PaperLifting.lean)と[二曲線での非零障害](NcCubic/PaperObstruction.lean)、
+[完全交叉上の微分形式の消滅](NcCubic/PaperVanishing.lean)、
 [トーリック多様体上の Poisson 括弧](NcCubic/PaperToric.lean)、
 [Hessian の平面判定](NcCubic/PaperHessian.lean)、
 [残余零点の完全交叉](NcCubic/PaperZeroCI.lean)、
