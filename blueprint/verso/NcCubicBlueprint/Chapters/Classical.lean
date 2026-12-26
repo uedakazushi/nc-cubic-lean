@@ -25,8 +25,14 @@ A-v66 の本文と付録の目標を原稿ラベルで記す。例は具体的�
 tag := "classical-1"
 %%%
 
-:::lemma_ "Gradient" (uses := "P2")
+:::lemma_ "Gradient" (uses := "P2") (lean := "NcCubic.Paper.gradient")
 `lem:pg-gradient`　勾配の正則列。滑らかさから全多項式環での正則列、正次数Koszul完全性と定数・一次の関係の消滅を示す。
+:::
+
+:::proof "Gradient"
+原点でのパラメータ系の正則性を各初期部分列に用いる。その生成イデアルは斉次であり、
+局所化の分母の定数項は非零なので、斉次成分ごとに元の環へ戻せる。
+正次数の Koszul 完全性と低次数関係の消滅も滑らかさから同時に得る。
 :::
 
 :::lemma_ "Euler" (uses := "G0")
@@ -41,20 +47,43 @@ tag := "classical-1"
 `prop:pg-jacobi-extension`　JacobiとSchouten括弧。X上のPoisson条件と錐の自己Schouten括弧の消滅を同値にし、射影空間への一意延長もPoissonであると結論する。
 :::
 
-:::lemma_ "Linearize" (uses := "P3, P4")
+:::lemma_ "Linearize" (uses := "P3, P4") (lean := "NcCubic.Paper.linearize")
 `lem:pg-linearize`　Hessianによる線形化。錐のJacobiと全点のHessianがK(P)に属する条件の同値、滑らかさから線形系の基点自由性を示す。
 :::
 
-:::lemma_ "Pencil" (uses := "L0")
+:::proof "Linearize"
+滑らかさから勾配の孤立零点条件を得る。Jacobiator を勾配で展開し、一次関係の消滅を使って
+係数を四変数恒等式と照合する。さらに三次微分の対称性から、Jacobi の成否にかかわらず
+Hessian の線形系には射影的な基点がない。
+:::
+
+:::lemma_ "Pencil" (uses := "L0") (lean := "NcCubic.Paper.pencil")
 `lem:pg-nondegenerate-pencil`　非退化な形式の選択。任意の有限次元複素空間上の基点自由な対称形式の線形系に非退化形式が存在する。零次元も含む。
 :::
 
-:::lemma_ "Lie" (uses := "L4")
+:::proof "Pencil"
+最大階数の形式の根基に非零ベクトルがあれば、補空間とそのベクトルの張る部分空間に制限する。
+行列式の一次係数は補空間上の行列式と摂動の二次形式の値の積であり、基点自由性に反する。
+零空間の場合も同じ命題に含む。
+:::
+
+:::lemma_ "Lie" (uses := "L4") (lean := "NcCubic.Paper.lie")
 `lem:pg-basepoint-free-lie`　完全かつ中心零のLie代数。基点自由で原稿の四変数恒等式を満たす対称形式族から、sl₂の直和とのLie同型を与える。零代数も含む。
 :::
 
-:::lemma_ "Quadratic" (uses := "L5")
+:::proof "Lie"
+可解根基と高階数因子を四変数恒等式で排除する。各単純因子の根に付随する三元から、
+トレース零の二次正方行列の Lie 代数との同型を構成する。相異なるイデアルが可換なので
+これらを直和上の Lie 同型にまとめられる。
+:::
+
+:::lemma_ "Quadratic" (uses := "L5") (lean := "NcCubic.Paper.quadratic")
 `lem:pg-quadratic-lie`　三重ベクトルの分解。K(P)の基点自由性のみから独立な三次元空間とその非零体積元の和を復元する。Pが零なら空和。
+:::
+
+:::proof "Quadratic"
+支持上で得た基底をブロック別に制限する。各基底の三重外積は非零で、
+その包含写像による像の和が元の外積三乗の元に等しい。零テンソルと空和は互いに対応する。
 :::
 
 :::lemma_ "ProjectiveRank" (lean := "NcCubic.Paper.projectiveRank")
@@ -66,16 +95,30 @@ tag := "classical-1"
 双対写像との階数比較と像上の次元公式を併用する。
 :::
 
-:::lemma_ "BlockRank" (uses := "T, ProjectiveRank")
+:::lemma_ "BlockRank" (uses := "T, ProjectiveRank") (lean := "NcCubic.Paper.blockRank")
 補助課題　ブロックごとの像とEuler方向。各点で錐の階数が勾配非零ブロック数の2倍となることと、Euler方向が像に入る判定を示す。Xの稠密開集合での非消滅をmが零の場合も示す。
+:::
+
+:::proof "BlockRank"
+ブロック勾配と共変ベクトルのベクトル積を用いる。勾配が非零なら三重積の式から像はその核平面で、
+零なら像は零である。各ブロックから一つずつ偏微分を取った積に、中心変数があればその一つ、
+なければ一つのブロック三次式を掛ける。三次式の素元性によって得られる共通稠密開集合では
+Euler 方向は像に入らない。接超平面の包含とその双対による押し出しは階数を保つ。
 :::
 
 :::theorem "Normal" (uses := "T, BlockRank, Jacobi")
 `thm:pg-normal`　一般階数を含む正規形。滑らかなXで非零切断の正規形と逆、共通中心変数、三つの巡回括弧と交差項の消滅、錐・射影空間・Xでの一般階数2kを同じ表示で示す。
 :::
 
-:::lemma_ "Blocks" (uses := "P0")
+:::lemma_ "Blocks" (uses := "P0") (lean := "NcCubic.Paper.blocks")
 `ne:blocks`　ブロックの内在的復元。Wの双対で縮約の外積平方の零スキームが各三次元双対ブロックの被約な和であることを示し、元の部分空間を順序を除き復元する。
+:::
+
+:::proof "Blocks"
+縮約の外積平方を任意の四共変ベクトルで評価する。異なるブロックの二座標の積は、
+非零の定数倍を除いて巡回座標での評価から得られる。逆に各平面への制限で外積平方が消える。
+生成イデアルは座標平面の素イデアルの交叉に等しい。非零点と和をとっても零集合に残る点から
+同じ成分を特定し、他の成分の零化空間をとると元のブロックを回収する。
 :::
 
 :::lemma_ "Numbers" (lean := "NcCubic.Paper.numbers")
@@ -211,8 +254,14 @@ tag := "classical-5"
 tag := "classical-6"
 %%%
 
-:::lemma_ "Smooth"
+:::lemma_ "Smooth" (lean := "NcCubic.Paper.smooth")
 `ne:smooth`　節点型と尖点型の五次元例。指定された二つの七変数三次式の全偏微分の共通零点が原点のみであることを示す。
+:::
+
+:::proof "Smooth"
+二つの七変数三次式を実際に偏微分する。中心座標を u と書く。
+u が非零なら、中心方向の微分方程式を9倍し他の六式を使うと、正の整数と u の平方の積が零となる。
+u が零のときは全座標が零であり、逆に原点では全偏微分が消える。
 :::
 
 :::lemma_ "Minor"

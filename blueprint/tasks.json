@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.0.0",
+  "project_version": "1.1.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -468,12 +468,17 @@
         "P2"
       ],
       "priority": 32,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-gradient",
       "acceptance": "滑らかさから全多項式環での正則列、正次数Koszul完全性と定数・一次の関係の消滅を示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.HomogeneousSequence.mem_of_localized_mem",
+        "NcCubic.Paper.HomogeneousSequence.weaklyRegular_of_localized",
+        "NcCubic.Paper.HomogeneousSequence.regular_of_isolated",
+        "NcCubic.Paper.gradient"
+      ]
     },
     {
       "id": "Euler",
@@ -527,12 +532,15 @@
         "P4"
       ],
       "priority": 25,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-linearize",
       "acceptance": "錐のJacobiと全点のHessianがK(P)に属する条件の同値、滑らかさから線形系の基点自由性を示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.linearize_of_isolated",
+        "NcCubic.Paper.linearize"
+      ]
     },
     {
       "id": "Pencil",
@@ -541,12 +549,14 @@
         "L0"
       ],
       "priority": 22,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-nondegenerate-pencil",
       "acceptance": "任意の有限次元複素空間上の基点自由な対称形式の線形系に非退化形式が存在する。零次元も含む。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.pencil"
+      ]
     },
     {
       "id": "Lie",
@@ -555,12 +565,16 @@
         "L4"
       ],
       "priority": 31,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-basepoint-free-lie",
       "acceptance": "基点自由で原稿の四変数恒等式を満たす対称形式族から、sl₂の直和とのLie同型を与える。零代数も含む。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.LieFactors.simple_equiv_slTwo",
+        "NcCubic.Paper.LieFactors.semisimple_equiv",
+        "NcCubic.Paper.lie"
+      ]
     },
     {
       "id": "Quadratic",
@@ -569,12 +583,17 @@
         "L5"
       ],
       "priority": 26,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-quadratic-lie",
       "acceptance": "K(P)の基点自由性のみから独立な三次元空間とその非零体積元の和を復元する。Pが零なら空和。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.VolumeBlocks.independent",
+        "NcCubic.Paper.VolumeBlocks.volume_ne_zero",
+        "NcCubic.Paper.VolumeBlocks.map_volume",
+        "NcCubic.Paper.quadratic"
+      ]
     },
     {
       "id": "ProjectiveRank",
@@ -605,12 +624,23 @@
         "ProjectiveRank"
       ],
       "priority": 2,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": null,
       "acceptance": "各点で錐の階数が勾配非零ブロック数の2倍となることと、Euler方向が像に入る判定を示す。Xの稠密開集合での非消滅をmが零の場合も示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.BlockRank.cross_range",
+        "NcCubic.BlockRank.rank_sharp",
+        "NcCubic.BlockRank.mem_sharp_range",
+        "NcCubic.BlockRank.rank_projective",
+        "NcCubic.CubicLocus.prime_cubic",
+        "NcCubic.BlockRank.generic_in_basis",
+        "NcCubic.BlockRank.eval_blockBracket",
+        "NcCubic.BlockRank.push_onSubspace",
+        "NcCubic.BlockRank.restricted_rank",
+        "NcCubic.Paper.blockRank"
+      ]
     },
     {
       "id": "Normal",
@@ -635,12 +665,19 @@
         "P0"
       ],
       "priority": 4,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ne:blocks",
       "acceptance": "Wの双対で縮約の外積平方の零スキームが各三次元双対ブロックの被約な和であることを示し、元の部分空間を順序を除き復元する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Blocks.wedge_eq_mixed",
+        "NcCubic.Paper.Blocks.mixed_eq_iInf",
+        "NcCubic.Paper.Blocks.minimal_mixed",
+        "NcCubic.Paper.Blocks.recovered_total",
+        "NcCubic.Paper.Blocks.uniqueness",
+        "NcCubic.Paper.blocks"
+      ]
     },
     {
       "id": "Numbers",
@@ -1034,12 +1071,16 @@
       "title": "節点型と尖点型の五次元例",
       "depends_on": [],
       "priority": 11,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ne:smooth",
       "acceptance": "指定された二つの七変数三次式の全偏微分の共通零点が原点のみであることを示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Nonelliptic.eval_pderiv_cubic",
+        "NcCubic.Paper.Nonelliptic.gradient_iff",
+        "NcCubic.Paper.smooth"
+      ]
     },
     {
       "id": "Minor",

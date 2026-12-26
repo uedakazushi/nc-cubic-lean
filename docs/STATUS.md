@@ -1,21 +1,21 @@
 # 現在の状態
 
-2026-12-27 / v1.0.0
+2026-12-27 / v1.1.0
 
 ## A-v66 の形式化は進行中
 
-[原稿](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の定理7・命題15・補題12・系3・例2を対象とする。分類の19課題と新規45課題の計64課題のうち、21課題が証明済み、43課題が未完。新規45課題は原稿39項目を41課題に分け、さらに4補助課題を加えたもの。難易度や既存証明の再利用量が異なるため、件数は作業量の達成率を意味しない。
+[原稿](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の定理7・命題15・補題12・系3・例2を対象とする。分類の19課題と新規45課題の計64課題のうち、29課題が証明済み、35課題が未完。新規45課題は原稿39項目を41課題に分け、さらに4補助課題を加えたもの。難易度や既存証明の再利用量が異なるため、件数は作業量の達成率を意味しない。
 
-- `ProjectiveRank` は原稿の直線商の補題。交代な sharp 写像を両側から商とその双対で挟む。像と直線の共通部分の次元の2倍だけ階数が落ちる。[実装](../NcCubic/ProjectiveRank.lean) と [検査する型](../NcCubic/Classical.lean) を照合した。次は `BlockRank` で各ブロックの像と Euler 方向を扱う。
-- `Numbers` は [次元式の算術](../NcCubic/FermatDimensions.lean) の補助課題。符号、中心変数の個数、整数の割算、隣接差、狭義減少の範囲を原稿と照合した。成分数定理の三項は全て未完。
-- 原稿39項目のうち新規の最終型で照合した証明は直線商の補題1件。分類の実質的成果は以下の範囲。既存部分と重なる項目も、現行版の全結論を照合するまで保留している。未完の各主張は [課題台帳](../blueprint/tasks.json) と [Verso](../blueprint/verso/NcCubicBlueprint/Chapters/Classical.lean) を参照。
+- 原稿39項目のうち8件を最終型と照合した。`Gradient`（大域正則列と低次関係）、`Linearize`（線形化）、`Pencil`（非退化な形式の存在）、`Lie`（台の半単純 Lie 代数）、`Quadratic`（二次 Lie 代数）、`ProjectiveRank`（直線商での階数）、`Blocks`（ブロックの復元）、`Smooth`（平面三次式の制限）。[検査する型](../NcCubic/Classical.lean) と [課題台帳](../blueprint/tasks.json) を参照。
+- 補助課題 [BlockRank](../NcCubic/PaperBlockRank.lean) で錐・Euler 商・接超平面の階数が同じ稠密開集合で (2k) になることを証明した。中心変数がない場合も含む。次は比座標における実際の切断との比較。`Normal` の最終型・`Represent`・`Jacobi`・`Euler` は未完。後二者には多項式と層に関する補題を追加した。
+- 補助課題 [Numbers](../NcCubic/FermatDimensions.lean) は次元式の算術。成分数定理の三項はいずれも未完。既存部分と重なる項目も、現行版の全結論を照合するまで保留している。
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は追加3モジュールをビルドし、21定理の宣言、上記二つの最終型、取り込んだ NcCubic の38宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全302モジュールの検査、64課題・93依存辺と Verso の照合に成功。6通りの誤登録を検出した。`bash scripts/check.sh --complete` は未完43課題を検出して非ゼロ終了した。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は54定理の宣言、取り込んだ NcCubic の1494宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全320モジュールの検査、64課題・93依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完35課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。Lean での証明は未完。
-- 日本語主原稿の LuaLaTeX 組版、3ページの PDF と SyncTeX を確認。追加した Verso 章は単独でコンパイル済み。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
+- 日本語主原稿の LuaLaTeX 組版、4ページの PDF と SyncTeX を確認。全ライブラリの再ビルド・旧分類の再監査・Verso 全体の HTML/PDF はこの記録では未確認。以前の検証記録とは区別する。
 
 ## 分類の参照版で証明した範囲
 
@@ -33,7 +33,7 @@
   基点自由な形式族からの非退化形式、supportの半単純Lie分解、元のtrivectorの正規化、
   三次式のブロック分解、逆方向のJacobiを証明した。
 - アフィン分類：`theorem113_affine : AffineClassificationStatement`。
-  Bertiniの代わりに最大階数・行列式pencilを使う。gradientの大域正則列そのものを主張せず、
+  Bertiniの代わりに最大階数・行列式pencilを使う。分類の証明では大域正則列を仮定せず、
   局所Cohen–Macaulay性とKoszulの局所大域接続を使う。
 - G0：実際のEuler列・twistのコホモロジー消滅からambientへ持ち上げ、
   元のEuler商の大域切断上の全射性から二次切断を得る。

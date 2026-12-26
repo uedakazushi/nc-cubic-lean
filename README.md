@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.0.0
+2026-12-27 / v1.1.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -11,8 +11,11 @@
 
 **証明済みの出発点** は、非零 Poisson 構造の三変数 Jacobian ブロックへの分解と逆構成です。
 [分類の参照版](paper/cubic_poisson_paper_20261104.pdf) の定理1.1(3)に対応します。
-A-v66 の正規形定理には、ブロック数を $k$ とすると周囲の射影空間と超曲面の
-両方で一般階数が $2k$ になるという結論もあります。直線商の階数補題と成分の次元式の算術を [Lean で検証](NcCubic/Classical.lean) しました。一般階数そのもの、成分の幾何的同定は未完です。
+[ブロックごとの階数計算](NcCubic/PaperBlockRank.lean)では、共通中心がない場合も含め、
+錐・Euler 商・その接超平面で階数が同時に $2k$ となる稠密開集合を Lean で構成しました。
+実際の幾何学的切断への接続を含む A-v66 の正規形定理は引き続き検証中です。
+[ブロックの内在的復元](NcCubic/PaperBlocks.lean)は縮約の外積平方のイデアル、
+被約性、極小素イデアルまで検証しています。
 
 | 範囲 | 目標 |
 |---|---|
@@ -89,7 +92,8 @@ LuaLaTeX と日本語対応の TeX Live が必要です。PDF と SyncTeX は `b
 
 通常の証明ライブラリはmathlibと固定版Stacksの必要モジュールに依存します。
 `NcCubic/GradientRegularity.lean` がCohen–Macaulay性・局所正則列・Koszulの局所大域接続を
-使い、gradientの低次数syzygy消滅を証明します。大域正則列そのものを別証明したとは扱いません。
+使い、gradientの低次数syzygy消滅を証明します。
+[原点での局所化からの移行](NcCubic/PaperGradient.lean)を加え、全多項式環での正則列も証明しました。
 [integrations/stacks](integrations/stacks/README.md) の独立したAPI検証先も保持します。
 全Stacksを一括importする構成ではありません。
 

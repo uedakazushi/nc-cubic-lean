@@ -3,6 +3,24 @@ module
 
 public import NcCubic.ProjectiveRank
 public import NcCubic.FermatDimensions
+public import NcCubic.PaperPencil
+public import NcCubic.PaperLinearize
+public import NcCubic.BlockRank
+public import NcCubic.PaperBlocksIdeal
+public import NcCubic.PaperJacobiPolynomial
+public import NcCubic.CubicLocus
+public import NcCubic.PaperBlocksSquare
+public import NcCubic.GenericRank
+public import NcCubic.TangentRank
+public import NcCubic.PaperGradient
+public import NcCubic.PaperLie
+public import NcCubic.PaperQuadratic
+public import NcCubic.PaperBlocks
+public import NcCubic.PaperEulerCoefficients
+public import NcCubic.PaperEulerBracket
+public import NcCubic.PaperBlockRank
+public import NcCubic.PaperJacobiSheaf
+public import NcCubic.PaperSmooth
 
 @[expose] public section
 namespace NcCubic.Paper
