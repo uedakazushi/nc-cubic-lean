@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.4.0",
+  "project_version": "1.5.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -487,12 +487,16 @@
         "G0"
       ],
       "priority": 30,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-euler",
       "acceptance": "射影空間の接層外積二乗の−3 twistでH⁰とH¹を消し、二次係数表示をEulerと一次場の外積で割った商を同定する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Euler.projectivize_ker",
+        "NcCubic.Paper.Euler.quotientEquiv_mk",
+        "NcCubic.Paper.euler"
+      ]
     },
     {
       "id": "Represent",
@@ -517,15 +521,21 @@
       "title": "JacobiとSchouten括弧",
       "depends_on": [
         "Represent",
-        "G1"
+        "G1",
+        "Euler"
       ],
       "priority": 6,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-jacobi-extension",
       "acceptance": "X上のPoisson条件と錐の自己Schouten括弧の消滅を同値にし、射影空間への一意延長もPoissonであると結論する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.extension_bracket_of_standard",
+        "NcCubic.Paper.jacobi_extension",
+        "NcCubic.Paper.jacobi_iff_polynomial_of_standard",
+        "NcCubic.Paper.jacobi"
+      ]
     },
     {
       "id": "Linearize",
@@ -654,12 +664,17 @@
         "Jacobi"
       ],
       "priority": 3,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-normal",
       "acceptance": "滑らかなXで非零切断の正規形と逆、共通中心変数、三つの巡回括弧と交差項の消滅、錐・射影空間・Xでの一般階数2kを同じ表示で示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.BlockData.formulas",
+        "NcCubic.Paper.normalDisplay_of_standard",
+        "NcCubic.ChartEvaluation.genericRanks",
+        "NcCubic.Paper.normal"
+      ]
     },
     {
       "id": "Blocks",
@@ -750,12 +765,16 @@
         "Normal"
       ],
       "priority": 20,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-log",
       "acceptance": "射影空間ではduと全dfの外積をEulerで縮約し、mが零と正の場合の対数表示を係数3も含めて示す。Xでは最後のdfを除きtwistはN−3となる。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Log.display",
+        "NcCubic.Paper.Log.logarithmic",
+        "NcCubic.Paper.log"
+      ]
     },
     {
       "id": "Fibres",
@@ -842,12 +861,17 @@
         "T"
       ],
       "priority": 23,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "lem:pg-critical-cover",
       "acceptance": "全平面制限が滑らかなら、m正で各臨界被覆とそのファイバー積の有限平坦性と次数8、8^kを示す。全ての部分臨界交叉の型・次元・次数と全交叉の双対化層を求め、m零では全交叉は空。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.CriticalCover.partial_data",
+        "NcCubic.Paper.CriticalCover.central_data",
+        "NcCubic.Paper.CriticalCover.delta_dualizing",
+        "NcCubic.Paper.cover"
+      ]
     },
     {
       "id": "Support",
@@ -1133,16 +1157,21 @@
       "depends_on": [
         "Smooth",
         "Minor",
-        "Normal",
+        "Represent",
+        "BlockRank",
         "Blocks"
       ],
       "priority": 29,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "ne:main",
       "acceptance": "双対数上の接空間と方程式の比較からLが被約成分で和の点で固定スキームが滑らかと示す。両係数非零なら階数4、節点または尖点とFermatの型が内在的である。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Nonelliptic.component_minimal",
+        "NcCubic.Paper.Nonelliptic.realize_standard",
+        "NcCubic.Paper.nonelliptic"
+      ]
     },
     {
       "id": "Vanishing",

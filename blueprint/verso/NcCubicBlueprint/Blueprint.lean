@@ -18,7 +18,7 @@ open Informal
 tag := "nc-cubic-blueprint"
 %%%
 
-2026-12-27 / Blueprint v1.4.0
+2026-12-27 / Blueprint v1.5.0
 
 `paper/poisson-cubic.json` に固定した `poisson-cubic` A-v66 の本文・付録にある
 定理・補題・命題・系・例をすべて形式化する。分類を扱う3章の節番号・定理番号は、
@@ -52,7 +52,7 @@ $$`\{x_{s1},x_{s2}\}=\partial_{x_{s3}}f_s,\quad\{x_{s2},x_{s3}\}=\partial_{x_{s1
 で、異なる active ブロックの間と $`\{u_\alpha,-\}` は0。
 $`m=0`、$`k=1` を排除しない。座標・ブロック順序・中心三次式の配分の一意性は主張しない。
 
-A-v66 では、$`2k` が周囲の射影空間と $`X` 上の一般階数であることも必要になる。
+A-v66 では、$`2k` が周囲の射影空間と $`X` 上の一般階数であることも `NcCubic.Paper.normal` で証明した。
 錐上の各ブロックの階数を加え、Euler 直線で割る際の階数変化を調べた。
 `ChartEvaluation.genericRanks` は標準表示の下でこれを構造層の括弧まで移す。
 両側に任意の正則関数の有限族を取り、行列の階数の上界とその達成を同時に要求する。

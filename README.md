@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.4.0
+2026-12-27 / v1.5.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -15,11 +15,15 @@
 錐・Euler 商・その接超平面で階数が同時に $2k$ となる稠密開集合を Lean で構成しました。
 さらに[標準表示からの階数定理](NcCubic/NormalRank.lean)では、元の座標の各チャートで
 実際の正則関数の括弧を評価してこの階数を得ました。
-A-v66 の正規形定理全体は表示と逆構成を含めて照合中です。
+[A-v66 の正規形定理](NcCubic/PaperNormal.lean)ではこの計算を分類の両方向に適用し、
+与えられた切断と射影空間への一意延長で一般階数がともに $2k$ になることを証明しました。
 [ブロックの内在的復元](NcCubic/PaperBlocks.lean)は縮約の外積平方のイデアル、
 被約性、極小素イデアルまで検証しています。
 [任意の切断の表示と一意な延長](NcCubic/PaperRepresentation.lean)、
 [全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
+[最高外積の対数表示](NcCubic/PaperLog.lean)、
+[臨界被覆と部分交叉](NcCubic/PaperCover.lean)、
+[節点型・尖点型の固定成分](NcCubic/PaperNonelliptic.lean)、
 [斉次 Casimir と不変超平面](NcCubic/PaperCasimir.lean)、
 [平面制限が零の例](NcCubic/PaperZeroBlock.lean)、
 [Fermat 型の横断長](NcCubic/PaperThickening.lean)、
