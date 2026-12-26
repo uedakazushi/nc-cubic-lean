@@ -39,8 +39,12 @@ tag := "classical-1"
 `lem:pg-euler`　射影Euler商。射影空間の接層外積二乗の−3 twistでH⁰とH¹を消し、二次係数表示をEulerと一次場の外積で割った商を同定する。
 :::
 
-:::proposition "Represent" (uses := "G0, G2")
+:::proposition "Represent" (uses := "G0, G2") (lean := "NcCubic.Paper.represent")
 `prop:pg-represent`　任意の切断と一意な延長。F固定で外積三乗から全双ベクトル切断への線形同型を縮約式で与え、射影空間への延長の存在と一意性を同時に示す。
+:::
+
+:::proof "Represent"
+G0 と G2 で構成した外積三乗から大域双ベクトルへの線形同型を使う。各元について全開集合の正則関数の括弧が三次式の微分による縮約から降下した括弧に一致する。閉埋込による余接写像の外積と引戻しの随伴で延長を定義し、三次超曲面への制限写像の同型性から延長の存在と一意性を得る。零切断も含む。
 :::
 
 :::proposition "Jacobi" (uses := "Represent, G1")
@@ -167,8 +171,12 @@ tag := "classical-2"
 tag := "classical-3"
 %%%
 
-:::proposition "Ideal" (uses := "T")
+:::proposition "Ideal" (uses := "T") (lean := "NcCubic.Paper.ideal")
 `prop:pg-deg-ideal`　退化イデアルの三種の生成元。平面制限の仮定を置かず、1からkの各jでEulerと錐の第j外積から次数2j＋1の全生成元を得る。中心・選択内・選択外の三種のイデアル層の等号を示し、XでFを加える。
+:::
+
+:::proof "Ideal"
+任意の可換複素代数上で Euler ベクトルと双ベクトルの外積を一ブロックずつ分け、縮約から三種の積の消滅を復元する。逆向きは同じ展開に従う。各斉次式は次数 2j＋1 をもつ。比座標の微分で写した双ベクトルは射影括弧の式を与える。勾配イデアルの根基を使って法線を選ぶと、接加群の外積への制限は一意である。各標準開集合の全商環でその零条件を判定し、斉次イデアル層の局所表示と比較する。超曲面にはその方程式を加える。平面制限には条件を課さない。
 :::
 
 :::theorem "Bondal" (uses := "Normal, Ideal")

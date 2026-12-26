@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.3.0
+2026-12-27 / v1.4.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -18,6 +18,8 @@
 A-v66 の正規形定理全体は表示と逆構成を含めて照合中です。
 [ブロックの内在的復元](NcCubic/PaperBlocks.lean)は縮約の外積平方のイデアル、
 被約性、極小素イデアルまで検証しています。
+[任意の切断の表示と一意な延長](NcCubic/PaperRepresentation.lean)、
+[全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
 [斉次 Casimir と不変超平面](NcCubic/PaperCasimir.lean)、
 [平面制限が零の例](NcCubic/PaperZeroBlock.lean)、
 [Fermat 型の横断長](NcCubic/PaperThickening.lean)、

@@ -1,6 +1,6 @@
 # poisson-cubic 古典論の Blueprint
 
-2026-12-27 / v1.3.0
+2026-12-27 / v1.4.0
 
 [固定した原典](../paper/poisson-cubic.json) は `poisson-cubic` A-v66。
 本文と付録の定理7、命題15、補題12、系3、例2の計39環境を対象とする。
@@ -11,6 +11,7 @@
 [Verso Blueprint](verso/README.md) では分類を扱う3章で参照版の
 [定理1.1(3)](../paper/source.json) を、`Classical.lean` で A-v66 の結果を扱う。
 `Casimir` は P2 と G2 を使い、正規形の導出と独立に証明した。
+`Represent` は実際の大域切断の線形同型と延長、`Ideal` は射影上のイデアル層を扱う。
 以下の第1–4節の番号参照も分類の参照版に従う。
 このREADMEは目標と契約の入口、[tasks.json](tasks.json) は依存関係・受入条件・
 状態の正本である。実装先候補は未作成ファイルを含む配置案で、証明済み宣言ではない。

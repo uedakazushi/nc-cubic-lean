@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.3.0",
+  "project_version": "1.4.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -502,12 +502,15 @@
         "G2"
       ],
       "priority": 5,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-represent",
       "acceptance": "F固定で外積三乗から全双ベクトル切断への線形同型を縮約式で与え、射影空間への延長の存在と一意性を同時に示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.existsUnique_extension",
+        "NcCubic.Paper.represent"
+      ]
     },
     {
       "id": "Jacobi",
@@ -803,12 +806,19 @@
         "T"
       ],
       "priority": 7,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-deg-ideal",
       "acceptance": "平面制限の仮定を置かず、1からkの各jでEulerと錐の第j外積から次数2j＋1の全生成元を得る。中心・選択内・選択外の三種のイデアル層の等号を示し、XでFを加える。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Degeneracy.euler_criterion",
+        "NcCubic.Degeneracy.restriction_unique",
+        "NcCubic.Degeneracy.ratio_bracket",
+        "NcCubic.Degeneracy.ideal_characterization",
+        "NcCubic.Paper.degeneracyConclusion",
+        "NcCubic.Paper.ideal"
+      ]
     },
     {
       "id": "Bondal",
