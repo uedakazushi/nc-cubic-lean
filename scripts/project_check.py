@@ -121,8 +121,22 @@ def main():
     if mode:
         names = sorted(set(proved))
         quoted_names = ', '.join('`' + name for name in names)
-        body = (f'import {library}\nimport Lean.Elab.Command\n'
-                'open Lean Elab Command\n'
+        # Lean can expose a theorem as an opaque axiom in a module's public
+        # interface. Import all details of the project files reachable from
+        # this entry point, so the .thmInfo check still reads the original
+        # declarations. External libraries keep their normal import levels.
+        entry = ROOT / (library.replace('.', '/') + '.lean')
+        direct = re.findall(r'^\s*(?:public\s+)?import\s+(NcCubic\.[\w.]+)',
+                            entry.read_text(), re.M)
+        project = ''.join(f'import all {m}\n' for m in [library, *dict.fromkeys(direct)])
+        header = f'module\n\n{project}public import Lean.Elab.Command\n'
+        if focused:
+            audit = (ROOT / 'scripts/Audit.lean').read_text()
+            if audit.count('import NcCubic\n') != 1:
+                raise SystemExit('Unexpected project audit imports')
+            header = audit.replace('import NcCubic\n', project) + '\n'
+        body = (header + 'open Lean Elab Command\n'
+                "set_option maxHeartbeats 2000000 in\n"
                 'run_cmd do\n'
                 f'  let names : Array Name := #[{quoted_names}]\n'
                 '  for name in names do\n'
@@ -132,9 +146,6 @@ def main():
                 '    | _ => throwError "Claimed proof is not a theorem: {name}"\n'
                 f'  logInfo "Verified {len(names)} claimed theorem declarations."\n')
         body += ''.join(examples)
-        if focused:
-            # Use the same transitive audit with only the new modules imported.
-            body = (ROOT / 'scripts/Audit.lean').read_text().replace('import NcCubic\n', 'import NcCubic.Classical\n', 1) + '\n' + body.split('import Lean.Elab.Command\n', 1)[1]
         if not focused and nodes['A']['status'] == 'proved':
             body += 'example : NcCubic.AffineClassificationStatement := NcCubic.theorem113_affine\n'
         if not focused and nodes['T']['status'] == 'proved':

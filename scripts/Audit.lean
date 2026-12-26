@@ -1,6 +1,8 @@
+module
+
 import NcCubic
-import Lean.Util.CollectAxioms
-import Lean.Elab.Command
+public import Lean.Util.CollectAxioms
+public import Lean.Elab.Command
 
 open Lean Elab Command
 

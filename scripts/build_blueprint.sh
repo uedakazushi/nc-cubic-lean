@@ -32,7 +32,18 @@ command -v kpsewhich >/dev/null || { echo "Missing kpsewhich: install a TeX Live
 rm -rf -- "$PWD/_out/site/html-multi"
 # --pdf also generates the HTML site and a TeX tree. The engine wrapper
 # enables Japanese text without adding unsupported preamble commands to KaTeX.
-lake exe vbp build --pdf --pdf-engine "$ROOT/scripts/blueprint_lualatex.sh"
+if [[ "${NC_CUBIC_VERSO_SMALL_REGIONS:-0}" == 1 ]]; then
+  # Optional, process-local Linux memory-map workaround for non-module
+  # Verso imports. Keep it out of the project build and axiom checks.
+  regions="$(mktemp -d)"
+  trap 'rm -f -- "$regions/lean_small_regions.so"; rmdir -- "$regions"' EXIT
+  cc -O2 -Wall -Wextra -fPIC -shared "$ROOT/scripts/lean_small_regions.c" \
+    -o "$regions/lean_small_regions.so" -ldl
+  LD_PRELOAD="$regions/lean_small_regions.so${LD_PRELOAD:+:$LD_PRELOAD}" \
+    lake exe vbp build --pdf --pdf-engine "$ROOT/scripts/blueprint_lualatex.sh"
+else
+  lake exe vbp build --pdf --pdf-engine "$ROOT/scripts/blueprint_lualatex.sh"
+fi
 site="$PWD/_out/site/html-multi/index.html"
 pdf="$PWD/_out/site/pdf/main.pdf"
 if [[ ! -s "$site" ]]; then

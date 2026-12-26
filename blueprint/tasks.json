@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.13.0",
+  "project_version": "1.14.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1349,12 +1349,19 @@
       "title": "射影斉次多様体",
       "depends_on": [],
       "priority": 49,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:homogeneous-poisson",
       "acceptance": "次元2以上の滑らかな連結複素射影斉次多様体で非零正則Poisson構造を構成する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Homogeneous.projective_fields",
+        "NcCubic.Paper.Homogeneous.Family.fields_of_rational",
+        "NcCubic.Paper.Homogeneous.eigen_mod",
+        "NcCubic.Paper.VectorFields.poisson_of_independent",
+        "NcCubic.Paper.Homogeneous.of_family",
+        "NcCubic.Paper.homogeneous"
+      ]
     }
   ],
   "blueprint_version": "1.0.0"

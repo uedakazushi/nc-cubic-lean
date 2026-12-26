@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.13.0
+2026-12-27 / v1.14.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -28,6 +28,7 @@
 [階数2のパラメータ空間と一般の三次超曲面](NcCubic/PaperGeneric.lean)、
 [高次消失を保つ持上げ](NcCubic/PaperLifting.lean)と[二曲線での非零障害](NcCubic/PaperObstruction.lean)、
 [完全交叉上の微分形式の消滅](NcCubic/PaperVanishing.lean)と[Poisson 構造の存在判定](NcCubic/PaperCI.lean)、
+[射影斉次多様体の存在定理](NcCubic/PaperHomogeneous.lean)、
 [トーリック多様体上の Poisson 括弧](NcCubic/PaperToric.lean)、
 [Hessian の平面判定](NcCubic/PaperHessian.lean)、
 [残余零点の完全交叉](NcCubic/PaperZeroCI.lean)、
@@ -42,7 +43,8 @@
 [Fermat 型の横断長](NcCubic/PaperThickening.lean)、
 [節点型と尖点型の符号付き小行列式](NcCubic/PaperMinor.lean)も Lean で証明しました。
 
-商スタックについては[有限型の底上の自己同型の剛性](NcCubic/PaperAutRigidity.lean)、
+商スタックについては[超曲面の自己同型の線形化](NcCubic/Polar.lean)、
+[任意の複素代数上の自己同型群との比較](NcCubic/PaperAut.lean)、
 [相対族の座標変換群](NcCubic/PaperRelativeSchemeSmooth.lean)、
 [亜群の軌道空間への開全射](NcCubic/StackQuotientOrbit.lean)を証明しました。
 固定商・相対商の命題は検証中です。
@@ -92,7 +94,7 @@ mathlib・Stacks のソースや `.olean` を重複取得・コンパイルし�
 失敗時に限り `Stacks` の不完全なpartial cloneを修復します。
 未解決の場合は失敗を報告し、既存の checkout を無断で削除しません。
 
-穿孔スペクトルの Picard 群の補題を個別に調べる際にメモリ不足が生じた場合は、
+Linux で多数の依存ファイルを読み込む際にエラーが出た場合は、
 [Stacks の実行環境の記録](docs/STACKS_RUNTIME.md)を参照してください。
 
 ### 何を検証するか
