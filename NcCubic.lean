@@ -1612,4 +1612,14 @@ public import NcCubic.PaperLogSectionsScale
 public import NcCubic.PaperLogSectionsValue
 public import NcCubic.PaperLogSectionsVolume
 public import NcCubic.PaperLogSectionsZero
+public import NcCubic.PaperEllipticOriginal
+public import NcCubic.PaperEllipticOriginalChart
+public import NcCubic.PaperEllipticOriginalCriterion
+public import NcCubic.PaperEllipticOriginalData
+public import NcCubic.PaperEllipticOriginalModular
+public import NcCubic.PaperEllipticOriginalOrder
+public import NcCubic.PaperEllipticOriginalSection
+public import NcCubic.PaperEllipticOriginalSingular
+public import NcCubic.PaperEllipticOriginalTangent
+public import NcCubic.PaperEllipticOriginalZero
 public import NcCubic.Classical

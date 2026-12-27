@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.33.0
+2026-12-27 / v1.34.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1274) ／ [projectiveRank](../NcCubic/Classical.lean#L1281)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1296) ／ [projectiveRank](../NcCubic/Classical.lean#L1303)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -255,6 +255,10 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 - 被約性、既約性、正規性と特異点の判定を含む。特異スキームの被約化は Poisson 零スキームに一致し、二曲線の非交和になる。さらに補足の [特異スキームの計算](../NcCubic/PaperSplitSingular.lean) は根基を取る前の環を明示し、横断長8を得る。
 - [重複度](../NcCubic/PaperEllipticMultiplicity.lean) は両曲線の各点の局所環において、方程式がイデアルの三乗に属し、四乗には属さないことである。[modular 場](../NcCubic/PaperEllipticModular.lean) は剰余体で接空間の座標を取り、任意の局所体積形式の対数微分について発散の非零成分を計算する。
 
+[AtEveryModel](../NcCubic/PaperEllipticOriginal.lean) では、適合基底で二式の和に移る任意の三次式と、それを定義イデアルの生成元とする任意の閉埋め込みを量化した。超曲面の滑らかさ、標準表示を指定した切断の一意性、一般階数4は結論である。[OriginalGeometry](../NcCubic/PaperEllipticOriginalData.lean) は全退化イデアルを元の切断から定め、閉像と引き戻しを比較する。階数2以下の因子は整な正規有効 Cartier 因子となり、曲線上の各素点で元の局所環での消失次数も3となる。
+
+[特異性の判定](../NcCubic/PaperEllipticOriginalSection.lean) は標準開の逆像上の各素イデアルで、元の構造射による複素数体上の代数を使う。[modular 場の計算](../NcCubic/PaperEllipticOriginalModular.lean) は、零点の任意の体値点で四座標と双対な複素導分を取り、体積密度の対数微分の項を含む発散が非零になることを元の切断環で述べる。
+
 ### Hessian判定
 
 [cor:pg-cubic-fourfold-elliptic](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L1099-L1117) ／ [HessianStatement](../NcCubic/PaperHessian.lean#L73) ／ [hessian](../NcCubic/PaperHessian.lean#L82)
@@ -323,7 +327,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1289) ／ [numbers](../NcCubic/Classical.lean#L1302)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1311) ／ [numbers](../NcCubic/Classical.lean#L1324)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 

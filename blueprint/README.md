@@ -1,6 +1,6 @@
 # poisson-cubic 古典論の Blueprint
 
-2026-12-27 / v1.33.0
+2026-12-27 / v1.34.0
 
 [固定した原典](../paper/poisson-cubic.json) は `poisson-cubic` A-v66。
 本文と付録の定理7、命題15、補題12、系3、例2の計39環境を対象とする。
@@ -16,7 +16,7 @@
 `Bondal` は元の超曲面上で [括弧から定義したイデアル層](../NcCubic/PaperBondalPower.lean) を用い、零括弧と全ての許容階数を含む。[正規形との比較](../NcCubic/PaperBondalComparison.lean) は閉部分スキームの同型を周囲の射影空間上で与える。`Support` は全スキーム点についての台とスキームとしての余積の結論を分け、[元の切断に対する等式](../NcCubic/PaperSupportOriginal.lean) を含む。
 `Fibres` の微分の全射性から `Log` の [捻った大域切断](../NcCubic/PaperLogSections.lean) が非零となる。引き戻しと可逆な開集合上での対数式も切断として比較した。
 重み付き Proj への写像は `Fibres`、優越性と一般の値での解析的な葉の存在は `Integrals`、一般葉の代数的閉包は `Closure` で証明した。任意の非零切断から同一の基底で正規形と二つの第一積分を取り出す定理は [normal_integrals](../NcCubic/PaperFibresNormal.lean) にある。正則葉による飽和後の成分の選択と、特異な残余二次曲面の例も確認した。
-`Threefold` は三様体での [零点スキームへの各射](../NcCubic/PaperThreefoldOriginal.lean) と残余の長さまで、`Elliptic` は四様体の modular 場まで扱う。
+`Threefold` は三様体での [零点スキームへの各射](../NcCubic/PaperThreefoldOriginal.lean) と残余の長さまで、`Elliptic` は [元の四様体の切断](../NcCubic/PaperEllipticOriginal.lean) から各退化イデアルを求め、全素点での特異性の判定と体値点での modular 場まで扱う。
 残余零点の完全交叉は `ZeroCI`、三次四様体の平面と自己共役行列での判定は `Hessian`、
 任意の底変換と相対 Jacobi 零スキームは補助課題 `Family` で証明した。
 消失次数を保つ持上げと障害の完全列は `Lifting`、トーラス作用による括弧は `Toric` で証明した。原典の補足のうち、平面制限が零の例、特異スキームの横断長と二曲線での持上げの計算をそれぞれ `Closure`、`Elliptic`、`Obstruction` に収録した。

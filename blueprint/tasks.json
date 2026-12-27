@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.33.0",
+  "project_version": "1.34.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1103,6 +1103,18 @@
         "NcCubic.Paper.Split.nonvanishing",
         "NcCubic.Paper.Split.purelyElliptic",
         "NcCubic.Paper.Split.singular_scheme",
+        "NcCubic.Paper.Split.Original.cartier",
+        "NcCubic.Paper.Split.Original.singular_radical",
+        "NcCubic.Paper.Split.Original.criterion",
+        "NcCubic.Paper.Split.Original.two_curves",
+        "NcCubic.Paper.Split.Original.order_three",
+        "NcCubic.Paper.Split.Original.nonzeroModular",
+        "NcCubic.Paper.Split.originalGeometry",
+        "NcCubic.Paper.Split.singularPrimes",
+        "NcCubic.Paper.Split.original",
+        "NcCubic.Paper.Split.of_standard",
+        "NcCubic.Paper.Split.canonical",
+        "NcCubic.Paper.elliptic_original",
         "NcCubic.Paper.elliptic"
       ]
     },
