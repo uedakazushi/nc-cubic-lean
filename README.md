@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.22.0
+2026-12-27 / v1.23.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -51,6 +51,8 @@
 [相対商の成分と零構造の補集合](NcCubic/PaperStackRelativePoints.lean)を検証しました。
 [忘却射の二つの 2-ファイバー](NcCubic/PolarRelativeStack.lean)も同定しました。指定した点上では Poisson スキーム、残余 gerbe 上では自己同型群による固定商が得られます。
 [商スタックの点空間](NcCubic/StackQuotientHomeo.lean)を軌道空間と同定し、[固定 Fermat 商](NcCubic/PaperFermatStack.lean)の成分を整数分割で分類しました。零構造を除いてもこの分類は保たれます。[相対商の成分数と次元](NcCubic/PaperRelativeCount.lean)はエタール切片を構成して証明しました。一般階数 $2k$ ごとに1成分があり、成分数は零構造を除く前後とも $\lfloor N/3\rfloor$ です。
+
+[集合分割の指数型母関数](NcCubic/PaperFermatEGF.lean)と[三次四様体の成分の比較](NcCubic/PaperFermatSixStacks.lean)も検証しました。一般階数の証明に関して、Euler 方向が像の外にある条件の開性に必要な仮定を明記し、[仮定を外したときの反例](NcCubic/GenericRankExample.lean)を追加しました。
 
 未完の原典の主張は[固定商の命題](NcCubic/PaperFixedStatement.lean)と[相対商の定理](NcCubic/PaperRelativeStatement.lean)です。商の小さい代数的モデルの存在と、忘却射が代数空間で表現可能であることを検証中です。
 

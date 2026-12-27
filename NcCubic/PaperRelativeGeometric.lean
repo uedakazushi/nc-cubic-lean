@@ -1,7 +1,7 @@
 /- The geometric stabilizer of the pair is a finite étale closed
 subgroup of that of the cubic. Arbitrary fields over ℂ are allowed. -/
 module
-public import NcCubic.PolarRelativePGLAut
+public import NcCubic.PolarRelativePGLIsotropy
 public import NcCubic.StackQuotientAlgebraicModel
 
 @[expose] public noncomputable section
@@ -25,21 +25,16 @@ theorem stabilizers : Stabilizers hN := by
   exact geometric_stabilizers hN x
 
 namespace Supports
-open StackQuotient RelativeScheme Geometric
+open StackQuotient
 variable {C : BigFppfSite.{0}} {hN : 0 < N} (s : Supports C hN)
 
-/-- On each test field in the site, the stabilizers represent
-the actual automorphism sheaves, with their group operations. -/
+/-- The automorphism sheaves on arbitrary models, with compatibility
+under forgetting. Over algebraically closed fields this also quantifies
+over all objects of the corresponding fibre category. -/
 def Isotropy : Prop :=
-  ∀ (K : Type) [Field K] [Algebra ℂ K] (hK : C.Contains (affine K).left)
-    (x : affine K ⟶ Pairs N) (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic),
-    RepresentsAut (projectivePairAction hN) s.pair (pairSite s hK x) a.data (pairGroup hN x) ∧
-    RepresentsAut (projectiveAction hN) s.cubic (cubicSite s hK x) c.data (cubicGroup hN x)
+  ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic), IsotropyData s a.data c.data
 
-theorem isotropy : s.Isotropy := by
-  intro K _ _ hK x a c
-  obtain ⟨hp,hc,-⟩ := geometric_automorphisms s hK x a.data c.data
-  exact ⟨hp,hc⟩
+theorem isotropy : s.Isotropy := fun a c => isotropy_data s a.data c.data
 
 end Supports
 end NcCubic.Paper.RelativePGL

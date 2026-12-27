@@ -109,8 +109,8 @@ theorem euler_separator (hN : 5 ≤ 3*k+m) (hf : ∀ s, (f s).IsHomogeneous 3)
     · intro x hx he
       exact hx ((eval_X _).trans (((mem_sharp_range _ x).mp he).1 u))
 
-/-- Full rank and the absence of an Euler direction are both open
-conditions in these coordinates. -/
+/-- On the full block rank locus, the Euler direction lying
+outside the image is an open condition. -/
 def RegularAt (F : Poly k m) (x : Space k m) : Prop :=
   (∀ s, grad F x s ≠ 0) ∧ x ∉ (sharp m (grad F x)).range
 

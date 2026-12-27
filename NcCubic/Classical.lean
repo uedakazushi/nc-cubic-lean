@@ -1057,6 +1057,34 @@ public import NcCubic.PolarRelativeClosedSieve
 public import NcCubic.PolarRelativeFieldObjects
 public import NcCubic.PolarRelativePGLArbitrary
 public import NcCubic.PolarRelativePGLFieldObject
+public import NcCubic.PaperFermatPairs
+public import NcCubic.PaperFermatSix
+public import NcCubic.PaperFermatSixStacks
+public import NcCubic.GenericRankExample
+public import NcCubic.GenericRankOpen
+public import NcCubic.PaperFermatEGF
+public import NcCubic.PaperFermatLabelled
+public import NcCubic.PaperFermatSchemeTable
+public import NcCubic.PaperFermatShapeTable
+public import NcCubic.PaperFermatSplit
+public import NcCubic.PaperRelativePGLReducedLayers
+public import NcCubic.PolarRelativeConjPresheaf
+public import NcCubic.PolarRelativeIsoLeg
+public import NcCubic.PolarRelativeIsoPresentation
+public import NcCubic.PolarRelativeIsotropyAny
+public import NcCubic.PolarRelativeIsotropyCompat
+public import NcCubic.PolarRelativeIsotropyConjugate
+public import NcCubic.PolarRelativeIsotropyForget
+public import NcCubic.PolarRelativeIsotropyLeg
+public import NcCubic.PolarRelativeIsotropyMove
+public import NcCubic.PolarRelativeIsotropySpecified
+public import NcCubic.PolarRelativePGLActual
+public import NcCubic.PolarRelativePGLAllAut
+public import NcCubic.PolarRelativePGLAutForget
+public import NcCubic.PolarRelativePGLIsotropy
+public import NcCubic.PolarRelativePGLResidualAt
+public import NcCubic.PolarRelativePGLResidualFibres
+public import NcCubic.PolarRelativeResidualAt
 
 @[expose] public section
 namespace NcCubic.Paper

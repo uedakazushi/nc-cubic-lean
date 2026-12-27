@@ -4,7 +4,7 @@ full subcategory realizing the residual gerbe. -/
 module
 public import NcCubic.StackQuotientAlgebraicModel
 public import NcCubic.StackQuotientModelDM
-public import NcCubic.PolarRelativePGLFibreData
+public import NcCubic.PolarRelativePGLResidualFibres
 public import NcCubic.PolarRelativePGLStack
 public import NcCubic.PolarRelativePGLArbitrary
 public import NcCubic.PolarRelativeGerbePoint
@@ -35,12 +35,12 @@ def FibreComparison : Prop :=
   Projective.Fibres s t F ∧
   ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic)
     (b : AlgebraicModel (t.residual F)) (d : AlgebraicModel (t.fixed F)),
-    Projective.FibreData s t F a.data c.data b.data d.data
+    Projective.ResidualFibres s t F a.data c.data b.data d.data
       a.algebraic c.algebraic b.algebraic d.algebraic
 
 theorem fibreComparison : s.FibreComparison t F :=
   ⟨Projective.fibres s t F,fun a c b d =>
-    Projective.fibre_data s t F a.data c.data b.data d.data
+    Projective.residual_fibres s t F a.data c.data b.data d.data
       a.algebraic c.algebraic b.algebraic d.algebraic⟩
 
 end NcCubic.Paper.RelativePGL.Supports
