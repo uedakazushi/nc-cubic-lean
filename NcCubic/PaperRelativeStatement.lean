@@ -8,6 +8,7 @@ public import NcCubic.PaperRelativeFibres
 public import NcCubic.PaperRelativeGeometric
 public import NcCubic.PaperStackModels
 public import NcCubic.PaperRelativePGLChangeGeometry
+public import NcCubic.PaperRelativeLinear
 
 @[expose] public noncomputable section
 namespace NcCubic.Paper
@@ -19,7 +20,7 @@ set_option backward.isDefEq.respectTransparency false
 def RelativeStatement : Prop :=
   ∀ (n : ℕ), 3 ≤ n →
     let hN := Nat.succ_pos (n+1)
-    RelativePGL.GeometricAction hN ∧ Stabilizers hN ∧
+    RelativePGL.GeometricAction hN ∧ Moving.LocalLinearization (n+1) ∧ Stabilizers hN ∧
     (∃ C : BigFppfSite.{0}, Sites C hN ∧ Supports C hN) ∧
     ∀ (C : BigFppfSite.{0}) (s : Supports C hN),
       s.pair.FiniteTypeDM ∧ s.cubic.FiniteTypeDM ∧ s.Isotropy ∧ s.Forgetful ∧
@@ -39,7 +40,8 @@ theorem relative_of_presentations
     RelativeStatement := by
   intro n hn hN
   obtain ⟨B,t,b,-⟩ := exists_common hN ∅
-  refine ⟨geometric_action hN (by omega),stabilizers hN,⟨B,t,b⟩,?_⟩
+  refine ⟨geometric_action hN (by omega),Moving.localLinearization (by omega),
+    stabilizers hN,⟨B,t,b⟩,?_⟩
   intro C s
   have hP := source_smooth hN (projectivePairAction hN)
   have hC := source_smooth hN (projectiveAction hN)

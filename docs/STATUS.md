@@ -1,6 +1,6 @@
 # 現在の状態
 
-2026-12-27 / v1.34.0
+2026-12-27 / v1.35.0
 
 ## A-v66 の全39項目を Lean で証明
 
@@ -39,13 +39,14 @@
 - 射影線形群による商の [被約な階数層](../NcCubic/PaperRelativePGLReducedQuotients.lean) を構成し、[成分での稠密開性、非包含と超曲面上の階数](../NcCubic/PaperStackRelativeGeneric.lean) を示した。Stacks 06N3 の [切片の構成](../NcCubic/StackQuotientSliceExistence.lean) により [第3項の全主張](../NcCubic/PaperRelativeCountStatement.lean) を証明した。商の各階数層、その被約な商と成分について [両表示での次元の一致](../NcCubic/PaperRelativeCountDimension.lean) を確認した。[二つの商における被約な局所閉部分スタック](../NcCubic/PaperRelativeReduced.lean) も構成した。
 - 射影線形群でも直接、[二つの 2-ファイバー](../NcCubic/PolarRelativePGLStack.lean)、[代数的モデルでの残余 gerbe の包含と引戻し](../NcCubic/PolarRelativePGLFibreData.lean)、[安定化群の閉はめ込みと自己同型の層の表現](../NcCubic/PolarRelativePGLAut.lean) を検証した。[任意の複素点に沿う 2-ファイバー](../NcCubic/PolarRelativePGLArbitrary.lean) の同定、[忘却射の忠実性と局所有限型性](../NcCubic/PaperAutStackProjectiveMap.lean) および [アフィン性の降下](../NcCubic/PaperAutStackAffine.lean) を得た。
 - [相対商の定理](../NcCubic/PaperRelativeStatement.lean) では、射影線形群の作用と [座標変換による押し出し](../NcCubic/PaperRelativePGLChangeGeometry.lean) の一致、全ての小さい代数的モデルでの [忘却射](../NcCubic/PaperRelativeForget.lean) と [二つの 2-ファイバー](../NcCubic/PaperRelativeFibres.lean) を一つの型にまとめた。[06MT・06MU の残余 gerbe](../NcCubic/PolarRelativePGLResidualFibres.lean) と [自己同型層の比較](../NcCubic/PolarRelativePGLIsotropy.lean) を加え、[標準的な写像との一致](../NcCubic/PolarRelativePGLCanonical.lean) も確認した。[対の複素点の全て](../NcCubic/PolarRelativePointLift.lean) に三次式と Poisson 構造での代表があり、[忘却射による自己同型の像](../NcCubic/PolarRelativePointInertia.lean) は Poisson 構造を保つ自己同型全体である。異なる三次式も許し、[対の作用亜群の矢と Poisson 同型の全単射](../NcCubic/PaperRelativeIsoPairs.lean) を複素数体上で与えた。この対応を [任意の複素点の間の矢](../NcCubic/PaperRelativeArrows.lean) へ移し、合成・逆射も照合した。[04Y5 による表現可能性](../NcCubic/PaperAutStackFaithful.lean) を [射影表示の忘却射](../NcCubic/PaperAutStackMaps.lean) に適用し、[相対商の証明](../NcCubic/PaperRelative.lean) を終えた。
+- [族の同型の線形化](../NcCubic/PaperRelativeLinear.lean) は相対商の定義にある分類の説明を補う。二つの三次式が変動し、基底が非被約でもよい。[局所環上](../NcCubic/PolarMovingFinal.lean) では全ての同型が座標変換から来る。行列と三次式の倍率の組は [一意な中心スカラー](../NcCubic/PolarSpreadFaithful.lean) を掛ける違いしかなく、[対の矢](../NcCubic/PolarMovingGeometric.lean) は括弧を保つ同型と全単射になる。任意の複素代数上では [有限主開被覆](../NcCubic/PolarNeighborhoodCover.lean) 上でこの行列表現が存在する。
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は334定理の宣言、取り込んだ NcCubic の17902宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1572モジュールの検査、64課題・100依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` に合格。登録した461定理と推移的な公理依存を検査した。全体で18025宣言を監査した。Linux のファイルマッピング上限に対し、[Lake の標準的な読み込み](STACKS_RUNTIME.md) を用いた。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は365定理の宣言、取り込んだ NcCubic の18278宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1624モジュールの検査、64課題・100依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` に合格。登録した492定理と推移的な公理依存を検査した。全体で18401宣言を監査した。Linux のファイルマッピング上限に対し、[Lake の標準的な読み込み](STACKS_RUNTIME.md) を用いた。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
-- 日本語主原稿の LuaLaTeX 組版、41ページの PDF と SyncTeX を確認。v1.29.0（16d05c8）では `bash scripts/check.sh --normal-form` と `lake build` の全工程を実施し、全19分類課題、17306宣言と Stacks アダプター2宣言を確認した。Verso 生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,493リンク、全64節点・98辺、PDF 35ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
+- 日本語主原稿の LuaLaTeX 組版、42ページの PDF と SyncTeX を確認。v1.29.0（16d05c8）では `bash scripts/check.sh --normal-form` と `lake build` の全工程を実施し、全19分類課題、17306宣言と Stacks アダプター2宣言を確認した。Verso 生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,493リンク、全64節点・98辺、PDF 35ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
 
 ## 分類の参照版で証明した範囲
 

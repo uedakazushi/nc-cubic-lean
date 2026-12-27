@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.34.0
+2026-12-27 / v1.35.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1296) ／ [projectiveRank](../NcCubic/Classical.lean#L1303)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1336) ／ [projectiveRank](../NcCubic/Classical.lean#L1343)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -311,7 +311,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 相対商スタック
 
-[thm:pg-relative-stack-algebraic](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_moduli_stacks.tex#L142-L152) ／ [RelativeStatement](../NcCubic/PaperRelativeStatement.lean#L19) ／ [relative](../NcCubic/PaperRelative.lean#L13)
+[thm:pg-relative-stack-algebraic](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_moduli_stacks.tex#L142-L152) ／ [RelativeStatement](../NcCubic/PaperRelativeStatement.lean#L20) ／ [relative](../NcCubic/PaperRelative.lean#L13)
 
 `Supports` は対と三次式のそれぞれについて射影線形群の作用亜群を収めるサイトの条件で、代数性を仮定しない。両者で有限型 DM 性を要求する。[Forgetful](../NcCubic/PaperRelativeForget.lean) はスタック化上の表現可能性、アフィン性、局所有限型性に加え、任意の二つの代数的モデル間でアフィン性と有限型性を要求する。[自己同型の写像](../NcCubic/PolarRelativePGLCanonical.lean) は対の安定化群から三次式の安定化群への閉はめ込みに一致する。
 
@@ -319,7 +319,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 [忠実性からの表現可能性](../NcCubic/PaperAutStackFaithful.lean) は代数的モデルで 04Y5 を適用してスタック化上に戻す。[モデルを仮定する補題](../NcCubic/PaperRelativeModels.lean) の二つの前提に 04TK とこの結果を使う。[自己同型の像](../NcCubic/PolarRelativePointInertia.lean) は Poisson 構造を保つ部分群である。[複素点の間の矢](../NcCubic/PaperRelativeArrows.lean) は表示を取れば異なる三次式の間でも幾何学的な Poisson 同型と全単射になり、合成と逆射を保つ。
 
-原典が定義する商について、族では射影座標変換とその幾何学的な押し出しを照合した。固定した三次式では任意の試験スキーム上で自己同型関手も同定した。基底とともに変動する二つの三次超曲面族の任意の抽象同型が局所的に射影座標変換から来るという別の命題は、この型の範囲外である。
+原典の定義には、対を同型で分類するとの説明がある。[GeometricAction](../NcCubic/PaperRelativePGLChangeGeometry.lean) の座標変換による押し出しを、[LocalLinearization](../NcCubic/PaperRelativeLinear.lean) で任意の同型と照合した。二式の係数はともに動いてよく、三次式と勾配の条件だけを課す。[Induces](../NcCubic/PolarMovingBase.lean) は行列が誘導する射と与えられたスキーム同型の等号である。基底上の有限主開被覆の存在と [中心の不定性](../NcCubic/PolarSpreadFaithful.lean) が結論となる。局所環では [対の矢の実現](../NcCubic/PolarMovingGraph.lean) の全単射が含まれる。定義域の二つの代表に Jacobi を課さないので、Jacobi 零スキーム上の対も含む。一般の基底で大域的な行列の存在を要求していない。
 
 ## Fermat 型と相対モジュライの成分
 
@@ -327,7 +327,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1311) ／ [numbers](../NcCubic/Classical.lean#L1324)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1351) ／ [numbers](../NcCubic/Classical.lean#L1364)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 

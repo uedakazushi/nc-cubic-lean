@@ -1,6 +1,6 @@
 # ライブラリ調査
 
-2026-12-27 / v1.30.0
+2026-12-27 / v1.35.0
 
 固定版のソースとこのプロジェクトでの利用先を記す。[検証状況](STATUS.md)、[個々の型の照合](TYPE_REVIEW.md)、[Stacks の独立検証](../integrations/stacks/README.md) も参照されたい。
 
@@ -130,6 +130,12 @@
 | [06N3](https://stacks.math.columbia.edu/tag/06N3) | [エタール切片](../NcCubic/StackQuotientSliceExistence.lean) をスキームの段階で構成し、相対商の DM 性と成分の次元式に使う |
 
 [PaperFixed](../NcCubic/PaperFixed.lean) と [PaperRelative](../NcCubic/PaperRelative.lean) では代数性や表現可能性を前提にした中間結果を用い、最終定理でそれらの前提を証明する。
+
+### 4.5 族の同型を有限型の基底と開近傍へ降ろす
+
+[01YX](https://stacks.math.columbia.edu/tag/01YX) を参照する固定版の `StacksFrontier.AlgebraicGeometry.StalkAffineNhdsLimit.Preimage` を確認した。`isLimitPreimageSpecStalkCone` は任意の射 X → S と S の点 s に対し、s のアフィン近傍の逆像の極限が茎のスペクトルへの引戻しであることを与える。遷移射はアフィンで、元の射が準コンパクトかつ準分離なら逆像も準コンパクトかつ準分離である。
+
+mathlib の `AlgebraicGeometry.AffineTransitionLimit` では、こうした逆系から局所有限型の対象への二射の等式がある段階で成り立つ。`Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType` を [近傍での一致](../NcCubic/PolarNeighborhoodLimit.lean) に使った。[有限型の部分代数上での同型](../NcCubic/PolarDescentIso.lean) には局所有限表示を必要とする `Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation` も使う。[有限個の一次方程式の解](../NcCubic/PolarLinearApprox.lean) は `RingTheory.Filtration` の `Ideal.iInf_pow_smul_eq_bot_of_isLocalRing` を Noether 局所環上の有限生成加群に適用した結果である。
 
 ## 5. Stacks の信頼性・ライセンス・実行状態
 
