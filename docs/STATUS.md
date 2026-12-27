@@ -48,7 +48,7 @@
 - `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1650モジュールの検査、64課題・100依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` に合格。登録した530定理と推移的な公理依存を検査した。全体で18633宣言を監査した。Linux のファイルマッピング上限に対し、[Lake の標準的な読み込み](STACKS_RUNTIME.md) を用いた。
 - [追加のカーネル検査](STACKS_RUNTIME.md) では `90ce9f1` から追加・変更した証明モジュール28件の303宣言（うち200定理）を2組に分け、スキップなしで再検証した。一括方式は生成補題の名前の衝突で停止しており、この追加検査の成功範囲は全ライブラリに及ばない。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
-- 日本語主原稿の LuaLaTeX 組版、43ページの PDF と SyncTeX を確認。分類19課題の `bash scripts/check.sh --normal-form` に合格した。`lake build` の証明・監査・Stacks アダプターの検査は通過した。Verso の相対商の定理を処理する段階で既定の上限に達したため、文書の章だけ処理上限を上げた。この版の HTML・PDF の再生成は未確認である。
+- 日本語主原稿の LuaLaTeX 組版、43ページの PDF と SyncTeX を確認。証明・文書の版 `affbb8d` で `bash scripts/check.sh --normal-form` と `lake build` に合格した。分類19課題に加え、Stacks アダプターの2宣言も監査した。Verso の古典論文の章は文書処理の上限を引き上げ、生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定した。HTML 12ページの1,491リンク、全64節点・100辺、Blueprint の PDF 36ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
 
 ## 分類の参照版で証明した範囲
 
