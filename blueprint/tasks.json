@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.32.0",
+  "project_version": "1.33.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -770,30 +770,12 @@
       ]
     },
     {
-      "id": "Log",
-      "title": "最高外積と対数形式",
+      "id": "Fibres",
+      "title": "重み付き射影空間への写像",
       "depends_on": [
         "Normal"
       ],
       "priority": 20,
-      "status": "proved",
-      "required": true,
-      "source_label": "prop:pg-log",
-      "acceptance": "射影空間ではduと全dfの外積をEulerで縮約し、mが零と正の場合の対数表示を係数3も含めて示す。Xでは最後のdfを除きtwistはN−3となる。",
-      "review": "passed",
-      "declarations": [
-        "NcCubic.Paper.Log.display",
-        "NcCubic.Paper.Log.logarithmic",
-        "NcCubic.Paper.log"
-      ]
-    },
-    {
-      "id": "Fibres",
-      "title": "重み付き射影空間への写像",
-      "depends_on": [
-        "Log"
-      ],
-      "priority": 21,
       "status": "proved",
       "required": true,
       "source_label": null,
@@ -817,6 +799,37 @@
         "NcCubic.Paper.Fibres.Weighted.ordinary_map_square",
         "NcCubic.Paper.Fibres.Weighted.ordinary_rational_over",
         "NcCubic.Paper.fibres"
+      ]
+    },
+    {
+      "id": "Log",
+      "title": "最高外積と対数形式",
+      "depends_on": [
+        "Normal",
+        "Fibres"
+      ],
+      "priority": 21,
+      "status": "proved",
+      "required": true,
+      "source_label": "prop:pg-log",
+      "acceptance": "射影空間ではduと全dfの外積をEulerで縮約し、mが零と正の場合の対数表示を係数3も含めて示す。Xでは最後のdfを除きtwistはN−3となる。",
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.Log.display",
+        "NcCubic.Paper.Log.logarithmic",
+        "NcCubic.Paper.Log.Sections.Atlas.existsUnique_section",
+        "NcCubic.Paper.Log.Sections.ambient_nonzero",
+        "NcCubic.Paper.Log.Sections.cubic_nonzero",
+        "NcCubic.Paper.Log.Sections.ambient_unique",
+        "NcCubic.Paper.Log.Sections.cubic_unique",
+        "NcCubic.Paper.Log.Sections.Pullback.pull_eq",
+        "NcCubic.Paper.Log.Sections.CubicForm.truncated_lift",
+        "NcCubic.Paper.Log.Sections.Atlas.logarithmic",
+        "NcCubic.Paper.Log.Sections.AmbientForm.dlog",
+        "NcCubic.Paper.Log.Sections.globalLogs",
+        "NcCubic.Paper.Log.Sections.GlobalLogs.sheafLogs",
+        "NcCubic.Paper.Log.Sections.realize",
+        "NcCubic.Paper.log"
       ]
     },
     {

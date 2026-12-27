@@ -1,6 +1,6 @@
 # 現在の状態
 
-2026-12-27 / v1.32.0
+2026-12-27 / v1.33.0
 
 ## A-v66 の全39項目を Lean で証明
 
@@ -8,7 +8,8 @@
 
 - [原稿39項目と最終型を照合](TYPE_REVIEW.md)し、各項目に原文の行と証明へのリンクを付けた。`Gradient`（大域正則列と低次関係）、`Linearize`（線形化）、`Pencil`（非退化な形式の存在）、`Lie`（台の半単純 Lie 代数）、`Quadratic`（二次 Lie 代数）、`ProjectiveRank`（直線商での階数）、[Blocks](../NcCubic/PaperBlocksCoordinates.lean)（ブロックの復元、各成分の座標環と空の直和の場合）、`Smooth`（二例の勾配）、`Minor`（線形化の階数と核）、`ZeroBlock`（平面制限零の下界と例）、`Thickening`（Fermat 型の厚化）、[Casimir](../NcCubic/PaperCasimir.lean)（斉次中心多項式と不変超平面）、[Represent](../NcCubic/PaperRepresentation.lean)（表示と一意な延長）、[Ideal](../NcCubic/PaperIdeal.lean)（退化イデアル層の等号）。
 - [Euler](../NcCubic/PaperEuler.lean) のコホモロジーと二次係数の商、[Jacobi](../NcCubic/PaperJacobi.lean) の自己 Schouten 括弧と延長、[Normal](../NcCubic/PaperNormal.lean) の正規形・逆構成と両一般階数、[Log](../NcCubic/PaperLog.lean) の最高外積と対数微分、[Cover](../NcCubic/PaperCover.lean) の臨界被覆、[Nonelliptic](../NcCubic/PaperNonelliptic.lean) の節点型・尖点型固定成分を検証した。[検査する型](../NcCubic/Classical.lean) と [課題台帳](../blueprint/tasks.json) を参照。
-- 補助課題 [BlockRank](../NcCubic/PaperBlockRank.lean) で錐・Euler 商・接超平面の階数が同じ稠密開集合で $2k$ になることを証明した。中心変数がない場合も含む。[階数最大の開集合での判定](../NcCubic/GenericRankOpen.lean) と [全域での反例](../NcCubic/GenericRankExample.lean) を示し、Euler 方向についての注記を訂正した。証明済みの一般階数の型に変更はない。[標準表示からの一般階数](../NcCubic/NormalRank.lean) は元の座標の全標準チャートにおける構造層の括弧の階数を与える。これを分類と一意延長の両方向に適用し、同じ基底で全ての括弧と階数を得る。`Log` は捻った微分形式を標準アトラスの多項式と接写像の遷移式で記述する。
+- 補助課題 [BlockRank](../NcCubic/PaperBlockRank.lean) で錐・Euler 商・接超平面の階数が同じ稠密開集合で $2k$ になることを証明した。中心変数がない場合も含む。[階数最大の開集合での判定](../NcCubic/GenericRankOpen.lean) と [全域での反例](../NcCubic/GenericRankExample.lean) を示し、Euler 方向についての注記を訂正した。証明済みの一般階数の型に変更はない。[標準表示からの一般階数](../NcCubic/NormalRank.lean) は元の座標の全標準チャートにおける構造層の括弧の階数を与える。これを分類と一意延長の両方向に適用し、同じ基底で全ての括弧と階数を得る。
+- `Log` は適合基底での [捻った微分形式の大域切断](../NcCubic/PaperLogSections.lean) の存在・非消滅と、各係数を指定したときの一意性を含む。Serre の捻りは周囲で N、最後の三次式を除くと N−3 である。後者の [超曲面への引き戻し](../NcCubic/PaperLogSectionsPullback.lean) を確認した。分母が可逆な開集合での [対数表示](../NcCubic/PaperLogSectionsDLog.lean) は切断の等号であり、中心がない場合の係数3を含む。
 - [外積の消滅条件](../NcCubic/ExteriorRecursion.lean) と [接加群への射影](../NcCubic/ExteriorTangent.lean) は可換複素代数上で証明した。勾配イデアルの根基から法線を選び、[比座標の括弧](../NcCubic/DegeneracyBracket.lean) を照合した。[各標準開集合の全商環での判定](../NcCubic/DegeneracySheaf.lean) により、平面制限への仮定なしに三種類の斉次式が退化イデアル層を生成し、超曲面上では三次式を加えることを示した。
 - 臨界被覆では実際の有限平坦射とファイバー積の普遍性、完全交叉の次数、次数付き Ext で定義した双対化層の同型を検証した。非楕円型では双対数上で接空間を求め、和の点を含む主開集合で平面への制限が同型になること、一般階数4とブロックの内在性を示した。
 - [Bondal](../NcCubic/PaperBondal.lean) は、元のスキーム上で [与えられた切断の括弧から構成した退化イデアル層](../NcCubic/PaperBondalPower.lean) を使う。零構造と全ての許容階数を含め、次元 2j＋1 以上の既約成分の存在を証明した。[外積と交代式の比較](../NcCubic/PaperBondalCriterion.lean) と [閉像の等号](../NcCubic/PaperBondalComparison.lean) から、平面制限が特異または零でも一般階数未満で次元 2j＋1 の整な射影結合を元の退化スキームに閉埋め込みした。[Support](../NcCubic/PaperSupport.lean) は滑らかな平面制限の下で全退化台と零点スキームの余積分解を扱う。[元の切断からの構成](../NcCubic/PaperSupportOriginal.lean) と [ブロック分解からの構成](../NcCubic/PaperDegeneracyCanonical.lean) で元の閉埋め込みに沿う各因子の射も比較した。
@@ -41,8 +42,8 @@
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は310定理の宣言、取り込んだ NcCubic の17340宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1523モジュールの検査、64課題・99依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` に合格。登録した437定理と推移的な公理依存を検査した。全体で17463宣言を監査した。Linux のファイルマッピング上限に対し、[Lake の標準的な読み込み](STACKS_RUNTIME.md) を用いた。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は322定理の宣言、取り込んだ NcCubic の17761宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1562モジュールの検査、64課題・100依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` に合格。登録した449定理と推移的な公理依存を検査した。全体で17884宣言を監査した。Linux のファイルマッピング上限に対し、[Lake の標準的な読み込み](STACKS_RUNTIME.md) を用いた。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
 - 日本語主原稿の LuaLaTeX 組版、40ページの PDF と SyncTeX を確認。v1.29.0（16d05c8）では `bash scripts/check.sh --normal-form` と `lake build` の全工程を実施し、全19分類課題、17306宣言と Stacks アダプター2宣言を確認した。Verso 生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,493リンク、全64節点・98辺、PDF 35ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
 

@@ -18,7 +18,7 @@ open Informal
 tag := "nc-cubic-blueprint"
 %%%
 
-2026-12-27 / Blueprint v1.32.0
+2026-12-27 / Blueprint v1.33.0
 
 `paper/poisson-cubic.json` に固定した `poisson-cubic` A-v66 の本文・付録にある
 定理・補題・命題・系・例をすべて形式化する。分類を扱う3章の節番号・定理番号は、

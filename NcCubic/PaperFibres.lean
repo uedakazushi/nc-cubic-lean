@@ -2,7 +2,7 @@
 space and on the cubic, A-v66, prop:pg-first-integrals. -/
 module
 public import NcCubic.PaperFibresGeneric
-public import NcCubic.PaperLog
+public import NcCubic.PaperLogDisplay
 
 @[expose] public noncomputable section
 namespace NcCubic.Paper

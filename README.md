@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.32.0
+2026-12-27 / v1.33.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化しました。**
 
@@ -37,7 +37,7 @@
 [任意の底変換と相対 Jacobi 方程式](NcCubic/PaperFamily.lean)、
 [可約な Hessian を持つ反例](NcCubic/PaperReducible.lean)、
 [固定 Fermat スキームの成分](NcCubic/PaperFermatScheme.lean)、
-[最高外積の対数表示](NcCubic/PaperLog.lean)、
+[最高外積の対数表示](NcCubic/PaperLog.lean)、[捻った大域切断](NcCubic/PaperLogSections.lean)と[超曲面への引き戻し](NcCubic/PaperLogSectionsPullback.lean)、
 [臨界被覆と部分交叉](NcCubic/PaperCover.lean)、
 [節点型・尖点型の固定成分](NcCubic/PaperNonelliptic.lean)、
 [斉次 Casimir と不変超平面](NcCubic/PaperCasimir.lean)、

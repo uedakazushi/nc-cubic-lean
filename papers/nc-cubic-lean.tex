@@ -16,7 +16,7 @@
 \newcommand{\CC}{\mathbb C}
 \title{三次超曲面の Poisson 構造の形式化\\正規形、退化、葉とモジュライ}
 \author{}
-\date{2026年12月27日\quad v1.32.0\quad 作業稿}
+\date{2026年12月27日\quad v1.33.0\quad 作業稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -460,8 +460,33 @@ $\beta=\iota_E(dB_1\wedge\cdots\wedge dB_{m+k})$ を得る。
 が従う。実際、各行から第1行の倍数を引いて第1列の先頭以外を零にする。
 先頭は $u_1$ または $3f_1$ である。$X$ では最後の $df_k$ を $dF$ に置き換え、
 法線を入れると残りの微分のみを使う式となる。
-\texttt{NcCubic.Paper.log} は捻った形式を標準アトラス上の多項式表示と
-重なりでの微分の変換則で記述する。捻りは射影空間で $N$、$X$ で $N-3$ である。
+
+\paragraph{捻った微分形式の大域切断}
+適合基底で書いた射影空間を $\PP$ とし、$p=m+k-1$ とおく。
+\texttt{NcCubic.Paper.log} は
+\[
+  0\ne\beta\in H^0(\PP,\Omega^p_{\PP}(N)),\qquad
+  0\ne\alpha\in H^0(X,\Omega^{p-1}_X(N-3))
+\]
+を上の体積形式との縮約から定める。ここで $p-1=n-2k$ であり、
+$p=1$ では $\Omega^0$ を使う。平面制限の滑らかさは仮定しない。
+
+実際、次数 $d_i$ の斉次式 $B_i$ を標準開 $D_+(x_a)$ 上で
+$z_i=B_i/x_a^{d_i}$ と読む。Kähler 微分を使って
+\[
+  \sum_i(-1)^{i-1}d_i z_i\,
+   dz_1\wedge\cdots\wedge\widehat{dz_i}\wedge\cdots\wedge dz_{p+1}
+\]
+を取る。重なりで $z_i$ を $h^{d_i}z_i$ に置き換えると、$dh$ を含む項は
+交代性により相殺し、全体に $h^{\sum d_i}$ が掛かる。
+これが Serre の捻りの局所基底の変換と打ち消し合うため、
+指定した係数を持つ切断が一意に貼り合わさる。
+表示した対数式も各 $z_i$ が可逆な開集合上の切断として成り立つ。
+
+最後の $f_k$ を除いた列で同じ操作をすると $\PP$ 上の捻りは $N-3$ となる。
+微分の引き戻しと捻りの制限の同型を使い、この切断が $X$ 上で
+$\alpha$ になることを各標準開で確かめた。
+二つの切断の非消滅には次に述べる第一積分の微分の全射性を使う。
 
 \subsection{第一積分の微分}
 重みを $u_\alpha$ には1、$f_s$ には3とし、非零組を $\CC^\times$ の作用で割る。

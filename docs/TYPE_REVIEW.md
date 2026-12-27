@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.32.0
+2026-12-27 / v1.33.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1235) ／ [projectiveRank](../NcCubic/Classical.lean#L1242)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1274) ／ [projectiveRank](../NcCubic/Classical.lean#L1281)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -123,11 +123,13 @@ Euler 方向が像の外にあるという条件の開性は、ブロックの�
 
 ### 最高外積と対数形式
 
-[prop:pg-log](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L643-L665) ／ [LogStatement](../NcCubic/PaperLog.lean#L76) ／ [log](../NcCubic/PaperLog.lean#L87)
+[prop:pg-log](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L643-L665) ／ [LogStatement](../NcCubic/PaperLog.lean#L15) ／ [log](../NcCubic/PaperLog.lean#L28)
 
-[Display](../NcCubic/PaperLog.lean) は固定した体積の規約で非零定数を $K!$ に定め、最高外積を縮約する。Euler 方向を挿入した後、持上げの選択によらない商接空間上の交代形式と比較する。超曲面では最後の $df_K$ を除き、法線の $dF$ による評価を掛ける式と値1の法線の存在がある。[対数表示](../NcCubic/PaperLogFormula.lean) には分母の非零条件を置き、$m=0$ の係数3を残す。
+[Display](../NcCubic/PaperLogDisplay.lean) は固定した体積の規約で非零定数を $K!$ に定め、最高外積を縮約する。Euler 方向を挿入した後、持上げの選択によらない商接空間上の交代形式と比較する。超曲面では最後の $df_K$ を除き、法線の $dF$ による評価を掛ける式と値1の法線の存在がある。[対数表示](../NcCubic/PaperLogFormula.lean) には分母の非零条件を置き、$m=0$ の係数3を残す。
 
-捻った大域形式は [Twisted](../NcCubic/PaperLogTwist.lean) で標準アトラス上に表示する。係数の多項式表示と実際の座標変換の微分に対する遷移式で正則性と捻り $N$、$N-3$ を表し、$X$ では接空間 $\ker dF/\mathbb C x$ に制限する。ここでは層コホモロジーの関手で書いた $H^0$ との抽象的同型を定理の型には用いない。
+[Realization](../NcCubic/PaperLogSections.lean) は適合基底での射影空間と三次超曲面そのものに対し、微分形式の外積と Serre の捻りのテンソル積の大域切断を使う。次数は $m+K-1$ と $m+K-2=n-2K$、捻りは $N$ と $N-3$ である。[係数の貼り合わせ](../NcCubic/PaperLogSectionsGlue.lean) から存在と指定した係数での一意性を得る。[非零性](../NcCubic/PaperLogSectionsNonzero.lean) には第一積分の微分の全射性を使う。$X$ 上で形式が0次になる場合にも通用する。
+
+[切断の引き戻し](../NcCubic/PaperLogSectionsPullback.lean) は最後の三次式を除いた列から作る周囲の切断に適用する。各点の接ベクトルでの評価と [最高外積との比較](../NcCubic/PaperLogSectionsVolume.lean) に加え、周囲での両対数表示は [各因子が可逆な開集合](../NcCubic/PaperLogSectionsDLogAtlas.lean) 上で捻った形式の切断としても一致する。
 
 ### 重み付き射影空間への写像
 
@@ -321,7 +323,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1250) ／ [numbers](../NcCubic/Classical.lean#L1263)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1289) ／ [numbers](../NcCubic/Classical.lean#L1302)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 
