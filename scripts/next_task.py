@@ -16,5 +16,9 @@ if ready:
         label = task.get('source_label') or ('補助課題' if 'source_label' in task else '分類')
         print(f"{i}. {task['id']} [{label}] {task['title']}")
         print(f"   Acceptance: {task['acceptance']}")
+elif tasks and all(task['status'] == 'proved' for task in tasks.values()):
+    print(f'台帳の全{len(tasks)}課題に証明が登録されています。')
+    print('再検証には lake build、bash scripts/check.sh --normal-form、'
+          'bash scripts/check.sh --complete を実行してください。')
 else:
-    print('No ready task. Inspect blockers, or run scripts/check.sh --complete if all nodes are proved.')
+    print('着手可能な課題がありません。未証明の依存関係を確認してください。')

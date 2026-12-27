@@ -1197,6 +1197,16 @@ public import NcCubic.PaperFibresOrdinaryProper
 public import NcCubic.PaperFibresOrdinaryRestricted
 public import NcCubic.PaperFibresOrdinaryScalar
 public import NcCubic.PaperFibresOrdinarySquare
+public import NcCubic.StackQuotientAlgebraic
+public import NcCubic.PaperFixed
+public import NcCubic.PaperRelativeReduced
+public import NcCubic.PaperRelative
+public import NcCubic.PaperAutStackFaithful
+public import NcCubic.PaperAutStackMaps
+public import NcCubic.PaperFibresOrdinaryDiagram
+public import NcCubic.PaperRelativeArrows
+public import NcCubic.PaperRelativeArrowsAtlas
+public import NcCubic.PaperRelativeArrowsModel
 
 @[expose] public section
 namespace NcCubic.Paper

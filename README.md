@@ -2,12 +2,12 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.28.0
+2026-12-27 / v1.29.0
 
-**滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
+**滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化しました。**
 
 対象は [poisson-cubic の A-v66](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex)
-です。[原典の固定情報](paper/poisson-cubic.json) に従い、本文と付録の定理・補題・命題・系・例をすべて追跡します。
+です。[原典の固定情報](paper/poisson-cubic.json) に従い、本文と付録にある定理7件、命題15件、補題12件、系3件、例2件の全39項目を証明しました。分類と補助課題を合わせた[台帳](blueprint/tasks.json)の64課題すべてに Lean の証明があります。
 
 **証明済みの出発点** は、非零 Poisson 構造の三変数 Jacobian ブロックへの分解と逆構成です。
 [分類の参照版](paper/cubic_poisson_paper_20261104.pdf) の定理1.1(3)に対応します。
@@ -56,9 +56,9 @@
 
 [集合分割の指数型母関数](NcCubic/PaperFermatEGF.lean)、[三次四様体の成分の比較](NcCubic/PaperFermatSixStacks.lean)、[原典の表の全8行](NcCubic/PaperFermatTable.lean)も検証しました。[固定商の成分から相対商の成分への全射](NcCubic/PaperFermatFibre.lean)は、整数分割の部分数を取る写像です。[一般三次](NcCubic/PaperFixedGeneric.lean)では固定スキームと固定商はともに既約です。一般階数の証明に関して、Euler 方向が像の外にある条件の開性に必要な仮定を明記し、[仮定を外したときの反例](NcCubic/GenericRankExample.lean)を追加しました。
 
-未完の原典の主張は[固定商の命題](NcCubic/PaperFixedStatement.lean)と[相対商の定理](NcCubic/PaperRelativeStatement.lean)です。商の小さい代数的モデルの存在と、忘却射が代数空間で表現可能であることを検証中です。
+[固定商の命題](NcCubic/PaperFixed.lean)と[相対商の定理](NcCubic/PaperRelative.lean)で、両商が有限型 Deligne–Mumford スタックであることを証明しました。相対商から滑らかな三次超曲面のスタックへの忘却射は表現可能で、有限型アフィンです。[相対商の複素点の間のすべての矢](NcCubic/PaperRelativeArrows.lean)は、表示を取ると対応する Poisson 同型に一致し、合成と逆射を保ちます。
 
-| 範囲 | 目標 |
+| 範囲 | 証明した主な結果 |
 |---|---|
 | 正規形と一般階数 | 直線による商での階数変化、一般階数、ブロックの復元 |
 | Poisson 幾何 | Casimir と葉、退化スキーム、Bondal 下界、三次四様体と持上げ障害 |
@@ -114,13 +114,13 @@ python3 scripts/next_task.py             # 依存関係を満たした次の課�
 bash scripts/check.sh --classical-check  # A-v66 の追加分をビルドし、型と公理を検査
 bash scripts/check.sh                    # 現在の Lean ライブラリと公理監査
 bash scripts/check.sh --normal-form      # 参照版の定理1.1(3)に関する19課題
-bash scripts/check.sh --complete         # A-v66 全体。未完の間は非ゼロで終了
+bash scripts/check.sh --complete         # A-v66 全体の証明・型・公理を検査
 ```
 
 原典と照合するには、上記のコミットの `poisson-cubic` を隣に用意して
 `python3 scripts/check_blueprint.py --source ../poisson-cubic` を実行します。
 ファイルのハッシュと対象の網羅性を照合します。各 Lean 宣言の仮定・結論が原典に
-対応するかは別途レビューします。`lake build` の成功だけでは全目標の達成を意味しません。
+対応するかを別に点検しました。`lake build` の成功だけでは全目標の達成を意味しません。
 
 主原稿はルートで `latexmk papers/nc-cubic-lean.tex` を実行して組版します。
 LuaLaTeX と日本語対応の TeX Live が必要です。PDF と SyncTeX は `build/` に生成されます。

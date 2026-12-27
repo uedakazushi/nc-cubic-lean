@@ -7,7 +7,7 @@ case "$#" in
     python3 scripts/project_check.py
     python3 scripts/dependency_info.py check
     lake build NcCubic
-    lake env lean scripts/Audit.lean
+    lake -q lean scripts/Audit.lean
     python3 scripts/project_check.py --lean-check
     echo 'Current library checked. Use --complete to check all classical results.'
     exit 0 ;;

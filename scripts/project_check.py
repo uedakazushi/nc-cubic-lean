@@ -112,12 +112,15 @@ def main():
         completion = ROOT / 'NcCubic/Completion.lean'
         if not re.search(r'\btheorem\s+theorem113\b', code_only(completion.read_text())):
             raise SystemExit('Missing theorem declaration theorem113')
+    # Use Lake's --setup for both audit files. Without the import-level
+    # information, standalone Lean maps even unneeded .olean parts from
+    # external modules and may exhaust the process's Linux mapping limit.
     library = 'NcCubic.Classical' if focused else 'NcCubic'
     if mode in {'--normal-form', '--complete', '--classical-check'}:
         subprocess.run([sys.executable, str(ROOT / 'scripts/dependency_info.py'), 'check'], cwd=ROOT, check=True)
         subprocess.run(['lake', 'build', library], cwd=ROOT, check=True)
         if not focused:
-            subprocess.run(['lake', 'env', 'lean', 'scripts/Audit.lean'], cwd=ROOT, check=True)
+            subprocess.run(['lake', '-q', 'lean', 'scripts/Audit.lean'], cwd=ROOT, check=True)
     if mode:
         names = sorted(set(proved))
         quoted_names = ', '.join('`' + name for name in names)
@@ -153,7 +156,7 @@ def main():
         with tempfile.NamedTemporaryFile('w', suffix='.lean', dir=check_tmp, delete=False) as f:
             f.write(body); temp_path = Path(f.name)
         try:
-            subprocess.run(['lake', 'env', 'lean', str(temp_path)], cwd=ROOT, check=True)
+            subprocess.run(['lake', '-q', 'lean', str(temp_path)], cwd=ROOT, check=True)
         finally: temp_path.unlink(missing_ok=True)
     if mode in {'--normal-form', '--complete'}:
         print(f'{mode} completion gate passed.')

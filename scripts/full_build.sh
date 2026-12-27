@@ -11,7 +11,7 @@ python3 scripts/project_check.py
 python3 scripts/dependency_info.py check
 
 echo "[nc-cubic] Checking proof kernel axioms"
-lake env lean scripts/Audit.lean
+lake -q lean scripts/Audit.lean
 python3 scripts/project_check.py --lean-check
 
 echo "[nc-cubic] Checking Blueprint graph consistency"

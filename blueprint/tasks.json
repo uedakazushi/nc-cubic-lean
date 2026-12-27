@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.28.0",
+  "project_version": "1.29.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -813,6 +813,8 @@
         "NcCubic.Paper.Fibres.Weighted.ordinary_bases",
         "NcCubic.Paper.Fibres.Weighted.Coordinates.cubicIso_inclusion",
         "NcCubic.Paper.Fibres.Weighted.Coordinates.cubicIso_over",
+        "NcCubic.Paper.Fibres.Weighted.ordinary_map_square",
+        "NcCubic.Paper.Fibres.Weighted.ordinary_rational_over",
         "NcCubic.Paper.fibres"
       ]
     },
@@ -1193,12 +1195,19 @@
         "Family"
       ],
       "priority": 42,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "prop:pg-fixed-stack-algebraic",
       "acceptance": "自己同型群の有限エタール性、固定商の有限型DM性、既約成分集合と固定スキームの成分の軌道集合の全単射を示す。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.StackQuotient.Suitable.algebraic",
+        "NcCubic.Paper.StackQuotient.Suitable.has_model",
+        "NcCubic.Paper.ProjectiveAut.finiteEtaleAtlas",
+        "NcCubic.Paper.ProjectiveAut.stack_saturation",
+        "NcCubic.Paper.ProjectiveAut.stack_image_iff",
+        "NcCubic.Paper.fixed"
+      ]
     },
     {
       "id": "Relative",
@@ -1207,12 +1216,20 @@
         "Fixed"
       ],
       "priority": 43,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-relative-stack-algebraic",
       "acceptance": "有限型DM性と三次超曲面のスタックへの有限型アフィン忘却射を示す。指定点での2ファイバーは固定スキーム、残余gerbe上では固定スタック。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.AutStack.Projective.representable_of_models",
+        "NcCubic.Paper.AutStack.Projective.tests_of_models",
+        "NcCubic.Paper.RelativeArrows.all_objects",
+        "NcCubic.Paper.RelativeArrows.all_maps",
+        "NcCubic.Paper.RelativeArrows.objectHoms_realizes",
+        "NcCubic.Paper.RelativeArrows.mapHoms_realizes",
+        "NcCubic.Paper.relative"
+      ]
     },
     {
       "id": "FermatScheme",
@@ -1279,6 +1296,7 @@
       "acceptance": "各一般階数2kの被約層の閉包が一つずつ成分を与え、総数はNを3で割った商。許容単項式・軌道次元から原稿の次元式と相互非包含を示し、零を除いても個数は同じ。",
       "review": "passed",
       "declarations": [
+        "NcCubic.Paper.RelativePGL.Stratum.all_substacks",
         "NcCubic.Paper.relativeCount"
       ]
     },

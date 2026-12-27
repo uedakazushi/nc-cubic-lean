@@ -1,6 +1,6 @@
 # 研究ノート
 
-2026-12-27 / v1.28.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
+2026-12-27 / v1.29.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
 
 ## 1. 非退化な対称形式の存在：Bertiniを不要にする証明
 
@@ -331,13 +331,17 @@ python3 computations/verify_hessian_split_obstruction.py
 
 `Charts.dm_of_chart` は層のファイバー圏からスキームのファイバー圏へ移し、相対的な性質を保つことで Stacks 03YO を与える。忘却射については二つの表示で忠実性とテスト射上の局所有限型性を得た。表現可能性と相対的アフィン性を合わせ、`AutStack.affine_finite_models` で小さいモデルに降ろし、準コンパクト性も合わせて有限型性を結論できる。
 
-`Suitable.HasModel` は fppf スタック化とサイト上で同値な小さい代数的モデルの存在を表す。`Suitable.FiniteTypeDM` は商自体の DM 性、この存在、任意のモデルの構造射の有限型性を三つとも要求する。`AutStack.finiteType_of_atlas` は局所有限型性を滑らか局所性で、準コンパクト性を任意の準コンパクトな代数的スタックによる底変換と全射性で示す。`Charts.dm_of_chart_over` を始域射か切片に適用する。固定商については `fixed_of_models` がモデルの存在だけを仮定する。次に `Suitable.smooth` と 04TK を結び付ける。
+`Suitable.HasModel` は fppf スタック化とサイト上で同値な小さい代数的モデルの存在を表す。`Suitable.FiniteTypeDM` は商自体の DM 性、この存在、任意のモデルの構造射の有限型性を三つとも要求する。`AutStack.finiteType_of_atlas` は局所有限型性を滑らか局所性で、準コンパクト性を任意の準コンパクトな代数的スタックによる底変換と全射性で示す。`Charts.dm_of_chart_over` を始域射か切片に適用する。固定商については `fixed_of_models` がモデルの存在だけを仮定する。`Suitable.smooth` に 04TK を適用して得るのは、実際の商の代数性と、射の宇宙を縮めて得られる同値な代数的モデルである。始域射が有限エタールであるため `Suitable.has_model` を使うことができ、`fixed` の型にモデルの仮定はない。
 
 `RelativeFibre.Projective.fibre_data` は代数的モデルの選択によらず、指定点の像と同一の一点に台を持つ充満部分スタックへの同値と、その包含に沿う 2-ファイバー積を与える。指定点への引戻しでは実際のスキームのスタックを使う。`Projective.complex_fibres` は代数閉体上の fppf 被覆が切断を持つことと 2-Yoneda を使い、全ての複素点に対して三次式による表示を与え、与えられた点自身との直積を同定する。`Projective.ResidualFibres` は 06MT の条件と 06MU の包含に対する引戻しまで与える。自己同型層では各試験対象上で全ての切断に共通な比較同型を取り、忘却射が誘導する自己同型の写像と安定化群の閉はめ込みを照合した。代数閉体上では代表で指定していない対象にも適用する。`Projective.CanonicalData` は比較に使った同型が引戻しを与える射と両立することから、忘却が誘導する標準写像 `morMapAt` と安定化群の射の一致を各試験対象で与える。`Projective.ComplexRepresentatives` は対の複素点も三次式と固定 Poisson スキームの点の組で表示する。`Projective.PointInertia` は各代表とそれに同型な対象に対して、忘却射による自己同型の写像が単射であり、その像が与えた Poisson 構造の押し出しを保つ全自己同型であることを確認する。
 
 `RelativePGL.GeometricAction` は、局所環上での矢を三次式の座標変換と括弧の押し出しによって特徴付ける。任意の複素代数に対して押し出しの一意性、座標変換の持上げの選び方によらないこと、底変換との可換性を示した。`Projective.geometric_automorphisms` は体上の対の安定化群から三次式の安定化群への閉はめ込みを与える。両群の表す前層と商の自己同型の前層の自然同型は、各試験対象で群同型になる。
 
-`relative_of_presentations` における忘却射は、両方の 2-ファイバー積の右辺と同じ `s.forget` から作る。`AffineOfFiniteType` は代数空間による表現可能性、相対的アフィン性、相対的な局所有限型性を要求し、`test` は任意のスキームに沿う底変換を表す同じスキーム上でアフィン性・局所有限型性・準コンパクト性を与える。始域と終域を小さい代数的モデルに替えたときも、同じ射のアフィン性と有限型性が従う。`AutStack.affine_quotient` は 041Z と 045D を使って、作用の表示で試験したアフィン性を商に降下する。`relative_of_models` では相対的アフィン性と局所有限型性をこの射について証明し、忠実性からの表現可能性と代数的モデルの存在を残した。
+`relative_of_presentations` における忘却射は、両方の 2-ファイバー積の右辺と同じ `s.forget` から作る。`AffineOfFiniteType` は代数空間による表現可能性、相対的アフィン性、相対的な局所有限型性を要求し、`test` は任意のスキームに沿う底変換を表す同じスキーム上でアフィン性・局所有限型性・準コンパクト性を与える。始域と終域を小さい代数的モデルに替えたときも、同じ射のアフィン性と有限型性が従う。`AutStack.affine_quotient` は 041Z と 045D を使って、作用の表示で試験したアフィン性を商に降下する。`relative_of_models` では相対的アフィン性と局所有限型性をこの射について証明した。
+
+`AutStack.representable_of_models` は始域と終域を代数的モデルに替え、同値で移した忠実な射に 04Y5 を適用する。元のスタック上の試験射をモデルに移すと、二つの 2-ファイバー積は試験対象の上で同値なので表現可能性を戻せる。`relative` では固定商の命題と 04TK を組み合わせ、すべての仮定を満たした。`Stratum.all_substacks` では各被約層からの射にもこの判定を適用し、アトラス上の局所閉埋め込みを降下した。
+
+`RelativeArrows.all_objects` と `RelativeArrows.all_maps` は、対のスタックの複素点と複素点からの射に対して、それぞれ表示を選んで Hom 集合全体を Poisson 同型と同定する。表示を変える同型で挟んで矢を移し、作用亜群へ戻したときの射影変換が与える幾何学的同型を取る。恒等、合成、逆射を保つ。
 
 商の標準射の有限性は自己引戻しに沿う降下で示す。`Charts.finite_represented` はスキームでの有限射を代数空間に移す。標準射の自己引戻しが始域射となるので、有限性の fppf 局所性を与えれば `Charts.atlas_of_finite_etale` が適用できる。局所性の入力に Stacks 0426 を使い、固定商の標準射が有限エタール全射であることを `ProjectiveAut.finiteEtaleAtlas` で示した。さらに `stack_saturation` は点空間の任意の部分集合の像の逆像を軌道和で記述する。
 
