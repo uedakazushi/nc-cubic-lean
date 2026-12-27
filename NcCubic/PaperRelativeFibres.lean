@@ -4,9 +4,9 @@ full subcategory realizing the residual gerbe. -/
 module
 public import NcCubic.StackQuotientAlgebraicModel
 public import NcCubic.StackQuotientModelDM
-public import NcCubic.PolarRelativePGLResidualFibres
+public import NcCubic.PolarRelativePointedFibres
 public import NcCubic.PolarRelativePGLStack
-public import NcCubic.PolarRelativePGLArbitrary
+public import NcCubic.PolarRelativePointLift
 public import NcCubic.PolarRelativeGerbePoint
 
 @[expose] public noncomputable section
@@ -26,21 +26,21 @@ theorem residual_dm (h : (t.residual F).HasModel) : (t.residual F).FiniteTypeDM 
 
 def ComplexPoints : Prop :=
   ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic),
-    Projective.ComplexFibres s t a.data c.data a.algebraic c.algebraic
+    Projective.ComplexRepresentatives s t a.data c.data a.algebraic c.algebraic
 
 theorem complexPoints : s.ComplexPoints t :=
-  fun a c => Projective.complex_fibres s t a.data c.data a.algebraic c.algebraic
+  fun a c => Projective.complex_representatives s t a.data c.data a.algebraic c.algebraic
 
 def FibreComparison : Prop :=
   Projective.Fibres s t F ∧
   ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic)
     (b : AlgebraicModel (t.residual F)) (d : AlgebraicModel (t.fixed F)),
-    Projective.ResidualFibres s t F a.data c.data b.data d.data
+    Projective.PointedFibres s t F a.data c.data b.data d.data
       a.algebraic c.algebraic b.algebraic d.algebraic
 
 theorem fibreComparison : s.FibreComparison t F :=
   ⟨Projective.fibres s t F,fun a c b d =>
-    Projective.residual_fibres s t F a.data c.data b.data d.data
+    Projective.pointed_fibres s t F a.data c.data b.data d.data
       a.algebraic c.algebraic b.algebraic d.algebraic⟩
 
 end NcCubic.Paper.RelativePGL.Supports

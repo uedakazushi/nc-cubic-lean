@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.25.0",
+  "project_version": "1.26.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -845,6 +845,10 @@
         "NcCubic.Paper.Closure.description",
         "NcCubic.Paper.Closure.general",
         "NcCubic.Paper.zero_restriction_leaf",
+        "NcCubic.Paper.positive_centre_closure",
+        "NcCubic.Paper.Residual.residual_component",
+        "NcCubic.Paper.Residual.Sample.realize",
+        "NcCubic.Paper.Residual.Sample.sharp_rank",
         "NcCubic.Paper.closure"
       ]
     },
@@ -1057,6 +1061,8 @@
         "NcCubic.Paper.HessianPlane.separate",
         "NcCubic.Paper.HessianPlane.contains",
         "NcCubic.Paper.HessianPlane.every",
+        "NcCubic.Paper.HessianProjector.image_rank",
+        "NcCubic.Paper.HessianProjector.rank_four_iff",
         "NcCubic.Paper.hessian"
       ]
     },
@@ -1079,6 +1085,9 @@
         "NcCubic.Paper.HessianExample.symmetrizers",
         "NcCubic.Paper.HessianExample.ranks",
         "NcCubic.Paper.HessianProjector.rank_four",
+        "NcCubic.Paper.HessianProjector.Hess_pullback",
+        "NcCubic.Paper.HessianProjector.algebra_pullback",
+        "NcCubic.Paper.HessianProjector.projector_ranks",
         "NcCubic.Paper.reducible"
       ]
     },

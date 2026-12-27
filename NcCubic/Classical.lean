@@ -1124,6 +1124,28 @@ public import NcCubic.PaperSplitSingularChart
 public import NcCubic.PaperSplitSingularJacobian
 public import NcCubic.PaperSplitSingularLength
 public import NcCubic.PaperSplitSingularProduct
+public import NcCubic.HessianChange
+public import NcCubic.HessianRankTest
+public import NcCubic.PaperFamilyResidualComponent
+public import NcCubic.PaperFamilyResidualContinuation
+public import NcCubic.PaperFamilyResidualExample
+public import NcCubic.PaperFamilyResidualFlag
+public import NcCubic.PaperFamilyResidualHeight
+public import NcCubic.PaperFamilyResidualSelection
+public import NcCubic.PolarRelativePointClosed
+public import NcCubic.PolarRelativePointCoord
+public import NcCubic.PolarRelativePointEval
+public import NcCubic.PolarRelativePointExact
+public import NcCubic.PolarRelativePointGroup
+public import NcCubic.PolarRelativePointImage
+public import NcCubic.PolarRelativePointInertia
+public import NcCubic.PolarRelativePointInterpret
+public import NcCubic.PolarRelativePointIso
+public import NcCubic.PolarRelativePointLift
+public import NcCubic.PolarRelativePointPair
+public import NcCubic.PolarRelativePointPush
+public import NcCubic.PolarRelativePointSite
+public import NcCubic.PolarRelativePointedFibres
 
 @[expose] public section
 namespace NcCubic.Paper
