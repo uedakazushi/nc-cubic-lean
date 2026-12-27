@@ -1,6 +1,6 @@
 # 現在の状態
 
-2026-12-27 / v1.20.0
+2026-12-27 / v1.21.0
 
 ## A-v66 の形式化は進行中
 
@@ -30,14 +30,15 @@
 - [相対族に作用する群](../NcCubic/PaperRelativeSchemeSmooth.lean) の滑らかさ、有限型性、幾何学的既約性、次元 N² を証明した。スキームの亜群について [軌道空間への開全射](../NcCubic/StackQuotientOrbit.lean) と [fppf 商のスタック化](../NcCubic/StackQuotientActual.lean) を構成した。[商スタックの点と軌道の同相](../NcCubic/StackQuotientHomeo.lean) と [固定商の成分と成分軌道の対応](../NcCubic/PaperFixedPoints.lean) も証明した。[固定商の命題](../NcCubic/PaperFixedStatement.lean) を [代数的モデルの存在に帰着](../NcCubic/PaperStackModels.lean) した。
 - [代表間の矢の比較](../NcCubic/PaperRelativePGLComparison.lean) は任意の複素代数上で射影線形群の作用と整合する。[始点・終点の不分岐性](../NcCubic/StackQuotientRelativePair.lean) を、三次式と対の両方で示した。[指定点](../NcCubic/PolarRelativeDiscrete.lean) と [残余 gerbe の表示](../NcCubic/PolarRelativeGerbe.lean) に沿う引戻しを対象・矢のスキームで検証した。同じサイトで [商の二つの 2-ファイバー](../NcCubic/PolarRelativeStack.lean) を、それぞれ Poisson スキームと自己同型群による固定商と同定した。残余 gerbe の本質像は fppf 局所的に指定した三次式と同型になる対象全体である。
 - [射影化による二つの同値](../NcCubic/PaperRelativePGLStacks.lean) が忘却射と 2-ファイバー積を作ることを確認した。[代表の射影化](../NcCubic/PaperRelativePGLFinite.lean) は相対次元 1、射影線形群による作用亜群の始域射は相対次元 N²−1 の滑らかな射である。[三次式の点の上のファイバー](../NcCubic/PolarRelativeFibrePoint.lean) は固定商の点と全単射になる。
-- [商の小さいモデルでの自己引戻し](../NcCubic/StackQuotientSelfIntersection.lean) と [局所的な持上げ](../NcCubic/StackQuotientLocalLifts.lean) から、代数性の下で [標準射の滑らかさと全射性](../NcCubic/StackQuotientRelativeAtlas.lean) を導いた。[点の位相](../NcCubic/StackQuotientStandard.lean) は Stacks 04Y8 と一致する。[表現可能な層の圏からスキームの圏への比較](../NcCubic/StackQuotientSchemeAtlas.lean) により、[全射エタールな表示からの DM 判定](../NcCubic/StackQuotientDMTest.lean) を得た。代数的モデルを与えると、[有限型性](../NcCubic/PaperAutStackChart.lean) と、[始域射がエタールな場合](../NcCubic/StackQuotientEtaleDM.lean) または [被覆するエタール切片がある場合](../NcCubic/StackQuotientCoverDM.lean) の DM 性が従う。
+- [商の小さいモデルでの自己引戻し](../NcCubic/StackQuotientSelfIntersection.lean) と [局所的な持上げ](../NcCubic/StackQuotientLocalLifts.lean) から、代数性の下で [標準射の滑らかさと全射性](../NcCubic/StackQuotientRelativeAtlas.lean) を導いた。[点の位相](../NcCubic/StackQuotientStandard.lean) は Stacks 04Y8 と一致する。[表現可能な層の圏からスキームの圏への比較](../NcCubic/StackQuotientSchemeAtlas.lean) により、[全射エタールな表示からの DM 判定](../NcCubic/StackQuotientDMTest.lean) を得た。代数的モデルを与えると、[有限型性](../NcCubic/PaperAutStackChart.lean) と、[始域射がエタールな場合](../NcCubic/StackQuotientEtaleDM.lean) または [被覆するエタール切片がある場合](../NcCubic/StackQuotientCoverDM.lean) の DM 性が従う。[有限エタールな始域射からの標準アトラスの有限エタール性](../NcCubic/StackQuotientFiniteEtale.lean) は有限性の fppf 局所性を入力とする。
 - 射影線形群による商の [被約な階数層](../NcCubic/PaperRelativePGLReducedQuotients.lean) を構成し、[成分での稠密開性、非包含と超曲面上の階数](../NcCubic/PaperStackRelativeGeneric.lean) を示した。[第3項の全主張](../NcCubic/PaperRelativeCountStatement.lean) を対の射影表示における切片の存在に帰着した。Stacks 06N3 と商の代数性を与える 04TK の依存をビルド中。
-- 射影線形群でも直接、[二つの 2-ファイバー](../NcCubic/PolarRelativePGLStack.lean)、[代数的モデルでの残余 gerbe の包含と引戻し](../NcCubic/PolarRelativePGLFibreData.lean)、 [対の有限エタール安定化群](../NcCubic/PolarRelativePGLPair.lean) を検証した。[忘却射の忠実性と局所有限型性](../NcCubic/PaperAutStackProjectiveMap.lean) を示し、[小さいモデルでの有限型性](../NcCubic/PaperAutStackRelative.lean) を表現可能性とアフィン性に帰着した。
+- 射影線形群でも直接、[二つの 2-ファイバー](../NcCubic/PolarRelativePGLStack.lean)、[代数的モデルでの残余 gerbe の包含と引戻し](../NcCubic/PolarRelativePGLFibreData.lean)、 [安定化群の閉はめ込みと自己同型の層の表現](../NcCubic/PolarRelativePGLAut.lean) を検証した。[忘却射の忠実性と局所有限型性](../NcCubic/PaperAutStackProjectiveMap.lean) を示し、[小さいモデルでの有限型性](../NcCubic/PaperAutStackRelative.lean) を表現可能性とアフィン性に帰着した。
+- [相対商の定理](../NcCubic/PaperRelativeStatement.lean) では、射影線形群の作用と [座標変換による押し出し](../NcCubic/PaperRelativePGLChangeGeometry.lean) の一致、全ての小さい代数的モデルでの [忘却射](../NcCubic/PaperRelativeForget.lean) と [二つの 2-ファイバー](../NcCubic/PaperRelativeFibres.lean) を一つの型にまとめた。固定商の命題、滑らかな亜群の商の代数性、被覆切片の存在、忘却射の三条件を仮定した証明であり、無条件の証明は未完。
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は227定理の宣言、取り込んだ NcCubic の15017宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1305モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完3課題を検出して非ゼロ終了した。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は227定理の宣言、取り込んだ NcCubic の15297宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1338モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完3課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
 - 日本語主原稿の LuaLaTeX 組版、30ページの PDF と SyncTeX を確認。`bash scripts/check.sh --normal-form` で全19分類課題も再確認した（並行開発中の追加8モジュールを含む413モジュールの時点で207定理、5248宣言の監査）。v1.17.0 の保存版（9fb0e9e）で全体ビルドを行い、14056宣言と Stacks アダプター2宣言を監査した。Verso の生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,468リンク、全64節点・98辺、PDF 34ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
 
