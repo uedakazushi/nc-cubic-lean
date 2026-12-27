@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.29.0
+2026-12-27 / v1.30.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化しました。**
 
@@ -18,7 +18,7 @@
 [A-v66 の正規形定理](NcCubic/PaperNormal.lean)ではこの計算を分類の両方向に適用し、
 与えられた切断と射影空間への一意延長で一般階数がともに $2k$ になることを証明しました。
 [ブロックの内在的復元](NcCubic/PaperBlocks.lean)は縮約の外積平方のイデアル、
-被約性、極小素イデアルまで検証しています。
+被約性、極小素イデアルに加え、[各成分の座標環と空の直和の場合](NcCubic/PaperBlocksCoordinates.lean)も検証しました。
 [任意の切断の表示と一意な延長](NcCubic/PaperRepresentation.lean)、
 [全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
 [全階数の Bondal 下界](NcCubic/PaperBondal.lean)、
@@ -65,7 +65,8 @@
 | モジュライ | 固定・相対スタック、Fermat 型の成分、非楕円型の成分と特殊ブロック |
 | 付録 | 完全交叉における存在判定、トーリック多様体・等質空間の結果 |
 
-個々の主張と証明の対応は [Blueprint](blueprint/README.md)、
+各項目の仮定と結論は[原典と Lean の型の照合](docs/TYPE_REVIEW.md)、
+証明の依存関係は [Blueprint](blueprint/README.md)、
 検証を実施した範囲と制約は [STATUS](docs/STATUS.md) を参照してください。
 量子化と非可換復元を扱う別論文は対象外です。
 

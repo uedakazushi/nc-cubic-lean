@@ -16,7 +16,7 @@
 \newcommand{\CC}{\mathbb C}
 \title{三次超曲面の Poisson 構造の形式化\\正規形、退化、葉とモジュライ}
 \author{}
-\date{2026年12月27日\quad v1.29.0\quad 作業稿}
+\date{2026年12月27日\quad v1.30.0\quad 作業稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -353,7 +353,15 @@ $0\ne\alpha\in D_P$ を取る。$\beta\in D_P$ で $\alpha+\beta\in D_P$ とな�
 $\alpha$ と同じ平面をなし、残る $\beta$ の共通零化空間は対応する $W_s$ である。
 \end{proof}
 \texttt{NcCubic.Paper.blocks} では任意の基底でこのイデアルと極小素イデアルを計算した。
-空和への拡張では零空間の座標環は $\CC$ であり、復元されるブロックはない。
+
+
+各 $s$ について他のブロックの変数を零とする射は、成分の座標環を
+$\CC[X_{s0},X_{s1},X_{s2}]$ と同定する。従って $k>0$ なら
+$\operatorname{Spec}$ の既約成分はちょうどこの $k$ 個である。
+この和の記述は $k=0$ には及ばない。このとき $D_P$ は
+$\operatorname{Spec}\CC$ で、空な部分空間族の和は空集合である。
+\texttt{Blocks.contraction\_scheme} はスキームの等号と台の等号の
+それぞれについて $k>0$ が必要十分であることを示す。
 
 \subsection{平面制限が恒等的に零となる場合}
 \begin{proposition}
@@ -721,6 +729,22 @@ $F$ も零となる商環では $d=dF$ とおく。Euler 恒等式で $d(x)=0$ �
 \end{proof}
 \texttt{NcCubic.Paper.ideal} は任意のブロック分解に対し、
 射影スキーム上のイデアル層の等号をこの方法で証明する。
+
+\paragraph{括弧から定まるイデアル層}
+任意の相対双ベクトル $\pi$ と $r=j+1$ に対し、アフィン開上で
+\[
+  \sum_{\sigma\in S_{2r}}\operatorname{sgn}(\sigma)
+  \prod_{i=1}^r \{a_{\sigma(2i-1)},a_{\sigma(2i)}\}_{\pi}
+\]
+を全ての正則関数の組にわたって取る。各引数は各項の一個の括弧に
+ちょうど一回現れるから、この交代式は各引数について導分である。
+主開集合に移るとき、一つの引数を $b/f^d$ とすれば、導分則により
+$b$ と $f^d$ を入れた二つの値で書ける。他の引数にも順に適用すると、
+生成イデアルは局所化と可換である。従ってこれらは一意なイデアル層を定める。
+また環が定数と座標関数で生成され、定数との括弧が消えるなら、
+座標関数の組だけで同じイデアルを得る。
+\texttt{Bondal.powerIdeal\_exists} と \texttt{Bondal.power\_span\_X}
+は滑らかさも Jacobi 恒等式も用いずにこの二点を示す。
 
 \subsection{Bondal の次元下界}
 \begin{theorem}

@@ -1,8 +1,10 @@
 # ライブラリ調査
 
-2026-11-07 / v0.1.0。以下は固定版のソースで確認した利用先である。実際のビルド状態は STATUS.md と integrations/stacks/README.md を参照する。
+2026-12-27 / v1.30.0
 
-## 1. 推奨する固定版
+固定版のソースとこのプロジェクトでの利用先を記す。[検証状況](STATUS.md)、[個々の型の照合](TYPE_REVIEW.md)、[Stacks の独立検証](../integrations/stacks/README.md) も参照されたい。
+
+## 1. 使用した版
 
 | 対象 | 固定する値 | 確認根拠 |
 |---|---|---|
@@ -22,7 +24,7 @@
 
 ## 2. 基本方針
 
-証明本体は上記mathlibと固定版Stacksに依存する。StacksはP2の低次数gradient syzygy消滅を実証明するため、必要なCM・Koszulモジュールだけを導入した。独立したAPI検証用package `integrations/stacks` も保持し、同一pinを使う。Versoは引き続き独立した文書packageである。
+証明本体は上記mathlibと固定版Stacksに依存する。Stacks は低次の勾配関係に必要な Cohen–Macaulay 性と Koszul 複体から、射影幾何、コホモロジー、商スタックまで各論証に必要なモジュールを選んで用いる。独立したAPI検証用package `integrations/stacks` も保持し、同一pinを使う。Versoは引き続き独立した文書packageである。
 
 `import Stacks` または `import StacksFrontier` を基礎ファイルに置かない。公式 README は約 63,000 モジュールの全ビルドに大きな時間・メモリが必要と記し、コンパイル済み Stacks のキャッシュは計画段階としている。`lake exe cache get` で取得するのは Mathlib のキャッシュである。少数のモジュールでも推移的依存は大きくなりうるため、実際の時間・メモリを測ってから通常の検証経路に入れる。
 
@@ -38,7 +40,7 @@
 | 斉次多項式 | `Mathlib.RingTheory.MvPolynomial.Homogeneous`; `MvPolynomial.IsHomogeneous`, `homogeneousComponent`, `IsHomogeneous.coeff_eq_zero` | 三次・二次・一次を区別し、次数の比較を行う |
 | Euler 等式 | `Mathlib.RingTheory.MvPolynomial.EulerIdentity`; `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv` | `3F = Σ zᵢFᵢ`、アフィン gradient の唯一の零点 |
 | 外積 | `Mathlib.LinearAlgebra.ExteriorPower.Basic`, `.Basis`; `exteriorPower.ιMulti`, `exteriorPower.map` | P、基底変換、直和の各三次元 volume |
-| 縮約 | `Mathlib.LinearAlgebra.CliffordAlgebra.Contraction`; `CliffordAlgebra.contractLeft`, `contractLeft_contractLeft`, `contractLeft_comm` | 二次形式 Q=0 で ExteriorAlgebra の縮約として使う。固定次数へ制限する橋渡しは要作成 |
+| 縮約 | `Mathlib.LinearAlgebra.CliffordAlgebra.Contraction`; `CliffordAlgebra.contractLeft`, `contractLeft_contractLeft`, `contractLeft_comm` | 二次形式 Q=0 での [外積代数の縮約](../NcCubic/ExteriorSplit.lean) と [固定次数の外積の比較](../NcCubic/ExteriorComparison.lean) |
 | 正則列 | `Mathlib.RingTheory.Regular.RegularSequence`; `RingTheory.Sequence.IsRegular` と `IsWeaklyRegular` | 局所gradient正則列の受け口。StacksのCM判定・Koszul局所大域接続に実際に適用済み |
 | 零点とイデアル | `Mathlib.RingTheory.Nullstellensatz` | smoothness の座標条件から gradient ideal の情報へ |
 | Lie 基礎 | `Mathlib.Algebra.Lie.Semisimple.Basic`; `LieAlgebra.hasTrivialRadical_iff_no_abelian_ideals` | 補題3.2の根基排除 |
@@ -76,17 +78,14 @@
 
 結果は `NcCubic.GradientRegularity.cubic_linear_syzygy_zero`。
 仮定は三次斉次性と孤立gradient零点であり、gradientの正則性を追加仮定に残さない。
-大域正則列そのものや全高次Koszulホモロジーの消滅を別途証明したとは扱わない。
-後者を必要とする射影表示G0には追加の議論が残る。
-`lake build NcCubic.GradientRegularity` を実行し、主要定理の公理依存が標準3公理のみであることを確認した。
+これと区別して [GradedKoszul](../NcCubic/Geometry/GradedKoszul.lean) は、勾配イデアルを含まない素点での単元の議論も併せて Koszul 正則性を証明する。[PaperGradient](../NcCubic/PaperGradient.lean) は斉次性を使って原点での局所化から大域的な正則列を得る。
 
 `Koszul.Syzygies` の単位イデアル仮定を、原点を共通零点に持つgradient ideal全体へ誤用しない。
 単元の議論は零点集合の外側の局所化でのみ使っている。
 
-### 4.2 射影的な表示・smoothness比較：正確な受け口と未接続部分
+### 4.2 射影的な表示と滑らかさの比較
 
-以下は固定版ソースの型を確認した段階であり、本プロジェクトへのimport・適用を
-検証済みとする一覧ではない。実装済みの座標比較は `NcCubic/Geometry/` に分けている。
+固定した API の仮定と、射影空間と埋め込まれた三次超曲面で必要な比較を区別する。関連する構成を [Geometry](../NcCubic/Geometry/) にまとめている。
 
 - `AlgebraicGeometry.ProjectiveSpace.Cohomology.SerreComputation`
   - `Stacks.ProjectiveSpace.Cohomology.serreTwistCohomology R m d` は
@@ -97,8 +96,8 @@
   - `Stacks.AlgebraicGeometry.ProjectiveSpaceHodge.isZero_twistedHodgeCohomology`
     は `k>0`、`q>0` のときのH^q(Ω^p(k))消滅（tag 0FUK）。
   - `isZero_cohomologySheaf_twistingSheaf` は `-n≤d<0` の線束の全次数消滅を供給する。
-  - H⁰(Λ²T(-3))=0とH⁰(Λ³T(-3))≃Λ³Vを、そのまま与える型ではない。
-    余接Euler列の双対、外積、twist、必要な射の同定と短完全列の接続が残る。
+  - [ProjectiveCohomology](../NcCubic/Geometry/ProjectiveCohomology.lean) は Serre の計算と導来関手から必要な部分を導く。Hodge コホモロジーのモジュール全体をこの計算に読み込む必要はない。[接束のコホモロジー](../NcCubic/Geometry/TangentCohomology.lean) と [Euler 列の外積](../NcCubic/PaperEuler.lean) を通じて二次係数の商と全開集合での括弧を比較した。
+
 - `AlgebraicGeometry.ProjectiveChart.HypersurfaceChart`
   - `Stacks.ProjectiveChart.chartQuotientEquiv` の入力は実際の閉埋込み
     `i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n+1)) R)`、
@@ -113,13 +112,7 @@
     選ぶJacobian minorがqに入らないことの同値。
     射影三次式のsmoothnessとgradient零点条件を直接同一視できるAPIではない。
 
-現在の `Geometry/JacobianCondition.lean` は、三次式の同次座標Jacobian条件と
-`HasIsolatedGradientZero` の同値を証明する。これはscheme smoothnessの定義ではない。
-`Geometry/AffineChart.lean` は、変数を `σ ⊕ Unit` とした実際のdehomogenization、
-評価・偏微分の比較、対応する多項式商環と点評価を構成する。
-次はこのdehomogenizationを `dehomCoeff` と比較し、一式関係の具体的presentationと
-上の全fibre次元条件を供給する。その後にschemeのsmoothnessと貼り合わせる。
-詳しい現在の契約と次の実験は `RESEARCH_NOTES.md` §6 に記載する。
+[一つの関係式による表示](../NcCubic/Geometry/HypersurfacePresentation.lean) で `hypersurfacePresentation_fiber_dim` を証明し、この次元条件を満たした。各座標開での [滑らかさと偏微分の比較](../NcCubic/Geometry/ChartSmoothness.lean) を [ChartComparison](../NcCubic/Geometry/ChartComparison.lean) で貼り合わせた。`dehomCoeff_eq_dehomogenize` で二つの非斉次化を同定し、`scheme_smooth_iff_isolated_gradient` でスキームの滑らかさと勾配の条件の同値を示した。
 
 ### 4.3 Bertini
 
@@ -127,11 +120,22 @@
 
 本プロジェクトではこの箇所を最大階数の行列式の議論で置き換え、Bertiniを必須依存にしない。詳細は RESEARCH_NOTES.md §1 を参照。
 
+### 4.4 商と代数的スタック
+
+| Stacks Project | 固定版との接続 |
+|---|---|
+| [04TK](https://stacks.math.columbia.edu/tag/04TK) | [滑らかな亜群の商](../NcCubic/StackQuotientAlgebraic.lean) から小さい代数的モデルを構成する |
+| [04Y5](https://stacks.math.columbia.edu/tag/04Y5) | [忘却射の忠実性から表現可能性へ](../NcCubic/PaperAutStackFaithful.lean)。代数的モデルでの結果をスタック化の間の射に戻す |
+| [04Y8](https://stacks.math.columbia.edu/tag/04Y8) | [点の位相の比較](../NcCubic/StackQuotientStandard.lean) に用いる |
+| [06N3](https://stacks.math.columbia.edu/tag/06N3) | [エタール切片](../NcCubic/StackQuotientSliceExistence.lean) をスキームの段階で構成し、相対商の DM 性と成分の次元式に使う |
+
+[PaperFixed](../NcCubic/PaperFixed.lean) と [PaperRelative](../NcCubic/PaperRelative.lean) では代数性や表現可能性を前提にした中間結果を用い、最終定理でそれらの前提を証明する。
+
 ## 5. Stacks の信頼性・ライセンス・実行状態
 
 公式サイト https://stacks.axiommath.ai/ と README は `StacksCore` を人手で原典との対応まで確認した層、`StacksFrontier` をまだその人手レビューを通過していない層として区別する。両層の証明が kernel-check され、標準公理 `propext`, `Classical.choice`, `Quot.sound` のみを使うというのが提供元の説明である。本調査ではその全ビルドや全宣言の公理監査を独立再実行していない。
 
-このメモで上げた高度な CM/Koszul/射影幾何の候補は主として Frontier。利用を禁止する理由ではないが、使う定理について原典 tag、Lean の実際の型、仮定の不足や結論の弱化がないことを調べ、対象 package でビルドし、`#print axioms` を確認する。
+本プロジェクトで利用した CM 性、Koszul 複体、射影幾何、代数的スタックの結果は主に Frontier にある。原典のタグと Lean の型を確認し、`NcCubic` の全宣言からの推移的な公理依存を検査した。この検査は、利用していない Stacks の宣言や原典との対応の人手による点検を含まない。
 
 Mathlib と Stacks の Lean コードは Apache-2.0。原典 Stacks Project の本文は GNU FDL。import による依存を優先し、コードを移植する場合には upstream の著作権・ライセンスヘッダーと出典コミットを維持する。原典本文を無断で大量同梱する必要はない。
 
@@ -139,15 +143,13 @@ Mathlib と Stacks の Lean コードは Apache-2.0。原典 Stacks Project の�
 
 GitHub code search で mathlib の `PoissonAlgebra` と `Schouten` は該当なし、Stacks の `Poisson` も該当なしだった。検索は不存在の証明ではないが、本件の代数的 Poisson 構造と Schouten 括弧を既製品として import できるとは確認できていない。mathlib の `Poisson` というファイル名には調和解析・確率論が含まれ、本件とは別物である。
 
-補題3.2の「K(P) が基点自由なら P が三次元 volume の直和になる」という結論、必要な最高ウェイトベクトルの選択、階数1単純因子の三次元性を一つで供給するライブラリも確認できなかった。Mathlib の Lie/root/sl₂ API を組み合わせるべきで、外部定理の名を `axiom` として置くべきではない。
+分類に必要な Lie 理論では根基の排除、[根による障害](../NcCubic/RootWitness.lean)、[単純因子の同定](../NcCubic/PaperLie.lean)、[三重ベクトルの分解](../NcCubic/PaperQuadratic.lean) をこのプロジェクトで証明した。[自己 Schouten 括弧](../NcCubic/PaperJacobi.lean) も実際の双ベクトルの括弧と比較している。
 
 他の Lean ライブラリについても検索したが、本件で mathlib + Stacks より直接的な実コードを追加する根拠は得られなかった。検索だけの段階で PhysLean・SciLean 等を依存へ加えることは推奨しない。
 
 ## 7. 検証と導入の実務
 
-1. 固定 mathlib で小さい polynomial kernel を動かす。
-2. Stacks を固定 hash で取得する別 package / 検証 target を用意する。
-3. 最初の Stacks smoke test は `Koszul.Relations` 等一つの必要モジュールと `#check` を含む短いファイルにする。
-4. full `import Stacks` を避け、必要なモジュールごとに実際の推移的依存と計算費用を測る。
-5. 既知定理を対象の定義へ接続する adapter を `NcCubic/External/Stacks/` 等に置き、upstream 側の語彙を本体へ広げすぎない。
-6. 最終定理について `#print axioms` だけでなく、宣言の型が原論文の主張を正しく表すことをレビューする。条件付き wrapper のみで完成扱いしない。
+1. [導入手順](../README.md) に沿って固定版の依存を構成する。主パッケージ、独立アダプター、Verso が依存のディレクトリを共有する。
+2. 必要な定理の型を固定ソースで調べ、直接の依存に対応するモジュールだけを読み込む。実行環境の制約と回避策は [STACKS_RUNTIME](STACKS_RUNTIME.md) に記す。
+3. 新しい証明の追加後は `bash scripts/check.sh --classical-check` と原典との照合を行う。分類は `--normal-form`、A-v66 全体は `--complete` で検証する。
+4. `lake build` は主ライブラリとアダプターの公理監査および Verso の HTML・PDF 生成を含む。個々の原典の主張と最終型の対応は別に点検する。

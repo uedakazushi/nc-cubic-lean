@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.29.0",
+  "project_version": "1.30.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -694,6 +694,7 @@
         "NcCubic.Paper.Blocks.minimal_mixed",
         "NcCubic.Paper.Blocks.recovered_total",
         "NcCubic.Paper.Blocks.uniqueness",
+        "NcCubic.Paper.Blocks.contraction_scheme",
         "NcCubic.Paper.blocks"
       ]
     },
@@ -916,6 +917,8 @@
         "NcCubic.Join.dim_cubic",
         "NcCubic.Paper.Bondal.zero",
         "NcCubic.Paper.Bondal.bounds",
+        "NcCubic.Paper.Bondal.powerIdeal_exists",
+        "NcCubic.Paper.Bondal.power_span_X",
         "NcCubic.Paper.bondal"
       ]
     },

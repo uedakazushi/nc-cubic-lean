@@ -1207,6 +1207,8 @@ public import NcCubic.PaperFibresOrdinaryDiagram
 public import NcCubic.PaperRelativeArrows
 public import NcCubic.PaperRelativeArrowsAtlas
 public import NcCubic.PaperRelativeArrowsModel
+public import NcCubic.PaperBlocksCoordinates
+public import NcCubic.PaperBondalPower
 
 @[expose] public section
 namespace NcCubic.Paper
