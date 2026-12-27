@@ -1107,6 +1107,23 @@ public import NcCubic.PolarRelativeCartMorphism
 public import NcCubic.PolarRelativeCartReps
 public import NcCubic.PolarRelativeCartUnique
 public import NcCubic.PolarRelativePGLCanonical
+public import NcCubic.LiftingDimension
+public import NcCubic.LiftingCanonical
+public import NcCubic.PaperFamilyResidual
+public import NcCubic.PaperFamilyResidualConic
+public import NcCubic.PaperFamilyResidualDirections
+public import NcCubic.PaperFamilyResidualGeneric
+public import NcCubic.PaperFamilyResidualInfinity
+public import NcCubic.PaperFamilyResidualLeaf
+public import NcCubic.PaperFamilyResidualQuadric
+public import NcCubic.PaperFamilyResidualSection
+public import NcCubic.PaperSplitLiftCohomology
+public import NcCubic.PaperSplitLiftPencil
+public import NcCubic.PaperSplitSingular
+public import NcCubic.PaperSplitSingularChart
+public import NcCubic.PaperSplitSingularJacobian
+public import NcCubic.PaperSplitSingularLength
+public import NcCubic.PaperSplitSingularProduct
 
 @[expose] public section
 namespace NcCubic.Paper

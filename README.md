@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.24.0
+2026-12-27 / v1.25.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -23,8 +23,8 @@
 [全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
 [全階数の Bondal 下界](NcCubic/PaperBondal.lean)、
 [退化台と零点の余積分解](NcCubic/PaperSupport.lean)、
-[第一積分の微分](NcCubic/PaperFibres.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、
-[Fermat 三様体](NcCubic/PaperThreefold.lean)と[分離型四様体](NcCubic/PaperElliptic.lean)、
+[第一積分の微分](NcCubic/PaperFibres.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、[残余二次曲面](NcCubic/PaperFamilyResidual.lean)、
+[Fermat 三様体](NcCubic/PaperThreefold.lean)と[分離型四様体](NcCubic/PaperElliptic.lean)、[特異スキームの横断長](NcCubic/PaperSplitSingular.lean)、
 [階数2のパラメータ空間と一般の三次超曲面](NcCubic/PaperGeneric.lean)、
 [高次消失を保つ持上げ](NcCubic/PaperLifting.lean)と[二曲線での非零障害](NcCubic/PaperObstruction.lean)、
 [完全交叉上の微分形式の消滅](NcCubic/PaperVanishing.lean)と[Poisson 構造の存在判定](NcCubic/PaperCI.lean)、

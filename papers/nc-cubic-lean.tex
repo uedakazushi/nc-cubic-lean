@@ -15,7 +15,7 @@
 \newcommand{\CC}{\mathbb C}
 \title{三次超曲面の Poisson 構造の形式化\\正規形から一般階数へ}
 \author{}
-\date{2026年12月27日\quad v1.24.0\quad 作業稿}
+\date{2026年12月27日\quad v1.25.0\quad 作業稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -518,6 +518,32 @@ $2k+1$ 次元である。微分が全階数なので線形な座標関数を取�
 \texttt{NcCubic.Paper.closure} は、指定の分母が非零のチャートと交わる
 各正則葉について消滅イデアルを求め、両方の稠密開集合での存在も与える。
 
+\subsection{零の平面制限と残余二次曲面}
+\begin{proposition}
+一つのブロックと $m>0$ 個の中心変数があり、$F(x,0)=0$ とする。
+滑らかな $X$ 上で一般の方向 $u=ct$ に対応する正則葉の閉包は、
+$\PP^3$ 内の固定平面 $t=0$ に対する残余二次曲面である。
+\end{proposition}
+\begin{proof}
+$F(x,ct)=tQ_c(x,t)$ とおく。$B_\alpha(x)=F_{u_\alpha}(x,0)$ と書けば
+$Q_c(x,0)=\sum_\alpha c_\alpha B_\alpha(x)$ である。
+全ての $B_\alpha$ が同時に消える非零点があれば、$F(x,0)=0$ から
+$x$ 方向の微分もそこで消え、滑らかさに反する。
+
+この二次式の線形系で最大階数の対称行列 $A$ を取る。
+$B_\alpha$ の対称行列を $A_\alpha$ とする。
+$A+zA_\alpha$ の階数が増えないため、$Av=0$ ならば
+$A_\alpha v$ は $A$ の像に入る。従って $v^tA_\alpha v=0$ が
+全ての $\alpha$ について成り立ち、$v=0$ である。
+行列式は恒等的に零でないから、一般の方向で平面切断は滑らかである。
+よって $Q_c$ は階数が3以上で一次式二つの積にならず、$t$ で割り切れない。
+従って $(tQ_c):t^\infty=(Q_c)$ である。
+$t\ne0$ の部分で葉の錐はこの素イデアルの零集合に入り、
+前項と同じ次元比較で閉包が決まる。
+\end{proof}
+\texttt{NcCubic.Paper.zero\_restriction\_leaf} は方向の空間と $X$ の
+両方において、上の計算が成り立つ稠密開集合を与える。
+
 \subsection{任意の係数環での外積の判定}
 $R$ を可換 $\CC$ 代数、$x=(x_s,u)$ と $A_s=(A_{s0},A_{s1},A_{s2})$ を
 $R$ 上の座標とする。各ブロックの座標をこの節では $0,1,2$ で添字付ける。
@@ -751,6 +777,25 @@ $w$ 成分は $-3A\ne0$ である。体積形式の変更による項は双ベ�
 \end{proof}
 \texttt{NcCubic.Paper.elliptic} は重複度を各局所環で、modular 場を剰余体上で検証する。
 
+\subsection{特異スキームの横断長}
+\begin{proposition}
+$E_f$ の各標準開で、$D$ の特異スキームは $E_f$ の対応する開集合と
+長さ8の局所環 $\CC[v_1,v_2,v_3]/(g_{v_1},g_{v_2},g_{v_3})$ の
+スペクトルとの積である。$E_g$ 側では $f,g$ を入れ替える。
+\end{proposition}
+\begin{proof}
+$x_a=1$ として $f,g,x_a-1$ の Jacobian の三次小行列式を取る。
+二つの三次式が別の変数群をもつので、$D$ 上でこれらは
+$f_{x_i}g_{v_j}$（$i\ne a$）の生成するイデアルを与える。
+Euler 等式から $i=a$ の積も加えてよい。
+$f$ の偏微分はこの切片では単位イデアルを生成するから、
+$g$ の偏微分だけが残る。これらは $g$ 自身も生成するので、
+座標環は二つの変数群の商環のテンソル積となる。
+横断方向の三つの二次式は原点のみを共通零点とする正則列である。
+この完全交叉の座標環は剰余体が $\CC$ の局所環で、長さは $2^3$ である。
+\end{proof}
+\texttt{Split.singular\_scheme} で切断環の同型と加群の長さを計算した。
+
 \subsection{厚みの大域関数}
 \begin{lemma}
 $C\subset\PP^M$ を全連結成分が正次元の滑らかな閉部分多様体、
@@ -830,6 +875,12 @@ $C$ が空でないので $I^q$ に属する大域定数は零であり、単射
 \end{proof}
 \texttt{NcCubic.Paper.lifting} は同型の符号と局所代表による障害の計算を含む。
 
+\texttt{Lifting.positive\_iff} は、正次元の条件を各連結成分の位相的
+Krull 次元で確かめる。実際、零次元の Noetherian な $T_0$ 空間の
+既約成分は一点なので、連結かつ空でなければ一点である。
+さらに境界写像の全射性から上の符号を満たす同型は一意であり、
+各切断が局所補正をもつことからこの計算式を満たす障害写像も一意である。
+
 \subsection{二曲線に沿う同時持上げの障害}
 \begin{proposition}
 滑らかな平面三次曲線を定める二式 $f(x),g(y)$ を取り、
@@ -849,6 +900,17 @@ $x_i\ne0$ の標準開では $E_g$ は空である。各 $y_j/x_i$ は $E_f$ の
 零にならないから、両方の消失条件を満たす三次式への持上げは存在しない。
 \end{proof}
 \texttt{NcCubic.Paper.obstruction} はこの順序での商空間の線形同型を用いる。
+
+この例では、任意の $q\ge1$ で
+$H^1(\PP^5,\mathcal I^q)\simeq\CC$ である。成分定数の差を
+第2成分から第1成分を引く順に取ると、$q=2$ で補正の負の境界の像は $1$ になる。
+また $s$ を持ち上げる三次式は全て、一意の $\lambda\in\CC$ に対して
+\[
+ g+\lambda F=\lambda f+(1+\lambda)g
+\]
+と書ける。$E_f$ に沿う三重消失は $\lambda=0$ と同値であり、
+$E_g$ では $\lambda=-1$ と同値である。
+この二つの条件を \texttt{SplitLift.pencil\_requirements} で直接検証した。
 
 \subsection{Hessian の階数軌跡に含まれる平面}
 \begin{theorem}

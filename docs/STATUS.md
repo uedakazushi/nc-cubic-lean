@@ -1,6 +1,6 @@
 # 現在の状態
 
-2026-12-27 / v1.24.0
+2026-12-27 / v1.25.0
 
 ## A-v66 の形式化は進行中
 
@@ -13,8 +13,10 @@
 - 臨界被覆では実際の有限平坦射とファイバー積の普遍性、完全交叉の次数、次数付き Ext で定義した双対化層の同型を検証した。非楕円型では双対数上で接空間を求め、和の点を含む主開集合で平面への制限が同型になること、一般階数4とブロックの内在性を示した。
 - [Bondal](../NcCubic/PaperBondal.lean) は零構造と全階数を含む次元下界を証明。一般階数未満では平面制限が特異または零でも、次元 2j＋1 の整な結合を退化スキームに閉埋込みした。[Support](../NcCubic/PaperSupport.lean) は滑らかな平面制限の下で全退化台と零点スキームの余積分解を扱う。
 - [第一積分の微分](../NcCubic/PaperFibres.lean) は重み付き射影空間の軌道表示で各チャートの解析性、微分の全射性、核と Poisson 分布の一致を与える。[Integrals](../NcCubic/PaperIntegrals.lean) は最大階数部分における各ファイバーの連結成分と解析的なシンプレクティック葉を同定する。[Closure](../NcCubic/PaperClosure.lean) は一般の各葉の錐の消滅イデアルを計算し、射影空間と超曲面の双方で閉包の整性と次元、完全交叉であることを示した。
-- [Threefold](../NcCubic/PaperThreefold.lean) は Fermat 三様体の一般葉と三次曲面、基底楕円曲線と長さ24の残余零点を扱う。[Elliptic](../NcCubic/PaperElliptic.lean) は分離型四様体で反標準退化因子の正規性、特異点の台、両曲線に沿う重複度3と modular ベクトル場の非消滅を示した。
-- [Lifting.functions](../NcCubic/LiftingThickening.lean) は全成分が正次元の滑らかな閉中心の任意の厚みで大域関数が成分ごとの定数となることを示す。[障害群の同型](../NcCubic/LiftingQuotient.lean) は構造層の制限の核に対する右導来関手の境界写像から得た。[Lifting](../NcCubic/PaperLifting.lean) で任意の次数と消失次数に対する完全列、符号を指定した局所計算、障害の消滅と一意な持上げの同値、連結な場合の全単射を示した。
+- [Threefold](../NcCubic/PaperThreefold.lean) は Fermat 三様体の一般葉と三次曲面、基底楕円曲線と長さ24の残余零点を扱う。[Elliptic](../NcCubic/PaperElliptic.lean) は分離型四様体で反標準退化因子の正規性、特異点の台、両曲線に沿う重複度3と modular ベクトル場の非消滅を示した。[特異スキームの標準開](../NcCubic/PaperSplitSingular.lean) は平面三次曲線のアフィン切片と長さ8の横断局所環のスペクトルの積である。
+- [平面制限が零の一ブロック](../NcCubic/PaperFamilyResidual.lean) では、一般の方向に対して固定平面を除いた残余二次曲面が正則葉の閉包になる。方向の空間と三次超曲面の両方で稠密開集合を構成した。
+- [Lifting.functions](../NcCubic/LiftingThickening.lean) は全成分が正次元の滑らかな閉中心の任意の厚みで大域関数が成分ごとの定数となることを示す。[障害群の同型](../NcCubic/LiftingQuotient.lean) は構造層の制限の核に対する右導来関手の境界写像から得た。[Lifting](../NcCubic/PaperLifting.lean) で任意の次数と消失次数に対する完全列、符号を指定した局所計算、障害の消滅と一意な持上げの同値、連結な場合の全単射を示した。[連結成分の次元による定式化と一意性](../NcCubic/LiftingCanonical.lean) も検証した。
+- [全ての三次式の持上げ](../NcCubic/PaperSplitLiftPencil.lean) を一つの係数で表すと、二成分の三重消失はそれぞれ係数0と−1を要求する。[各正冪の一次コホモロジー](../NcCubic/PaperSplitLiftCohomology.lean) は一次元で、二乗のイデアル層に対する障害はこの同型で1に移る。
 - [Obstruction](../NcCubic/PaperObstruction.lean) は二つの滑らかな三次曲線を閉埋込みし、その余積に沿う三重消失について障害が (0,1) の類になり、同時持上げが存在しないことを示した。
 - [Vanishing](../NcCubic/PaperVanishing.lean) は滑らかな射影完全交叉について、次元 n が2以上、1 ≤ p < n、t ≤ p の範囲で Ω の p 次外冪を t だけ捻った層の大域切断が零になることを示した。
 - [CI](../NcCubic/PaperCI.lean) は次元3以上で一次式を除いた滑らかな射影完全交叉について、非零双ベクトルの存在、非零正則 Poisson 構造の存在、次数列が空列・(2)・(3)・(2,2) のいずれかであることの三者同値を示した。十分性には Jacobi 行列式による一様な構成を使った。
@@ -39,10 +41,10 @@
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は228定理の宣言、取り込んだ NcCubic の15864宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1406モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完2課題を検出して非ゼロ終了した。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は239定理の宣言、取り込んだ NcCubic の16128宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1423モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完2課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
-- 日本語主原稿の LuaLaTeX 組版、35ページの PDF と SyncTeX を確認。`bash scripts/check.sh --normal-form` で全19分類課題も再確認した（並行開発中の追加8モジュールを含む413モジュールの時点で207定理、5248宣言の監査）。v1.17.0 の保存版（9fb0e9e）で全体ビルドを行い、14056宣言と Stacks アダプター2宣言を監査した。Verso の生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,468リンク、全64節点・98辺、PDF 34ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
+- 日本語主原稿の LuaLaTeX 組版、36ページの PDF と SyncTeX を確認。`bash scripts/check.sh --normal-form` で全19分類課題も再確認した（並行開発中の追加8モジュールを含む413モジュールの時点で207定理、5248宣言の監査）。v1.22.0 の保存版（eb9ed95）で全体ビルドを行い、15512宣言と Stacks アダプター2宣言を監査した。Verso の生成時に限り `NC_CUBIC_VERSO_SMALL_REGIONS=1` を指定し、HTML 12ページの1,476リンク、全64節点・98辺、PDF 34ページを確認した。未解決リンク、欠字、行のはみ出しはなかった。
 
 ## 分類の参照版で証明した範囲
 

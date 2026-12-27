@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.24.0",
+  "project_version": "1.25.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -844,6 +844,7 @@
         "NcCubic.Paper.Closure.closure_in",
         "NcCubic.Paper.Closure.description",
         "NcCubic.Paper.Closure.general",
+        "NcCubic.Paper.zero_restriction_leaf",
         "NcCubic.Paper.closure"
       ]
     },
@@ -1035,6 +1036,7 @@
         "NcCubic.Paper.Split.multiplicity",
         "NcCubic.Paper.Split.nonvanishing",
         "NcCubic.Paper.Split.purelyElliptic",
+        "NcCubic.Paper.Split.singular_scheme",
         "NcCubic.Paper.elliptic"
       ]
     },
@@ -1097,6 +1099,10 @@
         "NcCubic.Paper.Lifting.poly_lift",
         "NcCubic.Paper.Lifting.connected_lift",
         "NcCubic.Paper.Lifting.conclusion",
+        "NcCubic.Paper.Lifting.positive_iff",
+        "NcCubic.Paper.Lifting.unique_obstructionIso",
+        "NcCubic.Paper.Lifting.unique_delta",
+        "NcCubic.Paper.Lifting.from_homogeneous",
         "NcCubic.Paper.lifting"
       ]
     },
@@ -1121,6 +1127,11 @@
         "NcCubic.Paper.SplitLift.value",
         "NcCubic.Paper.SplitLift.nonzero",
         "NcCubic.Paper.SplitLift.no_lift",
+        "NcCubic.Paper.SplitLift.powerH1_dimension",
+        "NcCubic.Paper.SplitLift.obstructionH1_solution",
+        "NcCubic.Paper.SplitLift.obstructionH1_value",
+        "NcCubic.Paper.SplitLift.pencil_iff",
+        "NcCubic.Paper.SplitLift.pencil_requirements",
         "NcCubic.Paper.obstruction"
       ]
     },
