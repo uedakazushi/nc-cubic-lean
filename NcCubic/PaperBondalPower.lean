@@ -3,7 +3,7 @@ On a basic open, clearing one denominator at a time therefore preserves
 the generated ideal. No smoothness, Jacobi identity or factorial
 inversion is required. -/
 module
-public import NcCubic.PaperBondal
+public import NcCubic.PaperBondalBounds
 import NcCubic.Geometry.CanonicalImmersionBracket
 
 @[expose] public noncomputable section

@@ -1209,6 +1209,18 @@ public import NcCubic.PaperRelativeArrowsAtlas
 public import NcCubic.PaperRelativeArrowsModel
 public import NcCubic.PaperBlocksCoordinates
 public import NcCubic.PaperBondalPower
+public import NcCubic.PaperBondalComponent
+public import NcCubic.PaperBondalExterior
+public import NcCubic.PaperBondalEvaluate
+public import NcCubic.PaperBondalRestriction
+public import NcCubic.PaperBondalCriterion
+public import NcCubic.PaperBondalComparison
+public import NcCubic.PaperBondalBounds
+public import NcCubic.PaperBondalImage
+public import NcCubic.PaperBondalRatio
+public import NcCubic.PaperBondalRatioFraction
+public import NcCubic.PaperBondalKernel
+public import NcCubic.PaperBondalTransport
 
 @[expose] public section
 namespace NcCubic.Paper

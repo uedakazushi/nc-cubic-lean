@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.30.0",
+  "project_version": "1.31.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -906,7 +906,7 @@
       "status": "proved",
       "required": true,
       "source_label": "thm:pg-bondal",
-      "acceptance": "零構造を含め0≤2j＜nで退化軌跡の次元は2j＋1以上。非零かつj＜kなら同次元の既約joinを含む。平面制限が零でも成り立つ。",
+      "acceptance": "零構造を含め、0≤2j＜nで元の超曲面上の退化スキームの次元は2j＋1以上であり、この下界を満たす既約成分がある。非零かつj＜kなら次元2j＋1の整な射影結合を含む。平面制限が零でも成り立つ。",
       "review": "passed",
       "declarations": [
         "NcCubic.Join.curve_exists",
@@ -919,6 +919,20 @@
         "NcCubic.Paper.Bondal.bounds",
         "NcCubic.Paper.Bondal.powerIdeal_exists",
         "NcCubic.Paper.Bondal.power_span_X",
+        "NcCubic.Paper.Bondal.Exterior.pf_sum",
+        "NcCubic.Paper.Bondal.Exterior.pf_id_zero",
+        "NcCubic.Paper.Bondal.chart_pf",
+        "NcCubic.Paper.Bondal.power_base_change",
+        "NcCubic.Paper.Bondal.power_intersection",
+        "NcCubic.Paper.Bondal.power_image_le",
+        "NcCubic.Paper.BondalRatio.bracket_X",
+        "NcCubic.Paper.BondalRatio.adapted_kernel",
+        "NcCubic.Paper.Bondal.image_formula",
+        "NcCubic.Paper.Bondal.comparison",
+        "NcCubic.Paper.Bondal.powerIso_exists",
+        "NcCubic.Paper.Bondal.transport",
+        "NcCubic.Paper.Bondal.intrinsic",
+        "NcCubic.Paper.Bondal.exists_component",
         "NcCubic.Paper.bondal"
       ]
     },

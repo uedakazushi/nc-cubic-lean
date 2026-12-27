@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.30.0
+2026-12-27 / v1.31.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1220) ／ [projectiveRank](../NcCubic/Classical.lean#L1227)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1232) ／ [projectiveRank](../NcCubic/Classical.lean#L1239)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -195,13 +195,17 @@ $m>0$ のときの `FiniteFlatProjection` は基点を持たない中心座標�
 
 ### 全階数のBondal不等式
 
-[thm:pg-bondal](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/bondal_cubic.tex#L15-L23) ／ [BondalStatement](../NcCubic/PaperBondal.lean#L84) ／ [bondal](../NcCubic/PaperBondal.lean#L98)
+[thm:pg-bondal](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/bondal_cubic.tex#L15-L23) ／ [BondalStatement](../NcCubic/PaperBondal.lean#L58) ／ [bondal](../NcCubic/PaperBondal.lean#L73)
 
-$n\ge3$ の任意の滑らかな埋め込みと任意の Poisson 切断から始める。零切断の退化イデアルは全アフィン開集合で零となる。非零ならば `NormalDisplay` で選んだ同じ基底で一般階数 $2k$ と括弧の変換を求め、`Bounds` では $2j<n$ の場合に次元下界 $2j+1$ を、$j\ge k$ の場合に超曲面全体との等号を結論する。
+$n\ge3$ の任意の滑らかな射影三次超曲面の閉埋め込みと任意の Poisson 切断から始める。零切断の退化イデアルは全アフィン開集合で零となる。非零ならば `NormalDisplay` で選んだ同じ基底で一般階数 $2k$ と括弧の変換を求め、`Bounds` では $2j<n$ の場合に次元下界 $2j+1$ を、$j\ge k$ の場合に超曲面全体との等号を結論する。
 
 $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデアルを指定し、整性と次元 $2j+1$ に加え、退化スキームへの閉埋め込みと周囲の射影空間上での可換性を与える。平面制限が特異または零でも適用できる。
 
 [括弧からの構成](../NcCubic/PaperBondalPower.lean) は任意の相対双ベクトルに対し、各アフィン開での交代積が一意なイデアル層を定めること、定数との括弧が零であれば多項式環の商で座標の組だけを使えることを示す。
+
+[交代積による全商環での判定](../NcCubic/PaperBondalCriterion.lean) を使う。[Comparison](../NcCubic/PaperBondalComparison.lean) の第一の等式は $X$ の閉埋め込みによる像のイデアル層を $\mathcal I_X+\mathcal I_j(\pi)$ とする。残りの二つは適合基底への変換後に、延長と元の切断から作ったイデアル層をそれぞれ三種類の生成元、及びそこに $F$ を加えた表示と比較する。外積の指数は $j+1$ で、生成元の次数は $2(j+1)+1$ である。
+
+[OriginalBounds](../NcCubic/PaperBondalTransport.lean) の閉埋め込みの終域は、元の超曲面で定義したイデアル層の閉部分スキームである。$j\ge k$ ならこのイデアル層は零である。最終型は全ての切断に対して次元の下界と [その下界を満たす既約成分の存在](../NcCubic/PaperBondalComponent.lean) を同時に結論する。射影結合自体が既約成分であるとは主張していない。
 
 ### 恒等的に零の平面制限
 
@@ -315,7 +319,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1235) ／ [numbers](../NcCubic/Classical.lean#L1248)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1247) ／ [numbers](../NcCubic/Classical.lean#L1260)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 

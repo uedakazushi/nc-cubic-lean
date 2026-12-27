@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.30.0
+2026-12-27 / v1.31.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化しました。**
 
@@ -21,7 +21,8 @@
 被約性、極小素イデアルに加え、[各成分の座標環と空の直和の場合](NcCubic/PaperBlocksCoordinates.lean)も検証しました。
 [任意の切断の表示と一意な延長](NcCubic/PaperRepresentation.lean)、
 [全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
-[全階数の Bondal 下界](NcCubic/PaperBondal.lean)、
+[元の閉埋め込みでのイデアル層の比較](NcCubic/PaperBondalComparison.lean)、
+[与えられた切断に対する全階数の Bondal 下界と既約成分の存在](NcCubic/PaperBondal.lean)、
 [退化台と零点の余積分解](NcCubic/PaperSupport.lean)、
 [非零 Poisson 切断からの第一積分の構成](NcCubic/PaperFibresNormal.lean)、[第一積分の微分](NcCubic/PaperFibres.lean)、[重み付き射影スキームへの優越的有理写像](NcCubic/PaperFibresRational.lean)、
 [中心変数がない場合の射影超平面](NcCubic/PaperFibresOrdinaryGeometry.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、[飽和後の成分の選択](NcCubic/PaperFamilyResidualSelection.lean)と[残余二次曲面](NcCubic/PaperFamilyResidual.lean)、
