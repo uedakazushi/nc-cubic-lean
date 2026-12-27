@@ -36,12 +36,19 @@ theorem slice_injOn_specializes [IsLocallyNoetherian Z.left] (hf : Etale (a ≫ 
     ⦃x y : Z.left⦄ (hs : x ⤳ y) (he : (q ∘ i.left) x = (q ∘ i.left) y) : x = y :=
   (eq_of_specializes_of_ringKrullDim_stalk_eq _ hs (slice_stalk h hq hf he).symm).symm
 
+theorem slice_dim_locallyClosed [QuasiSeparatedSpace G.objects.left] [IsLocallyNoetherian Z.left]
+    [QuasiSober Y] (hs : QuasiCompact G.source.left)
+    (hf : Etale (a ≫ G.target).left) (he : Surjective (a ≫ G.target).left)
+    {T : Set Y} (ht : IsLocallyClosed T) :
+    topologicalKrullDim ((q ∘ i.left) ⁻¹' T) = topologicalKrullDim T :=
+  dim_preimage_locallyClosed (hq.continuous.comp i.left.continuous) (open_slice h hq hf)
+    (onto_slice h hq he) (slice_finite h hq hs hf) (slice_injOn_specializes h hq hf) ht
+
 theorem slice_dim [QuasiSeparatedSpace G.objects.left] [IsLocallyNoetherian Z.left]
     [QuasiSober Y] (hs : QuasiCompact G.source.left)
     (hf : Etale (a ≫ G.target).left) (he : Surjective (a ≫ G.target).left)
     {T : Set Y} (ht : IsClosed T) :
     topologicalKrullDim ((q ∘ i.left) ⁻¹' T) = topologicalKrullDim T :=
-  dim_preimage (hq.continuous.comp i.left.continuous) (open_slice h hq hf)
-    (onto_slice h hq he) (slice_finite h hq hs hf) (slice_injOn_specializes h hq hf) ht
+  slice_dim_locallyClosed h hq hs hf he ht.isLocallyClosed
 
 end NcCubic.Paper.StackQuotient.Dim

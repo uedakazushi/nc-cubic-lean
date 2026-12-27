@@ -1,4 +1,4 @@
-/- Dimension of the inverse image of a closed subset under the
+/- Dimension of the inverse image of a locally closed subset under the
 quotient atlas. The two sides are computed on the common scheme D.
 This proves the formula for the actual topological Krull dimension. -/
 module
@@ -19,10 +19,10 @@ variable {S : Scheme.{0}} {G : GroupoidScheme S}
 include h hq
 open TopologicalSpace
 
-theorem chart_dimension [AlgebraicGeometry.IsNoetherian G.objects.left]
+theorem chart_dimension_locallyClosed [AlgebraicGeometry.IsNoetherian G.objects.left]
     (hc : QuasiCompact G.source.left) (n : ℕ) (hs : SmoothOfRelativeDimension n G.source.left)
     (hf : Etale (a ≫ G.target).left) (he : Surjective (a ≫ G.target).left)
-    {T : Set Y} (ht : IsClosed T) :
+    {T : Set Y} (ht : IsLocallyClosed T) :
     topologicalKrullDim (q ⁻¹' T) = topologicalKrullDim T + n := by
   have : QuasiSober Y := quasiSober_of_noetherianSpace_surjective hq.continuous hq.onto
   have : IsLocallyNoetherian Z.left := slice_noetherian h hf
@@ -34,18 +34,25 @@ theorem chart_dimension [AlgebraicGeometry.IsNoetherian G.objects.left]
     ext d
     change q ((a ≫ G.target).left d) ∈ T ↔ q (i.left (b.left d)) ∈ T
     rw [relate h hq d]
-  have hzero := smooth_preimage 0 (a ≫ G.target).left (ht.preimage hq.continuous)
+  have hzero := smooth_preimage_locallyClosed 0 (a ≫ G.target).left (ht.preimage hq.continuous)
   rw [Nat.cast_zero,add_zero,eq] at hzero
-  rw [← hzero,smooth_preimage n b.left (ht.preimage (hq.continuous.comp i.left.continuous)),
-    slice_dim h hq hc hf he ht]
+  rw [← hzero,smooth_preimage_locallyClosed n b.left (ht.preimage (hq.continuous.comp i.left.continuous)),
+    slice_dim_locallyClosed h hq hc hf he ht]
+
+theorem chart_dimension [AlgebraicGeometry.IsNoetherian G.objects.left]
+    (hc : QuasiCompact G.source.left) (n : ℕ) (hs : SmoothOfRelativeDimension n G.source.left)
+    (hf : Etale (a ≫ G.target).left) (he : Surjective (a ≫ G.target).left)
+    {T : Set Y} (ht : IsClosed T) :
+    topologicalKrullDim (q ⁻¹' T) = topologicalKrullDim T + n :=
+  chart_dimension_locallyClosed h hq hc n hs hf he ht.isLocallyClosed
 
 omit h in
-theorem dimension_of_cover [AlgebraicGeometry.IsNoetherian G.objects.left]
+theorem dimension_of_cover_locallyClosed [AlgebraicGeometry.IsNoetherian G.objects.left]
     (hc : QuasiCompact G.source.left) (n : ℕ) (hs : SmoothOfRelativeDimension n G.source.left)
     {C : BigFppfSite.{0}} {H : Suitable C G} (u : Slice.Cover H)
-    {T : Set Y} (ht : IsClosed T) :
+    {T : Set Y} (ht : IsLocallyClosed T) :
     topologicalKrullDim (q ⁻¹' T) = topologicalKrullDim T + n := by
-  apply chart_dimension (Slice.over_square H u.cartesian) hq hc n hs
+  apply chart_dimension_locallyClosed (Slice.over_square H u.cartesian) hq hc n hs
   · have hx := u.etale
     rw [Functor.map_comp] at hx
     exact hx
@@ -53,5 +60,13 @@ theorem dimension_of_cover [AlgebraicGeometry.IsNoetherian G.objects.left]
     rw [Functor.map_comp] at hx
     exact hx
   · exact ht
+
+omit h in
+theorem dimension_of_cover [AlgebraicGeometry.IsNoetherian G.objects.left]
+    (hc : QuasiCompact G.source.left) (n : ℕ) (hs : SmoothOfRelativeDimension n G.source.left)
+    {C : BigFppfSite.{0}} {H : Suitable C G} (u : Slice.Cover H)
+    {T : Set Y} (ht : IsClosed T) :
+    topologicalKrullDim (q ⁻¹' T) = topologicalKrullDim T + n :=
+  dimension_of_cover_locallyClosed hq hc n hs u ht.isLocallyClosed
 
 end NcCubic.Paper.StackQuotient.Dim

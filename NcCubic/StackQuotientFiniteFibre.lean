@@ -5,6 +5,7 @@ module
 public import StacksFrontier.Topology.Dimension.OpenGeneralizingMap
 public import StacksFrontier.Topology.Sober.NoetherianSurjection
 public import Mathlib.Topology.LocalAtTarget
+public import StacksFrontier.Topology.Sober.LocallyClosed
 
 @[expose] public section
 namespace NcCubic.Paper.StackQuotient.Dim
@@ -52,15 +53,15 @@ theorem t0 [T0Space X] {f : X → Y} (hs : Function.Surjective f)
   subst a
   exact congrArg f (inseparable_iff_eq.mp (ha.antisymm hb))
 
-theorem dim_preimage [T0Space X] [QuasiSober X] [QuasiSober Y] {f : X → Y}
+theorem dim_preimage_locallyClosed [T0Space X] [QuasiSober X] [QuasiSober Y] {f : X → Y}
     (hc : Continuous f) (ho : IsOpenMap f) (hs : Function.Surjective f)
     (hf : LocallyFiniteFibres f) (hi : ∀ ⦃a b : X⦄, a ⤳ b → f a = f b → a = b)
-    {T : Set Y} (ht : IsClosed T) :
+    {T : Set Y} (ht : IsLocallyClosed T) :
     topologicalKrullDim (f ⁻¹' T) = topologicalKrullDim T := by
   have hg := lift_specializations ho hf
   have : T0Space Y := t0 hs hg hi
-  have : QuasiSober T := ht.isClosedEmbedding_subtypeVal.quasiSober
-  have : QuasiSober (f ⁻¹' T) := (ht.preimage hc).isClosedEmbedding_subtypeVal.quasiSober
+  have : QuasiSober T := ht.quasiSober
+  have : QuasiSober (f ⁻¹' T) := (ht.preimage hc).quasiSober
   have hct : Continuous (T.restrictPreimage f) := hc.restrictPreimage
   refine le_antisymm (topologicalKrullDim_le_of_injOn_specializes
     (T.restrictPreimage f) hct ?_) (topologicalKrullDim_le_of_surjective_of_specializingMap_or_generalizingMap
@@ -70,5 +71,12 @@ theorem dim_preimage [T0Space X] [QuasiSober X] [QuasiSober Y] {f : X → Y}
   · rintro ⟨y,hy⟩
     obtain ⟨x,rfl⟩ := hs y
     exact ⟨⟨x,hy⟩,rfl⟩
+
+theorem dim_preimage [T0Space X] [QuasiSober X] [QuasiSober Y] {f : X → Y}
+    (hc : Continuous f) (ho : IsOpenMap f) (hs : Function.Surjective f)
+    (hf : LocallyFiniteFibres f) (hi : ∀ ⦃a b : X⦄, a ⤳ b → f a = f b → a = b)
+    {T : Set Y} (ht : IsClosed T) :
+    topologicalKrullDim (f ⁻¹' T) = topologicalKrullDim T :=
+  dim_preimage_locallyClosed hc ho hs hf hi ht.isLocallyClosed
 
 end NcCubic.Paper.StackQuotient.Dim
