@@ -1,6 +1,6 @@
 # 研究ノート
 
-2026-12-27 / v1.16.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
+2026-12-27 / v1.17.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
 
 ## 1. 非退化な対称形式の存在：Bertiniを不要にする証明
 
@@ -274,13 +274,17 @@ python3 computations/verify_hessian_split_obstruction.py
 
 `PaperRelativePGLComparison` では、三次式の両端に代表を選んだときに得る対の矢を PGL の矢と同定した。混合成分の三重積を始点の三次式に作用させ、終点の係数の分裂を適用すると正の重みの座標を回収する。負の重みには逆の矢を用いる。局所環での持上げの一意性で選択によらないことを示した。
 
-`RelativeFibre.point_cartesian` による指定点での引戻しでは恒等射だけを使う。残余 gerbe の表示での引戻しでは安定化群を残す。`RelativeFibre.presentation_cartesian` は固定商の表示の対象と矢の両方で引戻し性を示し、充満忠実性も検証した。`RelativeFibre.Descent.presents_product` では 04Y2 によるスタック化の比較を確認した。次にこの比較と 04ZN を用いて商の 2-ファイバーを同定する。
+`RelativeFibre.point_cartesian` による指定点での引戻しでは恒等射だけを使う。残余 gerbe の表示での引戻しでは安定化群を残す。`RelativeFibre.presentation_cartesian` は固定商の表示の対象と矢の両方で引戻し性を示し、充満忠実性も検証した。`RelativeFibre.Descent.presents_product` では 04Y2 によるスタック化の比較を確認した。`RelativeFibre.Sites.fibres` は同じサイト上で全ての滑らかな三次式に対して、指定点上では Poisson スキーム、残余 gerbe 上では固定商を与える。両射影との両立は `pointComparison_first`、`pointComparison_second`、`gerbe_square` で確認した。充満忠実な残余 gerbe からの射の本質像は局所的な持上げを貼り合わせて同定した。
+
+`PaperRelativePGLMaps` の二つの射影化射は忘却射と可換である。代表が存在するアフィン上での比較をもとに、次は射影化した作用亜群との比較を進める。`AutStack.objects_affine` と `objects_locallyFiniteType` は表示上で忘却射の性質を与える。商での結論には 04ZN による底変換の照合と 045D の降下が必要である。
 
 三次式の作用亜群と対の作用亜群で平方零拡大に対する持上げの一意性を示した。`StackQuotientPair` では基底上の積から絶対積へのモノ射を使って (s,t) の絶対不分岐性を導く。06N3 のエタール切片をこの二つの亜群に適用する方針である。`StackQuotientChart` は開全射が関係スキームの矢と同じ点の対を同一視すれば軌道空間との同相が一意であることを示す。`Suitable.atlas_chart` は始域が滑らかなとき、商スタックの標準表示がこの仮定を満たすことを示す。
 
+`StackQuotientSliceSquares` は、切片 Z から出る矢の空間 D にさらに矢を合成する図で、同じ始点を持つ矢の対と同じ終点を持つ矢の対の両方を引戻しとして記述する。`StackQuotientSliceDiagram` で、Z を覆うエタール近傍 P → D と終点射の合成がエタールなら、滑らかな終域射との比較に使える図が得られることを証明した。P → D の全射性を仮定していない点が重要である。次に 0CF1 をこの図に適用し、終点射 D → U のエタール性を示す。
+
 ### 相対族の次元
 
-`Relative.stratum_irreducible` と `Relative.stratum_dimension` は三次式を射影化する前の対の空間を扱う。三列ごとの指定小行列を diag(1+z,1,1) に規格化し、余分な自由度を除く。標準点で一次項の独立性を示し、核の微分によって多項式環の単射を得た。局所閉集合と閉包の Krull 次元を比較すると、各ブロックの 3N−8 自由度に許される三次式の次元を加えた値になる。次元差と縮約の小行列式の消滅を反対方向に使って、異なる閉包間の包含を排除した。零切断は最初の成分に含まれ、零切断を除いた後も全成分が残る。商への移行には連続な開全射、ファイバーの既約性、非零部分の逆像条件を確認する。
+`Relative.stratum_irreducible` と `Relative.stratum_dimension` は三次式を射影化する前の対の空間を扱う。三列ごとの指定小行列を diag(1+z,1,1) に規格化し、余分な自由度を除く。標準点で一次項の独立性を示し、核の微分によって多項式環の単射を得た。局所閉集合と閉包の Krull 次元を比較すると、各ブロックの 3N−8 自由度に許される三次式の次元を加えた値になる。次元差と縮約の小行列式の消滅を反対方向に使って、異なる閉包間の包含を排除した。零切断は最初の成分に含まれ、零切断を除いた後も全成分が残る。`RelativeStack.atlas` は連続な開全射、ファイバーの既約性、非零部分の逆像条件を証明する。`RelativeStack.stratum` では各層の閉包が商の成分であることを、`RelativeStack.rank_iff` では複素点上の一般 Poisson 階数との比較を示した。残る次元の議論には、各成分のアトラスでの逆像の次元から N² を引く式とスタックの次元の定義との照合が必要である。
 
 ### 完全交叉の三者同値
 
