@@ -1,6 +1,6 @@
 # 研究ノート
 
-2026-12-27 / v1.35.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
+2026-12-27 / v1.36.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
 
 ## 1. 非退化な対称形式の存在：Bertiniを不要にする証明
 
@@ -324,6 +324,10 @@ python3 computations/verify_hessian_split_obstruction.py
 [有限線形系](../NcCubic/PolarLinearSolver.lean) の鍵は次数を固定する側である。行列と多項式商からなる未知量の加群は無限生成でもよい。次数 d+1 の誤差の係数だけを抜き出した有限自由加群の商で Krull の共通部分定理を使う。最後に商多項式の次数 d−2 の部分を取る。還元ごとの行列の整合性も基底の完備性も要らない。主開上の分母の処理には [一つの標準開での可除性判定](../NcCubic/PolarSaturation.lean) が効く。
 
 [茎上の二射の等式](../NcCubic/PolarNeighborhoodLimit.lean) は、底の点のアフィン近傍の逆像を取る逆系で、その一段の等式になる。行列だけを近傍に延ばした段階では元の同型との一致はまだ保証されない。この等式の降下と [主開近傍への制限](../NcCubic/PolarNeighborhoodLinear.lean) を合わせて使う。
+
+[射影座標の貼合せ](../NcCubic/PolarSpreadGlue.lean) では、主開集合での行列そのものに対し、大域的な一致を求める必要はない。共役作用の全成分は二重交叉で一致し、元の環に一意に戻る。[逆向き](../NcCubic/PolarSpreadDescent.lean) には射影座標を保持して近傍へ延ばした同型と逆同型を貼り合わせる。括弧の保存は [全ての素点での局所化](../NcCubic/PolarMovingTest.lean) で検出できる。これにより方程式の代表を取った任意の二対象で、射影線形群の矢と幾何学的な同型が対応する。
+
+[小さいモデルでの矢の計算](../NcCubic/PaperRelativeSiteMap.lean) では比較同型を端点に対して選び、全ての矢に共通に使う。[両作用亜群を結ぶ射](../NcCubic/PaperRelativeSitePointMap.lean) は群準同型を矢の座標に施す。忘却の場合、この群準同型は恒等だから超曲面の同型が保たれる。各商で [fppf 局所表示](../NcCubic/PaperRelativeLocalFrames.lean) を作るので、全ての対象が初めから基底全体で方程式を持つという仮定は置かない。
 
 ### 商スタックと軌道
 

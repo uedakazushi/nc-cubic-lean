@@ -47,6 +47,28 @@ NC_CUBIC_VERSO_SMALL_REGIONS=1 lake build
 ヒープ使用量が増える場合があります。ビルド本体、定理種別の検査、公理監査には
 この共有ライブラリを使用しません。OS の設定も変更しません。
 
+## ビルド後の追加のカーネル検査
+
+標準の完了判定は [研究方針](RESEARCH_PLAN.md) に記した三つのコマンドで行います。
+追加でコンパイル済み証明を調べるときは、Lean 4.35.0 の
+[LeanChecker](https://github.com/leanprover/lean4/blob/v4.35.0/src/LeanChecker.lean)
+と同様、対象モジュールの `.olean.private` を含むデータの最後の部分を使います。
+例として `lake env leanchecker -v NcCubic.PaperEllipticJacobian` で
+当該モジュールの再検証に成功しました。
+
+依存先を全て一つの環境に集めると、通常は別の環境にある自動生成補題の名前が衝突することがあります。
+実際に一括検査では `Algebra.PreSubmersivePresentation.mk.congr_simp` の重複で停止しました。
+依存の多いモジュールを単独の `leanchecker` に渡した場合にも、外部モジュールの
+`.olean.private` の読み込みに失敗した例があります。
+
+相対商の補足では、`90ce9f1` から追加・変更した28個の証明モジュールのうち、
+`PolarRelativeIsoLeg` と `PolarRelativeIsoPresentation` を先に、残る26個を次に検査しました。
+各組ごとにその組以外の直接の依存モジュールを `importModules` の
+`OLeanLevel.exported` で読み込み、検査対象が初期環境に含まれないことを確認し、
+対象の各モジュールの宣言を依存順に
+[Lean.Kernel.Environment.replay](https://github.com/leanprover/lean4/blob/v4.35.0/src/Lean/Replay.lean)
+へ渡しました。外部ライブラリの証明の再検証は含みません。
+
 ## 穿孔スペクトルの Picard 群に関する調査
 
 線形化は [錐上の行列分解](../NcCubic/PolarDepthSplit.lean) により証明しました。

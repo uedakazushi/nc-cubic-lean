@@ -38,13 +38,13 @@ def fibreCounit (x : X.p.Fiber U) :
       m.equivBased.counitIso.hom.isHomLift x.property⟩
   exact asIso q
 
-theorem fibreCounit_natural (u : x ⟶ x) :
-    u ≫ (m.fibreCounit x).inv = (m.fibreCounit x).inv ≫
+theorem fibreCounit_natural {z : X.p.Fiber U} (u : x ⟶ z) :
+    u ≫ (m.fibreCounit z).inv = (m.fibreCounit x).inv ≫
       (m.fromSmall U).map ((m.toSmall U).map u) := by
-  have h : (m.fromSmall U).map ((m.toSmall U).map u) ≫ (m.fibreCounit x).hom =
+  have h : (m.fromSmall U).map ((m.toSmall U).map u) ≫ (m.fibreCounit z).hom =
       (m.fibreCounit x).hom ≫ u :=
     Fiber.hom_ext (m.equivBased.counitIso.hom.toNatTrans.naturality u.val)
-  apply (cancel_mono (m.fibreCounit x).hom).mp
+  apply (cancel_mono (m.fibreCounit z).hom).mp
   rw [Category.assoc,Category.assoc,h,Iso.inv_hom_id,Iso.inv_hom_id_assoc,Category.comp_id]
 
 local notation "F" => fiberFunctorOfCompEq f.w U

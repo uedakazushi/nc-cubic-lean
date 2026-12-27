@@ -1,6 +1,6 @@
 # ライブラリ調査
 
-2026-12-27 / v1.35.0
+2026-12-27 / v1.36.0
 
 固定版のソースとこのプロジェクトでの利用先を記す。[検証状況](STATUS.md)、[個々の型の照合](TYPE_REVIEW.md)、[Stacks の独立検証](../integrations/stacks/README.md) も参照されたい。
 
@@ -136,6 +136,10 @@
 [01YX](https://stacks.math.columbia.edu/tag/01YX) を参照する固定版の `StacksFrontier.AlgebraicGeometry.StalkAffineNhdsLimit.Preimage` を確認した。`isLimitPreimageSpecStalkCone` は任意の射 X → S と S の点 s に対し、s のアフィン近傍の逆像の極限が茎のスペクトルへの引戻しであることを与える。遷移射はアフィンで、元の射が準コンパクトかつ準分離なら逆像も準コンパクトかつ準分離である。
 
 mathlib の `AlgebraicGeometry.AffineTransitionLimit` では、こうした逆系から局所有限型の対象への二射の等式がある段階で成り立つ。`Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType` を [近傍での一致](../NcCubic/PolarNeighborhoodLimit.lean) に使った。[有限型の部分代数上での同型](../NcCubic/PolarDescentIso.lean) には局所有限表示を必要とする `Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation` も使う。[有限個の一次方程式の解](../NcCubic/PolarLinearApprox.lean) は `RingTheory.Filtration` の `Ideal.iInf_pow_smul_eq_bot_of_isLocalRing` を Noether 局所環上の有限生成加群に適用した結果である。
+
+### 4.6 作用亜群による局所表示
+
+[局所表示](../NcCubic/PaperRelativeLocalModel.lean) は商スタックの表示が与える被覆篩を使う。固定版の [CoveringSieveDescent](https://github.com/AxiomMath/Stacks/blob/5ed82d14634e8d9576bb844c7bd4e3da66d450e7/StacksFrontier/AlgebraicGeometry/Spaces/CoveringSieveDescent.lean#L212) の `BigFppfOver.exists_mem_of_mem_topology` により、各点を像に含む平坦局所有限表示射を取れる。[アフィン開への制限](../NcCubic/PaperRelativeLocalPoint.lean) で三次式の代表を選び、[FlatCoproductRefinement](https://github.com/AxiomMath/Stacks/blob/5ed82d14634e8d9576bb844c7bd4e3da66d450e7/StacksFrontier/AlgebraicGeometry/Descent/FlatCoproductRefinement.lean#L98) の `BigFppfOver.ofArrows_mem_topology_of_flat_lfp` により、これら全体が再び被覆篩を生成することを示した。和のスキームが同じサイトに属するという仮定は使わない。
 
 ## 5. Stacks の信頼性・ライセンス・実行状態
 

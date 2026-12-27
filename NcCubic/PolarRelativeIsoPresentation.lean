@@ -37,9 +37,9 @@ def comparisonIso :
   have := (isFiberedInGroupoids_quotientStack Y).fiber_isGroupoid T
   exact asIso (comparisonArrow φ T x)
 
-theorem comparison_natural (r : x ⟶ x) :
+theorem comparison_natural {z : X.toGroupoidInFunctors.Evaluation (op T)} (r : x ⟶ z) :
     (pointwiseToQuotientStackFiber Y T).map ((evaluation φ T).map r) ≫
-      (comparisonIso φ T x).hom = (comparisonIso φ T x).hom ≫
+      (comparisonIso φ T z).hom = (comparisonIso φ T x).hom ≫
       (mapped φ T).map ((pointwiseToQuotientStackFiber X T).map r) := by
   apply Fiber.hom_ext
   have e := quotientStackMap_commutes_naturality φ

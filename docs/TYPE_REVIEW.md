@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.35.0
+2026-12-27 / v1.36.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1336) ／ [projectiveRank](../NcCubic/Classical.lean#L1343)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1362) ／ [projectiveRank](../NcCubic/Classical.lean#L1369)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -321,13 +321,15 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 原典の定義には、対を同型で分類するとの説明がある。[GeometricAction](../NcCubic/PaperRelativePGLChangeGeometry.lean) の座標変換による押し出しを、[LocalLinearization](../NcCubic/PaperRelativeLinear.lean) で任意の同型と照合した。二式の係数はともに動いてよく、三次式と勾配の条件だけを課す。[Induces](../NcCubic/PolarMovingBase.lean) は行列が誘導する射と与えられたスキーム同型の等号である。基底上の有限主開被覆の存在と [中心の不定性](../NcCubic/PolarSpreadFaithful.lean) が結論となる。局所環では [対の矢の実現](../NcCubic/PolarMovingGraph.lean) の全単射が含まれる。定義域の二つの代表に Jacobi を課さないので、Jacobi 零スキーム上の対も含む。一般の基底で大域的な行列の存在を要求していない。
 
+さらに補足として、任意の複素代数上で [射影線形群の矢と対の同型の全単射](../NcCubic/PolarSpreadGlobal.lean) を確認した。射影座標には群スキームの点を使う。底変換・合成・逆射と整合し、[Jacobi イデアル](../NcCubic/PolarMovingPoisson.lean) も保たれる。相対商の小さいモデルでは任意の対象が [アフィンな fppf 被覆上で代表を持つ](../NcCubic/PaperRelativeLocalFrames.lean)。サイトのアフィンな対象上で二つの代表を選ぶと、[三次式の商の矢](../NcCubic/PaperRelativeSiteCubics.lean) は基底上の同型に、[対の商の矢](../NcCubic/PaperRelativeSitePairs.lean) は括弧を保つ同型に対応する。[忘却との整合性](../NcCubic/PaperRelativeSiteForget.lean) は同じ忘却関手をモデル間に移し、両端で決まる比較同型により移送した矢について述べている。
+
 ## Fermat 型と相対モジュライの成分
 
 原典の第1項から第3項までを合わせて一件として数える。三つとも既約成分は基礎位相空間で取り、零構造を除いた場合も比較する。
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1351) ／ [numbers](../NcCubic/Classical.lean#L1364)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1377) ／ [numbers](../NcCubic/Classical.lean#L1390)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 
