@@ -1,6 +1,6 @@
 # 現在の状態
 
-2026-12-27 / v1.18.0
+2026-12-27 / v1.19.0
 
 ## A-v66 の形式化は進行中
 
@@ -26,18 +26,19 @@
 - [固定した X の階数2](../NcCubic/GenericFixed.lean) では一般階数と分解可能性の同値、被約な射影像のイデアルと Grassmann 多様体の Plücker イデアルの一致を検証した。[Generic](../NcCubic/PaperGeneric.lean) は二つのブロック間の混合 Hessian が消える三次式を係数空間の真の閉集合に含め、一般の X で高階数を排除した。
 - [Reducible](../NcCubic/PaperReducible.lean) で可約な Hessian を持つ滑らかな三次四様体の例を構成した。自己共役な冪等元の階数を全て求め、一般階数4の Poisson 構造を排除した。
 - 補助課題 [Numbers](../NcCubic/FermatDimensions.lean) は次元式の算術。[成分数定理の第1項](../NcCubic/PaperFermatScheme.lean) は固定 Fermat スキームについて集合分割との全単射、各成分の被約化と Grassmann 錐の積、次元と一般階数、原点除去前後の個数を証明した。[第2項](../NcCubic/PaperFermatStack.lean) は固定商スタックの成分と、各部が3以上の整数分割との全単射を証明した。母関数の係数と成分数は等しく、零構造を除いても同じ整数分割で添字付けられる。第3項の相対商が未完なので、この定理を39項目の証明済み件数には算入していない。
-- [相対族の階数別軌跡](../NcCubic/PaperRelativeDimension.lean) は商を取る前の三次式と三重ベクトルの対について、既約性と Krull 次元を検証した。[成分の分類](../NcCubic/PaperRelativeComponents.lean) は閉包の非包含と零切断の包含を示し、[零切断を除いた後](../NcCubic/PaperRelativePunctured.lean) も成分数が ⌊N/3⌋ であることを確認した。[相対商スタックの階数層](../NcCubic/PaperStackRelativePoints.lean) は局所閉で、それぞれの閉包が成分となり、零構造の補集合でも同じ添字が使える。複素点では [超曲面上の Poisson 括弧の一般階数](../NcCubic/PaperStackRelativeRank.lean) が各層を特徴付ける。成分の次元とスタックの次元との照合が残る。
+- [相対族の階数別軌跡](../NcCubic/PaperRelativeDimension.lean) は商を取る前の三次式と三重ベクトルの対について、既約性と Krull 次元を検証した。[成分の分類](../NcCubic/PaperRelativeComponents.lean) は閉包の非包含と零切断の包含を示し、[零切断を除いた後](../NcCubic/PaperRelativePunctured.lean) も成分数が ⌊N/3⌋ であることを確認した。[相対商スタックの階数層](../NcCubic/PaperStackRelativePoints.lean) は局所閉で、それぞれの閉包が成分となり、零構造の補集合でも同じ添字が使える。複素点では [超曲面上の Poisson 括弧の一般階数](../NcCubic/PaperStackRelativeRank.lean) が各層を特徴付ける。[被覆するエタール切片があるときの次元公式](../NcCubic/StackQuotientChartDimension.lean) を商の任意の閉部分集合で証明した。[成分への適用](../NcCubic/PaperStackRelativeDimension.lean) は両方の表示で商の位相空間の Krull 次元を与える。切片の存在が未接続である。
 - [相対族に作用する群](../NcCubic/PaperRelativeSchemeSmooth.lean) の滑らかさ、有限型性、幾何学的既約性、次元 N² を証明した。スキームの亜群について [軌道空間への開全射](../NcCubic/StackQuotientOrbit.lean) と [fppf 商のスタック化](../NcCubic/StackQuotientActual.lean) を構成した。[商スタックの点と軌道の同相](../NcCubic/StackQuotientHomeo.lean) と [固定商の成分と成分軌道の対応](../NcCubic/PaperFixedPoints.lean) も証明した。有限型 DM スタックであることの検証が残る。
 - [代表間の矢の比較](../NcCubic/PaperRelativePGLComparison.lean) は任意の複素代数上で射影線形群の作用と整合する。[始点・終点の不分岐性](../NcCubic/StackQuotientRelativePair.lean) を、三次式と対の両方で示した。[指定点](../NcCubic/PolarRelativeDiscrete.lean) と [残余 gerbe の表示](../NcCubic/PolarRelativeGerbe.lean) に沿う引戻しを対象・矢のスキームで検証した。同じサイトで [商の二つの 2-ファイバー](../NcCubic/PolarRelativeStack.lean) を、それぞれ Poisson スキームと自己同型群による固定商と同定した。残余 gerbe の本質像は fppf 局所的に指定した三次式と同型になる対象全体である。
 - [射影化による二つの同値](../NcCubic/PaperRelativePGLStacks.lean) が忘却射と 2-ファイバー積を作ることを確認した。[代表の射影化](../NcCubic/PaperRelativePGLFinite.lean) は相対次元 1、射影線形群による作用亜群の始域射は相対次元 N²−1 の滑らかな射である。[三次式の点の上のファイバー](../NcCubic/PolarRelativeFibrePoint.lean) は固定商の点と全単射になる。
-- [商の小さいモデルでの自己引戻し](../NcCubic/StackQuotientSelfIntersection.lean) と [局所的な持上げ](../NcCubic/StackQuotientLocalLifts.lean) から、代数性の下で [標準射の滑らかさと全射性](../NcCubic/StackQuotientRelativeAtlas.lean) を導いた。[点の位相](../NcCubic/StackQuotientStandard.lean) は Stacks 04Y8 と一致する。[切片の終点射](../NcCubic/StackQuotientSliceEtale.lean) には 0CF1 を適用し、[組み合わせた引戻し](../NcCubic/StackQuotientSliceProperty.lean) で相対的性質を判定した。次は 06N3 の切片の存在、商の代数性、エタール性の降下を結び付ける。[表示での忘却射](../NcCubic/PaperAutStackObjectMap.lean) のアフィン性と局所有限型性を商に降ろす作業も残る。
+- [商の小さいモデルでの自己引戻し](../NcCubic/StackQuotientSelfIntersection.lean) と [局所的な持上げ](../NcCubic/StackQuotientLocalLifts.lean) から、代数性の下で [標準射の滑らかさと全射性](../NcCubic/StackQuotientRelativeAtlas.lean) を導いた。[点の位相](../NcCubic/StackQuotientStandard.lean) は Stacks 04Y8 と一致する。[表現可能な層の圏からスキームの圏への比較](../NcCubic/StackQuotientSchemeAtlas.lean) により、[全射エタールな表示からの DM 判定](../NcCubic/StackQuotientDMTest.lean) を得た。
+- 射影線形群でも直接、[二つの 2-ファイバー](../NcCubic/PolarRelativePGLStack.lean) と [対の有限エタール安定化群](../NcCubic/PolarRelativePGLPair.lean) を検証した。[忘却射の忠実性と局所有限型性](../NcCubic/PaperAutStackProjectiveMap.lean) を示し、[小さいモデルでの有限型性](../NcCubic/PaperAutStackRelative.lean) を表現可能性とアフィン性に帰着した。
 
 ## 今回の検証
 
-- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は227定理の宣言、取り込んだ NcCubic の14357宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
-- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1213モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完3課題を検出して非ゼロ終了した。
+- Lean 4.35.0 と固定依存を使用。`bash scripts/check.sh --classical-check` は227定理の宣言、取り込んだ NcCubic の14639宣言の推移的公理監査を通過。許容公理は propext、Classical.choice、Quot.sound のみ。型と原稿の照合は AI による点検で、共同研究者の承認や外部査読は推定しない。
+- `python3 scripts/check_blueprint.py --source ../poisson-cubic` で入力13件の SHA-256 と39項目の抽出結果を照合。静的な全1259モジュールの検査、64課題・98依存辺と Verso の照合に成功。`bash scripts/check.sh --complete` は未完3課題を検出して非ゼロ終了した。
 - 原典の二つの検算スクリプトは有理数上で成功。節点型・尖点型の階数33と指定小行列式、可約 Hessian 例の対称化行列を再現した。前二例の行列式は Lean でも整数上で検証した。Hessian の例では複素数上で自己共役行列の空間全体を求めた。
-- 日本語主原稿の LuaLaTeX 組版、28ページの PDF と SyncTeX を確認。`bash scripts/check.sh --normal-form` で全19分類課題も再確認した（並行開発中の追加8モジュールを含む413モジュールの時点で207定理、5248宣言の監査）。v1.14.0 の保存版での全体ビルドでは12801宣言と Stacks アダプター2宣言を監査、Verso の HTML・PDF（32ページ）を生成した。12ページの1,459リンクと全64節点・98辺を確認し、欠字と行のはみ出しはなかった。
+- 日本語主原稿の LuaLaTeX 組版、29ページの PDF と SyncTeX を確認。`bash scripts/check.sh --normal-form` で全19分類課題も再確認した（並行開発中の追加8モジュールを含む413モジュールの時点で207定理、5248宣言の監査）。v1.14.0 の保存版での全体ビルドでは12801宣言と Stacks アダプター2宣言を監査、Verso の HTML・PDF（32ページ）を生成した。12ページの1,459リンクと全64節点・98辺を確認し、欠字と行のはみ出しはなかった。
 
 ## 分類の参照版で証明した範囲
 

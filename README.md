@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.18.0
+2026-12-27 / v1.19.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -50,7 +50,7 @@
 [代表を選んだ商と射影線形群の商との同値](NcCubic/PaperRelativePGLStacks.lean)、
 [相対商の成分と零構造の補集合](NcCubic/PaperStackRelativePoints.lean)を検証しました。
 [忘却射の二つの 2-ファイバー](NcCubic/PolarRelativeStack.lean)も同定しました。指定した点上では Poisson スキーム、残余 gerbe 上では自己同型群による固定商が得られます。
-[商スタックの点空間](NcCubic/StackQuotientHomeo.lean)を軌道空間と同定し、[固定 Fermat 商](NcCubic/PaperFermatStack.lean)の成分を整数分割で分類しました。零構造を除いてもこの分類は保たれます。[商の標準射の自己引戻し](NcCubic/StackQuotientSelfIntersection.lean)と[切片のエタール性の判定](NcCubic/StackQuotientSliceEtale.lean)を証明し、有限型 DM 性と相対商の命題を検証中です。
+[商スタックの点空間](NcCubic/StackQuotientHomeo.lean)を軌道空間と同定し、[固定 Fermat 商](NcCubic/PaperFermatStack.lean)の成分を整数分割で分類しました。零構造を除いてもこの分類は保たれます。[商の標準射の自己引戻し](NcCubic/StackQuotientSelfIntersection.lean)と[エタール切片の下での次元公式](NcCubic/PaperStackRelativeDimension.lean)を証明し、有限型 DM 性と相対商の命題を検証中です。
 
 | 範囲 | 目標 |
 |---|---|
