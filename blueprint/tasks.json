@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.21.0",
+  "project_version": "1.22.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1228,18 +1228,20 @@
       "id": "RelativeCount",
       "title": "第3項 相対成分",
       "depends_on": [
-        "Relative",
+        "Family",
         "Normal",
         "Blocks",
         "Numbers"
       ],
       "priority": 45,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-fermat-relative-count",
       "acceptance": "各一般階数2kの被約層の閉包が一つずつ成分を与え、総数はNを3で割った商。許容単項式・軌道次元から原稿の次元式と相互非包含を示し、零を除いても個数は同じ。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.relativeCount"
+      ]
     },
     {
       "id": "Smooth",

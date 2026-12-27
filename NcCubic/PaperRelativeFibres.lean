@@ -6,6 +6,7 @@ public import NcCubic.StackQuotientAlgebraicModel
 public import NcCubic.StackQuotientModelDM
 public import NcCubic.PolarRelativePGLFibreData
 public import NcCubic.PolarRelativePGLStack
+public import NcCubic.PolarRelativePGLArbitrary
 public import NcCubic.PolarRelativeGerbePoint
 
 @[expose] public noncomputable section
@@ -22,6 +23,13 @@ theorem residual_dm (h : (t.residual F).HasModel) : (t.residual F).FiniteTypeDM 
   refine ⟨(t.residual F).dm_of_etale h he,h,(t.residual F).finite_models inferInstance ?_⟩
   change LocallyOfFiniteType (𝟙 Base) ∧ QuasiCompact (𝟙 Base)
   exact ⟨inferInstance,inferInstance⟩
+
+def ComplexPoints : Prop :=
+  ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic),
+    Projective.ComplexFibres s t a.data c.data a.algebraic c.algebraic
+
+theorem complexPoints : s.ComplexPoints t :=
+  fun a c => Projective.complex_fibres s t a.data c.data a.algebraic c.algebraic
 
 def FibreComparison : Prop :=
   Projective.Fibres s t F ∧
