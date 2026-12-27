@@ -1,8 +1,7 @@
 /- A-v66, ex:pg-fermat-threefold-leaves-zeros. -/
 module
 public import NcCubic.PaperThreefoldGeneric
-public import NcCubic.PaperThreefoldPoisson
-public import NcCubic.PaperThreefoldZeros
+public import NcCubic.PaperThreefoldOriginal
 
 @[expose] public noncomputable section
 namespace NcCubic.Paper
@@ -31,7 +30,7 @@ theorem pencil_data : PencilData :=
   ⟨line_bijective,pencil_none,pencil_pair,closure_data.1,fun _ hu hz _ => all_leaves hu hz,
     fun _ => surface_smooth,general_surface⟩
 
-open FermatThickening
+open FermatThickening CategoryTheory.Limits
 
 /-- The scheme-theoretic zero locus is the disjoint union of the
 smooth plane cubic and the length-24 remainder. The chart equivalence
@@ -57,13 +56,18 @@ structure ZeroData : Prop where
   passive : ∀ (j : Fin 2) (r : Root), chartIso (dehom Z 0 (X (.inr j))) r =
     Ideal.Quotient.mk _ (C (![1,r.val] j))
   lengths : ResidualData residualSheaf.subscheme
+  image : intoBlocks.ker = zeroSheaf
+  splitting : ∃! e : (E₀ ⨿ unionScheme) ≅ zeros.subscheme,
+      coprod.inl ≫ e.hom ≫ intoBlocks = immersion ∧
+      coprod.inr ≫ e.hom ≫ intoBlocks = decompose.hom ≫ inclusion Z
 
 theorem zero_data : ZeroData :=
   ⟨DegeneracySupport.data planes isolated,zero_eq,DegeneracySupport.disjoint_residual planes 0,
     elliptic_component,(CanonicalHypersurface.smooth_iff_isolated_gradient (n := 1)
       plane plane_degree plane_ne).mpr plane_isolated,curve_dimension.1,curve_dimension.2,
     genus_one,base_point,residual_component,onX_ideal 1 2,support_onX 1 2,covers,
-    ⟨card_root,mem_center⟩,chart_active,chart_passive,residual_lengths⟩
+    ⟨card_root,mem_center⟩,chart_active,chart_passive,residual_lengths,
+    original_image,original_zero⟩
 
 end Threefold
 

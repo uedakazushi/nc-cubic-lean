@@ -1,6 +1,6 @@
 # A-v66 の原典と Lean の最終型の照合
 
-2026-12-27 / v1.31.0
+2026-12-27 / v1.32.0
 
 [固定した古典論文](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/poisson-cubic.tex) の本文と付録を対象に、原文の仮定・量化・結論と Lean の定義を照合した。各見出しの下に原文、命題の定義、最終証明へのリンクを置いた。補助課題は原典の件数に含めない。
 
@@ -77,7 +77,7 @@
 
 ### 直線商での階数
 
-[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1232) ／ [projectiveRank](../NcCubic/Classical.lean#L1239)
+[lem:pg-projective-rank](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L457-L468) ／ [ProjectiveRankStatement](../NcCubic/Classical.lean#L1235) ／ [projectiveRank](../NcCubic/Classical.lean#L1242)
 
 体上の有限次元空間で、双ベクトルを $\varphi(b\varphi)=0$ である写像 $V^*\to V$ として表す。一次元部分空間 $L$ による商写像とその双対で挟んだ写像が商上の双ベクトルになる。$L$ が像に含まれる場合だけ階数が2下がる。
 
@@ -155,9 +155,9 @@ Euler 方向が像の外にあるという条件の開性は、ブロックの�
 
 ### Fermat三様体の検算
 
-[ex:pg-fermat-threefold-leaves-zeros](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L933-L968) ／ [ThreefoldStatement](../NcCubic/PaperThreefold.lean#L70) ／ [threefold](../NcCubic/PaperThreefold.lean#L80)
+[ex:pg-fermat-threefold-leaves-zeros](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L933-L968) ／ [ThreefoldStatement](../NcCubic/PaperThreefold.lean#L74) ／ [threefold](../NcCubic/PaperThreefold.lean#L84)
 
-係数 $1/3$ の式、最初の三変数の三重ベクトル、対応する非零 Poisson 切断を指定している。中心座標二つが与える第一積分、$u_2=cu_1$ の葉の閉包の斉次イデアルと $1+c^3\ne0$ での滑らかさを確かめる。零スキームは二つのイデアル層の共通部分と台の非交性で比較し、平面曲線の滑らかさ、整性、種数1、基点を含む。残余の三つの点では [実際の茎の同型](../NcCubic/PaperThreefoldLength.lean) から各変数の二乗を零とする三変数の環と各長さ8、全長24を得る。
+係数 $1/3$ の式、最初の三変数の三重ベクトル、対応する非零 Poisson 切断を指定している。中心座標二つが与える第一積分、$u_2=cu_1$ の葉の閉包の斉次イデアルと $1+c^3\ne0$ での滑らかさを確かめる。零スキームは二つのイデアル層の共通部分と台の非交性で比較し、平面曲線の滑らかさ、整性、種数1、基点を含む。残余の三つの点では [実際の茎の同型](../NcCubic/PaperThreefoldLength.lean) から各変数の二乗を零とする三変数の環と各長さ8、全長24を得る。[元の双ベクトルの零点スキーム](../NcCubic/PaperThreefoldOriginal.lean) への余積同型について、二つの埋め込みとの可換性および一意性を `ZeroData` の最後の二条件で検証した。
 
 ## 退化スキームと固定したスキームの成分
 
@@ -169,7 +169,7 @@ Euler 方向が像の外にあるという条件の開性は、ブロックの�
 
 平面制限の滑らかさを仮定しない。任意の適合基底で、$j$ 個のブロックを選び偏微分を一つずつ掛ける。[生成元の定義](../NcCubic/DegeneracyPolynomials.lean) は、これに中心変数を掛ける場合、選んでいないブロックの変数を掛ける場合、選んだ一つの偏微分をそのブロックの $p_s$ に替える場合を区別する。いずれも次数 $2j+1$ である。
 
-[イデアル層の判定](../NcCubic/DegeneracySheaf.lean) では各標準開集合の座標環の全商環で $j$ 乗の外積が消えることを調べる。従って冪零元を保ったまま、周囲のイデアル層と $F$ を加えたものの両方を一意に決める。原典の $1\le j\le k$ を含めて全ての自然数を許す。
+[イデアル層の判定](../NcCubic/DegeneracySheaf.lean) では各標準開集合の座標環の全商環で $j$ 乗の外積が消えることを調べる。従って冪零元を保ったまま、周囲のイデアル層と $F$ を加えたものの両方を一意に決める。原典の $1\le j\le k$ を含めて全ての自然数を許す。[ブロック分解からの構成](../NcCubic/PaperDegeneracyCanonical.lean) では、$n\ge3$ で体積元の和から実際の非零 Poisson 切断を作る。与えた基底での両イデアル層をこの切断と一意延長の構造層上の括弧で定義した退化スキームの閉像に同定する。
 
 ### 臨界被覆
 
@@ -184,6 +184,8 @@ $m>0$ のときの `FiniteFlatProjection` は基点を持たない中心座標�
 [prop:pg-deg-support](https://github.com/uedakazushi/poisson-cubic/blob/c427358d0be2792f77c78571b88cea8defbe05c0/papers/support/papers/sections/poisson_geometry.tex#L865-L877) ／ [SupportStatement](../NcCubic/PaperSupport.lean#L68) ／ [support](../NcCubic/PaperSupport.lean#L78)
 
 各 $0\le r<k$ で、台を $|I|=k-r$ の $\Gamma_I$ と $|L|=r+1$ の結合 $J_L$ の和集合として与える。この等号は全スキーム点について成立し、超曲面上では $X$ との交わりを取る。$r=0$ では、平面三次曲線と $\Delta$ または $Z$ のイデアル層の共通部分を求め、[余積への分解](../NcCubic/PaperSupportCoproduct.lean) が周囲の射影空間への閉埋め込みと可換であることも要求する。
+
+[元の切断での比較](../NcCubic/PaperSupportOriginal.lean) は $n\ge3$ とし、任意の非零 Poisson 切断から表示と一意延長を得た後、この表示の平面制限の滑らかさを仮定して台の逆像と余積の同型を結論する。指定した表示が既にある場合は `DegeneracySupport.original` がその基底での結論を与える。元のスキームへの余積同型の一意性は各因子の埋め込みを指定している。
 
 ### 残余零点の完全交叉
 
@@ -319,7 +321,7 @@ $j<k$ ならば `Inside` は $j+1$ 個の平面曲線の結合の消滅イデア
 
 ### 次元式の算術
 
-補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1247) ／ [numbers](../NcCubic/Classical.lean#L1260)
+補助課題 ／ [NumbersStatement](../NcCubic/Classical.lean#L1250) ／ [numbers](../NcCubic/Classical.lean#L1263)
 
 $N=3k+m$ として、各部分の Grassmann 錐の次元の和、許された三次単項式の数、相対商の次元式と隣接差、$k\ge2$ での余次元下界の正値性を扱う。スキームや商の幾何学的次元は次の各項で別に照合する。
 

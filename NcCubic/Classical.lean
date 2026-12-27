@@ -1221,6 +1221,9 @@ public import NcCubic.PaperBondalRatio
 public import NcCubic.PaperBondalRatioFraction
 public import NcCubic.PaperBondalKernel
 public import NcCubic.PaperBondalTransport
+public import NcCubic.PaperDegeneracyCanonical
+public import NcCubic.PaperThreefoldOriginal
+public import NcCubic.PaperSupportOriginal
 
 @[expose] public section
 namespace NcCubic.Paper

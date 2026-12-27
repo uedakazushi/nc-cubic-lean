@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.31.0",
+  "project_version": "1.32.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -933,6 +933,9 @@
         "NcCubic.Paper.Bondal.transport",
         "NcCubic.Paper.Bondal.intrinsic",
         "NcCubic.Paper.Bondal.exists_component",
+        "NcCubic.Paper.canonical_unique",
+        "NcCubic.Paper.canonical_normal",
+        "NcCubic.Paper.ideal_from_blocks",
         "NcCubic.Paper.bondal"
       ]
     },
@@ -960,7 +963,8 @@
       "title": "全退化台と零点スキーム",
       "depends_on": [
         "Cover",
-        "Ideal"
+        "Ideal",
+        "Bondal"
       ],
       "priority": 24,
       "status": "proved",
@@ -975,6 +979,10 @@
         "NcCubic.Paper.DegeneracySupport.restricted_zero",
         "NcCubic.Paper.DegeneracySupport.ambient_splits",
         "NcCubic.Paper.DegeneracySupport.restricted_splits",
+        "NcCubic.Paper.DegeneracySupport.splitsOver_of_image",
+        "NcCubic.Paper.DegeneracySupport.original",
+        "NcCubic.Paper.support_original",
+        "NcCubic.Paper.support_from_blocks",
         "NcCubic.Paper.support"
       ]
     },
@@ -1053,6 +1061,9 @@
       "declarations": [
         "NcCubic.Paper.Threefold.pencil_data",
         "NcCubic.Paper.Threefold.zero_data",
+        "NcCubic.Paper.Threefold.original",
+        "NcCubic.Paper.Threefold.original_image",
+        "NcCubic.Paper.Threefold.original_zero",
         "NcCubic.Paper.threefold"
       ]
     },
