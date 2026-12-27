@@ -1,7 +1,7 @@
 /- The geometric stabilizer of the pair is a finite étale closed
 subgroup of that of the cubic. Arbitrary fields over ℂ are allowed. -/
 module
-public import NcCubic.PolarRelativePGLIsotropy
+public import NcCubic.PolarRelativePGLCanonical
 public import NcCubic.StackQuotientAlgebraicModel
 
 @[expose] public noncomputable section
@@ -32,9 +32,9 @@ variable {C : BigFppfSite.{0}} {hN : 0 < N} (s : Supports C hN)
 under forgetting. Over algebraically closed fields this also quantifies
 over all objects of the corresponding fibre category. -/
 def Isotropy : Prop :=
-  ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic), IsotropyData s a.data c.data
+  ∀ (a : AlgebraicModel s.pair) (c : AlgebraicModel s.cubic), CanonicalData s a.data c.data
 
-theorem isotropy : s.Isotropy := fun a c => isotropy_data s a.data c.data
+theorem isotropy : s.Isotropy := fun a c => canonical_data s a.data c.data
 
 end Supports
 end NcCubic.Paper.RelativePGL
