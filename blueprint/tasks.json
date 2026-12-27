@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.26.0",
+  "project_version": "1.27.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -801,6 +801,14 @@
       "declarations": [
         "NcCubic.Paper.Fibres.rational",
         "NcCubic.Paper.Fibres.firstIntegrals",
+        "NcCubic.Paper.Fibres.Weighted.realization_bijective",
+        "NcCubic.Paper.Fibres.Weighted.dimension",
+        "NcCubic.Paper.Fibres.Weighted.represents",
+        "NcCubic.Paper.Fibres.Weighted.restriction_ker",
+        "NcCubic.Paper.Fibres.Weighted.square",
+        "NcCubic.Paper.Fibres.Weighted.cubic_realizes",
+        "NcCubic.Paper.Fibres.Weighted.dense_domains",
+        "NcCubic.Paper.Fibres.Weighted.ordinary_presentation",
         "NcCubic.Paper.fibres"
       ]
     },
@@ -822,6 +830,10 @@
         "NcCubic.Paper.Integrals.ambient_leaf",
         "NcCubic.Paper.Integrals.cubic_leaf",
         "NcCubic.Paper.Integrals.leaves",
+        "NcCubic.Paper.fibresDominant",
+        "NcCubic.Paper.Fibres.Weighted.ambient_image",
+        "NcCubic.Paper.Fibres.Weighted.cubic_image",
+        "NcCubic.Paper.Fibres.Weighted.rational_maps",
         "NcCubic.Paper.integrals"
       ]
     },

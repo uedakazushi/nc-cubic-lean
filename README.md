@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.26.0
+2026-12-27 / v1.27.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -23,7 +23,7 @@
 [全退化スキームのイデアル層](NcCubic/PaperIdeal.lean)、
 [全階数の Bondal 下界](NcCubic/PaperBondal.lean)、
 [退化台と零点の余積分解](NcCubic/PaperSupport.lean)、
-[第一積分の微分](NcCubic/PaperFibres.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、[飽和後の成分の選択](NcCubic/PaperFamilyResidualSelection.lean)と[残余二次曲面](NcCubic/PaperFamilyResidual.lean)、
+[第一積分の微分](NcCubic/PaperFibres.lean)、[重み付き射影スキームへの優越的有理写像](NcCubic/PaperFibresRational.lean)、[解析的な葉](NcCubic/PaperIntegrals.lean)と[一般葉の閉包](NcCubic/PaperClosure.lean)、[飽和後の成分の選択](NcCubic/PaperFamilyResidualSelection.lean)と[残余二次曲面](NcCubic/PaperFamilyResidual.lean)、
 [Fermat 三様体](NcCubic/PaperThreefold.lean)と[分離型四様体](NcCubic/PaperElliptic.lean)、[特異スキームの横断長](NcCubic/PaperSplitSingular.lean)、
 [階数2のパラメータ空間と一般の三次超曲面](NcCubic/PaperGeneric.lean)、
 [高次消失を保つ持上げ](NcCubic/PaperLifting.lean)と[二曲線での非零障害](NcCubic/PaperObstruction.lean)、
@@ -47,6 +47,7 @@
 [自己同型群関手の有限エタール性](NcCubic/PaperAutRepresented.lean)、
 [群作用と押し出しの一致](NcCubic/PaperAutGlobal.lean)、
 [相対族の座標変換群](NcCubic/PaperRelativeSchemeSmooth.lean)、
+[対の複素点の間の Poisson 同型](NcCubic/PaperRelativeIsoPairs.lean)、
 [代表を選んだ商と射影線形群の商との同値](NcCubic/PaperRelativePGLStacks.lean)、
 [相対商の成分と零構造の補集合](NcCubic/PaperStackRelativePoints.lean)を検証しました。
 [忘却射の二つの 2-ファイバー](NcCubic/PolarRelativeStack.lean)も同定しました。指定した点上では Poisson スキーム、残余 gerbe 上では自己同型群による固定商が得られます。
