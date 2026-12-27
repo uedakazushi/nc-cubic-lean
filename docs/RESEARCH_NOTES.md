@@ -1,6 +1,6 @@
 # 研究ノート
 
-2026-12-27 / v1.27.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
+2026-12-27 / v1.28.0。現時点で有効な知識を整理する。Lean検証の状態はSTATUSを参照。
 
 ## 1. 非退化な対称形式の存在：Bertiniを不要にする証明
 
@@ -244,6 +244,10 @@ python3 computations/verify_hessian_split_obstruction.py
 `Fibres.Weighted.rational_maps` は重み付き射影スキームを標的に取る。閉点と非零組の軌道が対応し、底に稠密な開集合を選ぶと各閉点に最大階数の葉がある。微分の全射性から得る複素開近傍を、比座標のグラフに対する Chevalley の定理と組み合わせる。これで Zariski 稠密性に加えて主開集合の存在も得る。解析的な葉の極大性と、一般の値での非空性は別々に証明した。
 
 `Fibres.Weighted.square` は和を零とした底の閉埋め込みと三次超曲面の閉埋め込みを含む二通りの合成が、開部分スキームの同型を介して一致することを表す。重みが全て3の場合は、次数を割っても同じ次数の分子分母が同じ分数を与える。射影スペクトルの同型の構成で [固定版 mathlib の局所分数の構成](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Functor.lean) を [次数の変更に適用](../NcCubic/PaperFibresOrdinaryScheme.lean) した。原ファイルの表示と [mathlib のライセンス](licenses/mathlib/LICENSE) を収録した。
+
+`normal_integrals` では滑らかな閉埋め込みと非零の Poisson 切断から出発する。基底変換に伴う二つの次数付き準同型を斉次商に降ろし、スキームの同型を与える。指定の埋め込みと標準モデルのイデアル層はいずれも同じ三次切断の零スキームのイデアルに等しい。従ってこの同型で元の超曲面に戻せる。次数零の写像を Stacks の 01N2、01NO の図式で比較し、両有理写像が複素数体上で定義されることと、同じ代表における値を確認した。
+
+`ordinary_bases` では重みが全て3の底の次数を割る同型が、通常の射影空間における線形超平面の閉埋め込みと両立する。両方の射影空間が被約で複素数体上固有であること、閉埋め込みの像の全素点に対する判定もある。`ordinary_projection` はブロック数が2で制限した底が一点となる場合も含め、通常の射影空間での一般の値と各正則葉を与える。
 
 ### 中心変数があるときの成分の選択
 

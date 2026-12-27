@@ -8,6 +8,7 @@
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
 \renewcommand{\proofname}{証明}
 \DeclareMathOperator{\rk}{rank}
 \DeclareMathOperator{\im}{im}
@@ -15,7 +16,7 @@
 \newcommand{\CC}{\mathbb C}
 \title{三次超曲面の Poisson 構造の形式化\\正規形から一般階数へ}
 \author{}
-\date{2026年12月27日\quad v1.27.0\quad 作業稿}
+\date{2026年12月27日\quad v1.28.0\quad 作業稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -530,6 +531,37 @@ $X$ では $dF$ の非零性を使って同じ議論ができる。
 \texttt{Fibres.Weighted.rational\_maps} はスキームの有理写像に
 この結論を与える。全ての重みが3の場合の同型と閉点の対応は
 \texttt{ordinary\_presentation} で確認した。
+
+\subsection{与えられた双ベクトルからの構成}
+前項では座標と正規形を指定した。今度は任意の閉埋め込み
+$\iota:Z\hookrightarrow\PP^{n+1}$ で斉次イデアルが非零三次式で生成される $(F)$ に等しく、
+$Z$ が滑らかな場合を考える。
+\begin{corollary}
+$Z$ 上の非零の Poisson 双ベクトルに対して、正規形の表示と、同じ表示で
+前項の値をもつ $\CC$ 上の優越的有理写像
+$\PP^{n+1}\dashrightarrow W_k$ と $Z\dashrightarrow W_{k-1}$ が存在する。
+\end{corollary}
+\begin{proof}
+正規形定理から基底 $b$ とブロック三次式を選び、$G(x)=F(bx)$ とおく。
+$b$ と $b^{-1}$ による代入は次数を保存し、$(F)$ と $(G)$ の間の
+対応から斉次商にも互いに逆の準同型を誘導する。
+$\operatorname{Proj}$ を取れば周囲の射影空間の同型と、その上の
+$V(G)\simeq V(F)$ を得る。$V(F)$ の埋め込みと $\iota$ はともに
+$\mathcal O(3)$ の同じ切断の零スキームを定めるので、イデアル層が等しい。
+従って射影空間上で $V(F)\simeq Z$ である。
+
+これらの同型に沿って前項の二つの射を移す。定義域の開集合は稠密なままであり、
+その上の射の優越性も保たれる。代入と商写像は次数零の定数に恒等的に作用するから、
+標準の構造射を用いて全ての射が $\CC$ 上で定義される。
+各非零組 $x$ における斉次式の評価は代入前の式の $bx$ における評価に等しい。
+よってこの二つの有理写像の値は葉の記述に用いた同じ軌道で与えられる。
+\end{proof}
+\texttt{NcCubic.Paper.normal\_integrals} は元の切断とその一意な延長の
+一般階数も同じ基底で与える。中心変数がないときは次数を3で割る同型の下で
+$\sum_sY_s=0$ が通常の超平面となることを
+\texttt{Fibres.Weighted.ordinary\_bases} が示す。
+この場合も $X$ 上の有理写像は次元 $k-2$ の射影空間を標的として優越的であり、
+$k=2$ のときは一点が標的となる。
 
 \subsection{個々の葉の消滅イデアル}
 \begin{proposition}

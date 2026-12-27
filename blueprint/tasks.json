@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.27.0",
+  "project_version": "1.28.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -809,6 +809,10 @@
         "NcCubic.Paper.Fibres.Weighted.cubic_realizes",
         "NcCubic.Paper.Fibres.Weighted.dense_domains",
         "NcCubic.Paper.Fibres.Weighted.ordinary_presentation",
+        "NcCubic.Paper.Fibres.Weighted.rational_over",
+        "NcCubic.Paper.Fibres.Weighted.ordinary_bases",
+        "NcCubic.Paper.Fibres.Weighted.Coordinates.cubicIso_inclusion",
+        "NcCubic.Paper.Fibres.Weighted.Coordinates.cubicIso_over",
         "NcCubic.Paper.fibres"
       ]
     },
@@ -834,6 +838,9 @@
         "NcCubic.Paper.Fibres.Weighted.ambient_image",
         "NcCubic.Paper.Fibres.Weighted.cubic_image",
         "NcCubic.Paper.Fibres.Weighted.rational_maps",
+        "NcCubic.Paper.Fibres.Weighted.ordinary_projection",
+        "NcCubic.Paper.Fibres.Weighted.Coordinates.diagram",
+        "NcCubic.Paper.normal_integrals",
         "NcCubic.Paper.integrals"
       ]
     },

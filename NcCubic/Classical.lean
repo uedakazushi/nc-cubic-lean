@@ -1180,6 +1180,23 @@ public import NcCubic.PaperRelativeIsoCharts
 public import NcCubic.PaperRelativeIsoLift
 public import NcCubic.PaperRelativeIsoLinear
 public import NcCubic.PaperRelativeIsoPairs
+public import NcCubic.PaperFibresOver
+public import NcCubic.PaperFibresOverRational
+public import NcCubic.PaperFibresCoordinates
+public import NcCubic.PaperFibresCoordinateIso
+public import NcCubic.PaperFibresCoordinatePoint
+public import NcCubic.PaperFibresTransport
+public import NcCubic.PaperFibresOriginal
+public import NcCubic.PaperFibresNormal
+public import NcCubic.PaperFibresOrdinaryGeometry
+public import NcCubic.PaperFibresOrdinaryHyperplane
+public import NcCubic.PaperFibresOrdinaryImage
+public import NcCubic.PaperFibresOrdinaryLeaves
+public import NcCubic.PaperFibresOrdinaryProjection
+public import NcCubic.PaperFibresOrdinaryProper
+public import NcCubic.PaperFibresOrdinaryRestricted
+public import NcCubic.PaperFibresOrdinaryScalar
+public import NcCubic.PaperFibresOrdinarySquare
 
 @[expose] public section
 namespace NcCubic.Paper

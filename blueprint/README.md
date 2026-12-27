@@ -1,6 +1,6 @@
 # poisson-cubic 古典論の Blueprint
 
-2026-12-27 / v1.27.0
+2026-12-27 / v1.28.0
 
 [固定した原典](../paper/poisson-cubic.json) は `poisson-cubic` A-v66。
 本文と付録の定理7、命題15、補題12、系3、例2の計39環境を対象とする。
@@ -14,7 +14,7 @@
 `Represent` は実際の大域切断の線形同型と延長、`Ideal` は射影上のイデアル層を扱う。
 `Normal` は正規形・逆構成に共通の結論に一般階数を含める。
 `Bondal` は零括弧と全ての許容階数を含み、`Support` は台とスキームの結論を分ける。
-重み付き Proj への写像は `Fibres`、優越性と一般の値での解析的な葉の存在は `Integrals`、一般葉の代数的閉包は `Closure` で証明した。正則葉による飽和後の成分の選択と、特異な残余二次曲面の例も確認した。
+重み付き Proj への写像は `Fibres`、優越性と一般の値での解析的な葉の存在は `Integrals`、一般葉の代数的閉包は `Closure` で証明した。任意の非零切断から同一の基底で正規形と二つの第一積分を取り出す定理は [normal_integrals](../NcCubic/PaperFibresNormal.lean) にある。正則葉による飽和後の成分の選択と、特異な残余二次曲面の例も確認した。
 `Threefold` は三様体の残余零点まで、`Elliptic` は四様体の modular 場まで扱う。
 残余零点の完全交叉は `ZeroCI`、三次四様体の平面と自己共役行列での判定は `Hessian`、
 任意の底変換と相対 Jacobi 零スキームは補助課題 `Family` で証明した。
