@@ -12,6 +12,8 @@ are used to construct the actual slice equivalence of Stacks 02Y7.
 -/
 module
 public import StacksFrontier.AlgebraicGeometry.Stacks.AffineMorphism
+public import StacksFrontier.AlgebraicGeometry.Stacks.RelativeProperty
+public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.AffineOverSchemeRepresentable
 public import StacksFrontier.CategoryTheory.TwoFibreProduct.OverFirstFactor
 public import StacksFrontier.CategoryTheory.TwoFibreProduct.OverFunctoriality
@@ -86,6 +88,22 @@ private def fiberYonedaMapIso (T : BigFppfOver B S hS) {Y : BigFppfOver B S hS}
     ext s
     rfl
 
+/-- A scheme property tested on all étale charts of an algebraic space. -/
+abbrev OnCharts (L : MorphismProperty Scheme.{u}) :
+    MorphismProperty (AlgebraicSpaces B S hS) :=
+  fun _ _ f => Space.HoldsOnEveryEtaleChart B S hS L f.hom
+
+private theorem etale_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ⟶ Y) [IsIso e] :
+    (MorphismProperty.inverseImage
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (BigFppfOver.toScheme B S hS)).presheaf e := by
+  let E : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Etale.{u}
+  let : E.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
+  refine Space.presheaf_of_isIso B S hS (MorphismProperty.RespectsIso.inverseImage E _)
+    (fun U => ?_) e
+  change Etale ((BigFppfOver.toScheme B S hS).map (𝟙 U))
+  infer_instance
+
 /-- **An algebraic space over `T` which is affine over `T` when read over `S` is representable on
 the big fppf site of `T`**, by an object whose structure morphism is an affine morphism of
 schemes. -/
@@ -95,13 +113,20 @@ private theorem exists_iso_yoneda_of_isAffineHom_algebraicSpaceMap (T : BigFppfO
       ((spacesOverSmallerBaseFunctor B T.left.1 S T.left.2 hS T.hom).obj ⟨A, hA⟩)).hom) :
     ∃ (Y : BigFppfOver B S hS) (P : Y ⟶ Over.mk T.hom),
       Nonempty (A ≅ yoneda.obj ((Over.iteratedSliceForward (Over.mk T.hom)).obj (Over.mk P))) ∧
-        _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map P) := by
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map P) ∧
+        ∀ L : MorphismProperty Scheme.{u}, OnCharts B S hS L (algebraicSpaceMap B S hS T
+          ((spacesOverSmallerBaseFunctor B T.left.1 S T.left.2 hS T.hom).obj ⟨A, hA⟩)) →
+          L ((BigFppfOver.toScheme B S hS).map P) := by
   obtain ⟨Y, eY, P, hP, hPaff⟩ := Space.exists_representing_over_of_isAffineHom B S hS
     ((spacesOverSmallerBaseFunctor B T.left.1 S T.left.2 hS T.hom).obj ⟨A, hA⟩).property _ haff
   let E := smallerBasePresheafEquivalence B T.left.1 S T.left.2 hS T.hom
   let i2 : E.functor.obj A ≅ Over.mk (yoneda.map P) := Over.isoMk eY (by
     rw [← hP]; exact eY.hom_inv_id_assoc _)
-  exact ⟨Y, P, ⟨E.unitIso.app A ≪≫ E.inverse.mapIso i2 ≪≫ fiberYonedaMapIso B S hS T P⟩, hPaff⟩
+  refine ⟨Y, P, ⟨E.unitIso.app A ≪≫ E.inverse.mapIso i2 ≪≫ fiberYonedaMapIso B S hS T P⟩,
+    hPaff, ?_⟩
+  intro L hl
+  exact hl Y (Over.mk T.hom) eY.inv (𝟙 _) P (etale_iso B S hS eY.inv)
+    (etale_iso B S hS _) ((Category.comp_id _).trans hP.symm)
 
 /-- **The 2-fibre product of an affine 1-morphism of algebraic stacks with a scheme-valued point
 has a terminal object, lying over an affine morphism to the point's scheme.** -/
@@ -112,11 +137,13 @@ private theorem terminalAffine
     (T : BigFppfOver B S hS) (G : Over T ⥤ 𝒳.val.obj) (hG : G ⋙ 𝒳.val.p = Over.forget T) :
     ∃ Q : TwoFibreProductOver (Over.forget T) 𝒰.val.p 𝒳.val.p G g.hom.toFunctor,
       Nonempty (IsTerminal Q) ∧
-        _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map Q.x.hom) := by
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map Q.x.hom) ∧
+        ∀ L : MorphismProperty Scheme.{u}, RelativeProperty B S hS (OnCharts B S hS L) g →
+          L ((BigFppfOver.toScheme B S hS).map Q.x.hom) := by
   have hy : (Over.iteratedSliceBackward T ⋙ G) ⋙ 𝒳.val.p = Over.map T.hom := by
     rw [Functor.assoc, hG]; exact Over.iteratedSliceBackward_forget T
   obtain ⟨A, hA, ⟨e⟩⟩ := hg.1 T _ hy
-  obtain ⟨Y, P, ⟨iA⟩, hPaff⟩ :=
+  obtain ⟨Y, P, ⟨iA⟩, hPaff, hL⟩ :=
     exists_iso_yoneda_of_isAffineHom_algebraicSpaceMap B S hS T A hA (hg.2 T _ hy A hA ⟨e⟩)
   let V0 := (Over.iteratedSliceForward (Over.mk T.hom)).obj (Over.mk P)
   let e' := (e.trans (PresheafOfCategories.equivalenceOverOfIso iA)).trans
@@ -132,10 +159,13 @@ private theorem terminalAffine
   refine ⟨(TwoFibreProductOver.precomposeFst (Over.map T.hom) (Over.forget T)
     𝒰.val.p 𝒳.val.p G g.hom.toFunctor (Over.iteratedSliceBackward T) rfl).obj Q0,
     ⟨IsTerminal.isTerminalObj _ _ hQ0⟩, ?_⟩
-  have key : ∀ (Z : Over T.left) (_ : Z = V0), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B S hS).map ((Over.iteratedSliceBackward T).obj Z).hom) := by
-    rintro _ rfl; exact hPaff
-  exact key _ hx0
+  have key (L : MorphismProperty Scheme.{u}) (h : L ((BigFppfOver.toScheme B S hS).map P)) :
+      ∀ (Z : Over T.left) (_ : Z = V0),
+        L ((BigFppfOver.toScheme B S hS).map ((Over.iteratedSliceBackward T).obj Z).hom) := by
+    rintro _ rfl
+    exact h
+  exact ⟨key (@AlgebraicGeometry.IsAffineHom.{u}) hPaff _ hx0,
+    fun L hl => key L (hL L (hl T _ hy A hA ⟨e⟩)) _ hx0⟩
 
 variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
     (g : 𝒰 ⟶ 𝒳) (hr : IsRepresentableByAlgebraicSpaces B S hS g.hom)
@@ -144,17 +174,30 @@ variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS
 include hr ha
 
 /-- The base change at a scheme-valued point is represented by an affine
-morphism of schemes, with an equivalence over the entire slice category. -/
+morphism of schemes, with an equivalence over the entire slice category.
+Every additional relative property defined by a test on all étale charts
+holds for that same representing scheme morphism. -/
+theorem affineSchemeWithTests
+    (T : BigFppfOver B S hS) (G : Over T ⥤ 𝒳.val.obj) (hG : G ⋙ 𝒳.val.p = Over.forget T) :
+    ∃ W : Over T, AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map W.hom) ∧
+      Nonempty (StacksRepresentableCFG.EquivalenceOver
+        (TwoFibreProductOver.fst (Over.forget T) 𝒰.val.p 𝒳.val.p G g.hom.toFunctor)
+        (Over.forget W)) ∧
+      ∀ L : MorphismProperty Scheme.{u}, RelativeProperty B S hS (OnCharts B S hS L) g →
+        L ((BigFppfOver.toScheme B S hS).map W.hom) := by
+  obtain ⟨Q, ⟨hQ⟩, hf, hl⟩ := terminalAffine B S hS g ⟨hr, ha⟩ T G hG
+  exact ⟨Q.x, hf, byTerminal _ (TwoFibreProductOver.fst_isFiberedInGroupoids
+    T 𝒰.val.p 𝒳.val.p g.hom.toFunctor G 𝒰.isFiberedInGroupoids
+    𝒳.isFiberedInGroupoids g.hom.w hG) hQ, hl⟩
+
 theorem affineScheme
     (T : BigFppfOver B S hS) (G : Over T ⥤ 𝒳.val.obj) (hG : G ⋙ 𝒳.val.p = Over.forget T) :
     ∃ W : Over T, AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map W.hom) ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.forget T) 𝒰.val.p 𝒳.val.p G g.hom.toFunctor)
         (Over.forget W)) := by
-  obtain ⟨Q, ⟨hQ⟩, hf⟩ := terminalAffine B S hS g ⟨hr, ha⟩ T G hG
-  exact ⟨Q.x, hf, byTerminal _ (TwoFibreProductOver.fst_isFiberedInGroupoids
-    T 𝒰.val.p 𝒳.val.p g.hom.toFunctor G 𝒰.isFiberedInGroupoids
-    𝒳.isFiberedInGroupoids g.hom.w hG) hQ⟩
+  obtain ⟨W, hf, e, _⟩ := affineSchemeWithTests B S hS g hr ha T G hG
+  exact ⟨W, hf, e⟩
 
 /-- Scheme representability in the sense of Stacks 02Y7, also on large models. -/
 theorem representableScheme :
