@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "project_version": "1.15.0",
+  "project_version": "1.16.0",
   "date": "2026-12-27",
   "geometric_statement_review": "passed",
   "tasks": [
@@ -1206,15 +1206,23 @@
       "title": "第2項 固定Fermat商",
       "depends_on": [
         "FermatScheme",
-        "Fixed"
+        "Family"
       ],
       "priority": 44,
-      "status": "open",
+      "status": "proved",
       "required": true,
       "source_label": "thm:pg-fermat-relative-count",
       "acceptance": "自己同型群の単項行列表示から各部分3以上の整数分割と成分の対応、生成関数と零を除く場合の個数を証明する。",
-      "review": "pending",
-      "declarations": []
+      "review": "passed",
+      "declarations": [
+        "NcCubic.Paper.SchemeAut.finite_etale",
+        "NcCubic.Paper.SchemeAut.allAutomorphisms_push_iff",
+        "NcCubic.Paper.StackQuotient.Suitable.homeo_proj",
+        "NcCubic.Paper.ProjectiveAut.stackComponents_image",
+        "NcCubic.Paper.Fermat.Symmetry.orbit_iff",
+        "NcCubic.Paper.Fermat.series_coeff",
+        "NcCubic.Paper.fermatStack"
+      ]
     },
     {
       "id": "RelativeCount",
