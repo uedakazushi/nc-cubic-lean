@@ -2,7 +2,7 @@
 
 **共同研究：** 本リポジトリは大川新之介・植田一石の共同研究プロジェクトです。この表示は個々の論文の著者を確定するものではありません。
 
-2026-12-27 / v1.14.0
+2026-12-27 / v1.15.0
 
 **滑らかな複素三次超曲面の Poisson 構造を扱う古典論文の中心結果を Lean で形式化します。**
 
@@ -44,10 +44,12 @@
 [節点型と尖点型の符号付き小行列式](NcCubic/PaperMinor.lean)も Lean で証明しました。
 
 商スタックについては[超曲面の自己同型の線形化](NcCubic/Polar.lean)、
-[任意の複素代数上の自己同型群との比較](NcCubic/PaperAut.lean)、
+[自己同型群関手の有限エタール性](NcCubic/PaperAutRepresented.lean)、
+[群作用と押し出しの一致](NcCubic/PaperAutGlobal.lean)、
 [相対族の座標変換群](NcCubic/PaperRelativeSchemeSmooth.lean)、
-[亜群の軌道空間への開全射](NcCubic/StackQuotientOrbit.lean)を証明しました。
-固定商・相対商の命題は検証中です。
+[代表間の矢と射影線形群の比較](NcCubic/PaperRelativePGLComparison.lean)、
+[軌道空間での成分の分類](NcCubic/PaperRelativeSchemeStrata.lean)を検証しました。
+[指定点](NcCubic/PolarRelativeDiscrete.lean)と[残余 gerbe](NcCubic/PolarRelativeGerbe.lean)の二つの引戻しは、亜群の対象と矢で証明しました。固定商・相対商の命題は検証中です。
 
 | 範囲 | 目標 |
 |---|---|

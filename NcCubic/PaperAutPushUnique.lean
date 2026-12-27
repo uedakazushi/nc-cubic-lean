@@ -22,8 +22,8 @@ theorem Pushes.unique {F : Equation (n+1) A} {φ : Aut (over F)} {B C C' : Bivec
   intro j k l
   apply graph_eq F φ j
   intro i R _ s t hs he
-  letI := s.toAlgebra
-  haveI : Algebra.Etale (F.Chart i) R := hs
+  let := s.toAlgebra
+  have : Algebra.Etale (F.Chart i) R := hs
   obtain ⟨D⟩ := Restriction.exists_of_etale (R := R) (B.bracket i)
   exact (h i j s t he D _ _).symm.trans (h' i j s t he D _ _)
 
@@ -43,6 +43,7 @@ theorem unique_pushforward (F : Equation (n+1) ℂ) (hN : 5 ≤ n+1) (hLin : Lin
 
 variable [Algebra A R] [Algebra ℂ R]
 
+omit [Algebra ℂ A] in
 /-- On test points of the Poisson scheme, the coordinate action is
 characterized by geometric pushforward of the represented brackets. -/
 theorem pushes_point_iff (F : Equation (n+1) A) (hN : 5 ≤ n+1)
